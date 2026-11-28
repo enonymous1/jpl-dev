@@ -527,7 +527,7 @@ def test_blog_tab_post_page_and_feed(client):
 
 
 def test_blog_tag_page_lists_only_matching_posts(client):
-    # gig-work is the one tag shared by two published posts.
+    # gig-work is shared by two published posts (GigSmart, iSecretShop).
     resp = client.get('/blog/tag/gig-work/')
     assert resp.status_code == 200
     assert b'Posts tagged' in resp.data
@@ -555,7 +555,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">9</span>' in html
+    assert '>All <span class="lang-count">10</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Items carry the data the filter reads; the filter script loads.
@@ -619,11 +619,18 @@ def test_blog_related_posts_by_tag(client):
     assert b'href="/blog/isecretshop-explained-what-it-is-and-how-it-works/"' in gig.data
     secret = client.get('/blog/isecretshop-explained-what-it-is-and-how-it-works/')
     assert b'GigSmart Explained' in secret.data
-    # The password-manager post shares no tag with anything, so the
-    # section stays hidden rather than showing an empty heading.
+    # The password-manager post shares the security tag with the
+    # Discord post, so it now links that one as related.
     passwords = client.get('/blog/choosing-a-password-manager/')
     assert passwords.status_code == 200
-    assert b'Related posts' not in passwords.data
+    assert b'Related posts' in passwords.data
+    assert b'Securing Discord' in passwords.data
+    assert b'href="/blog/securing-discord/"' in passwords.data
+    # The vCard post shares no tag with anything, so the section stays
+    # hidden rather than showing an empty heading.
+    vcard = client.get('/blog/vcard-explained-by-building-one/')
+    assert vcard.status_code == 200
+    assert b'Related posts' not in vcard.data
 
 
 def test_blog_related_posts_rank_by_shared_tag_count():
