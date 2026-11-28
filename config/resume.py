@@ -15,9 +15,9 @@ Tools & Tech pills already cover most of it), its portfolio counts
 (dated the moment they are printed), and its Homelab section (not
 approved for the tab). Two things from the LinkedIn PDF are
 deliberately NOT rendered on the public site: the mobile phone number
-and the Gmail address. The site's contact address is justin@jpl-dev.com
-(sidebar and Contact tab); add either value back only on the user's
-explicit say-so.
+and the Gmail address. The Gmail address is now the site's contact
+address (sidebar and Contact tab) per the user's explicit say-so on
+2026-11-28; only the mobile phone number stays unpublished.
 
 The LinkedIn PDF lists only the Associate's degree. The bachelor's
 degree (Full Sail University, April 2024) was supplied by the user in

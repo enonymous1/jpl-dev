@@ -12,4 +12,4 @@ import os
 SITE_URL = os.environ.get('SITE_URL', 'https://justinlyons.dev').rstrip('/')
 GITHUB_USER = os.environ.get('GITHUB_USER', 'enonymous1')
 LINKEDIN_SLUG = os.environ.get('LINKEDIN_SLUG', 'justinplyons')
-CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'justin@jpl-dev.com')
+CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'justinplyons@gmail.com')

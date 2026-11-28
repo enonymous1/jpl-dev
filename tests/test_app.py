@@ -220,12 +220,13 @@ def test_cv_tab_renders_profile_data(client):
     assert b'data-vcard-section="cv"' not in post.data
 
 
-def test_resume_omits_private_contact_details(client):
+def test_resume_omits_private_phone_but_publishes_gmail(client):
     # The LinkedIn PDF carries a mobile number and a Gmail address; the
-    # public site publishes neither.
+    # phone stays unpublished, but the Gmail is the site's contact
+    # address per the user's explicit say-so on 2026-11-28.
     resp = client.get('/')
     assert b'322-7999' not in resp.data
-    assert b'justinplyons@gmail.com' not in resp.data
+    assert b'justinplyons@gmail.com' in resp.data
 
 
 def test_resume_data_is_complete():

@@ -172,8 +172,8 @@ test('renderMarkdown autolinks skip code spans, built links, and trailing punctu
 });
 
 test('buildContactMailto encodes subject and body', () => {
-    const url = buildContactMailto('Jane Doe', 'jane@example.dev', 'Hello & bye', 'justin@jpl-dev.com');
-    assert.ok(url.startsWith('mailto:justin@jpl-dev.com?subject='));
+    const url = buildContactMailto('Jane Doe', 'jane@example.dev', 'Hello & bye', 'justinplyons@gmail.com');
+    assert.ok(url.startsWith('mailto:justinplyons@gmail.com?subject='));
     assert.match(url, /subject=Portfolio%20contact%20from%20Jane%20Doe/);
     assert.match(url, /Hello%20%26%20bye/);
     // encodeURIComponent leaves ( ) unescaped, so they appear literally.
