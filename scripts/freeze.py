@@ -84,6 +84,10 @@ def _static_routes():
     for rule in freezer.app.url_map.iter_rules():
         if rule.endpoint == 'static' or '<' in rule.rule:
             continue
+        # The vCard is a downloadable contact file, not a page: it
+        # freezes to justin-lyons.vcf but does not belong in the sitemap.
+        if rule.rule.endswith('.vcf'):
+            continue
         routes.append(rule.rule)
     # Parameterized blog routes are frozen via the generators above but
     # skipped by the loop, so add their URLs for the sitemap.

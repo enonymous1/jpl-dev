@@ -12,6 +12,7 @@ const { renderMarkdown, resolveReadmeUrl } = require('../../static/js/readme-md.
 const { buildContactMailto } = require('../../static/js/contact.js');
 const { nextFactIndex, prevFactIndex } = require('../../static/location-modal.js');
 const { friendCodeDigits } = require('../../static/pokemon-modal.js');
+const { buildVCard } = require('../../static/vcard-modal.js');
 
 const repo = {
     name: 'demo',
@@ -260,4 +261,43 @@ test('videoMatches finds titles, descriptions, and channel names', () => {
     assert.equal(videoMatches('ANVIL Brone', '', 'Enonymous1 Gaming', 'gaming'), true);
     assert.equal(videoMatches('ANVIL Brone', '', 'Enonymous1 Gaming', ''), true);
     assert.equal(videoMatches('ANVIL Brone', '', 'Enonymous1 Gaming', 'zzz'), false);
+});
+
+test('buildVCard renders the full card with CRLF joins', () => {
+    const lines = [
+        'TITLE:IT Manager | Automation Engineer | Full-Stack Developer',
+        'EMAIL;TYPE=INTERNET:justinplyons@gmail.com',
+        'URL:https://justinlyons.dev',
+        'URL;TYPE=GitHub:https://github.com/enonymous1',
+        'URL;TYPE=LinkedIn:https://linkedin.com/in/justinplyons',
+        'ADR;TYPE=HOME:;;Fredericksburg;VA;;;United States',
+    ];
+    assert.equal(
+        buildVCard('Justin P. Lyons', lines),
+        'BEGIN:VCARD\r\n'
+        + 'VERSION:3.0\r\n'
+        + 'FN:Justin P. Lyons\r\n'
+        + 'N:Lyons;Justin;P.;;\r\n'
+        + 'TITLE:IT Manager | Automation Engineer | Full-Stack Developer\r\n'
+        + 'EMAIL;TYPE=INTERNET:justinplyons@gmail.com\r\n'
+        + 'URL:https://justinlyons.dev\r\n'
+        + 'URL;TYPE=GitHub:https://github.com/enonymous1\r\n'
+        + 'URL;TYPE=LinkedIn:https://linkedin.com/in/justinplyons\r\n'
+        + 'ADR;TYPE=HOME:;;Fredericksburg;VA;;;United States\r\n'
+        + 'END:VCARD\r\n',
+    );
+});
+
+test('buildVCard with no selected lines is name-only, still valid', () => {
+    assert.equal(
+        buildVCard('Justin P. Lyons', []),
+        'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Justin P. Lyons\r\nN:Lyons;Justin;P.;;\r\nEND:VCARD\r\n',
+    );
+});
+
+test('buildVCard keeps only the selected lines, in order', () => {
+    const out = buildVCard('Justin P. Lyons', ['EMAIL;TYPE=INTERNET:justinplyons@gmail.com']);
+    assert.ok(out.includes('EMAIL;TYPE=INTERNET:justinplyons@gmail.com'));
+    assert.ok(!out.includes('TITLE:'));
+    assert.ok(!out.includes('ADR;'));
 });

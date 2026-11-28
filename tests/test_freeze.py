@@ -12,6 +12,10 @@ def test_freeze_writes_404_robots_and_sitemap(monkeypatch, tmp_path):
     assert (tmp_path / 'index.html').is_file()
     assert (tmp_path / 'retro' / 'index.html').is_file()
     assert (tmp_path / 'feed.xml').is_file()
+    assert (tmp_path / 'justin-lyons.vcf').is_file()
+    vcf = (tmp_path / 'justin-lyons.vcf').read_text(encoding='utf-8')
+    assert 'BEGIN:VCARD' in vcf
+    assert 'EMAIL;TYPE=INTERNET:justinplyons@gmail.com' in vcf
     not_found = (tmp_path / '404.html').read_text(encoding='utf-8')
     assert '404' in not_found
     robots = (tmp_path / 'robots.txt').read_text(encoding='utf-8')
@@ -21,6 +25,8 @@ def test_freeze_writes_404_robots_and_sitemap(monkeypatch, tmp_path):
     assert '<loc>https://justinlyons.dev/retro/</loc>' in sitemap
     assert '<loc>https://justinlyons.dev/blog/interesting-links/</loc>' in sitemap
     assert '<loc>https://justinlyons.dev/blog/tag/gig-work/</loc>' in sitemap
+    # The vCard is a download, not a page: frozen, but not in the sitemap.
+    assert 'justin-lyons.vcf' not in sitemap
     assert (tmp_path / 'blog' / 'tag' / 'gig-work' / 'index.html').is_file()
 
 

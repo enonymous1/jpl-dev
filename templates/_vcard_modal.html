@@ -1,0 +1,38 @@
+<!-- vCard modal, shared by the homepage, blog post pages, and tag
+     pages: all three render the sidebar include, whose Save contact
+     button opens this dialog. Same interaction contract as the
+     location and Pokémon modals: backdrop and close-button clicks and
+     Escape close it, and focus returns to the button that opened it.
+     A vCard is a contact file a phone can import into its address
+     book. The checkboxes pick which fields the download includes —
+     the name is always in, a contact without one isn't much use. The
+     preview is rendered server-side with every field on, and
+     vcard-modal.js re-renders it from the checkboxes as they change;
+     the download builds the selected file in the browser, because the
+     frozen site has no live Python runtime to customize it per click.
+     With JavaScript off, the download link falls back to the full
+     card from /justin-lyons.vcf. Each checkbox line is rendered from
+     the same config as the route, and a test asserts they match. -->
+<div id="vcard-modal" class="repo-modal" hidden data-vcard-name="{{ about.name }}">
+    <div class="repo-modal-backdrop" data-vcard-close></div>
+    <div class="repo-modal-card" role="dialog" aria-modal="true" aria-labelledby="vcard-modal-title">
+        <button type="button" id="vcard-modal-close" class="repo-modal-close" data-vcard-close aria-label="Close contact card details">&times;</button>
+        <p class="repo-modal-kicker">Contact card</p>
+        <h3 id="vcard-modal-title" class="repo-modal-title">Save my contact</h3>
+        <p class="vcard-intro">A vCard is a contact file your phone can import straight into its address book. Pick what to include, then download it.</p>
+        <fieldset class="vcard-fields">
+            <legend>Include in the download</legend>
+            <label class="vcard-field"><input type="checkbox" data-vcard-line="TITLE:{{ about.badges | join(' | ') }}" checked> <span class="vcard-field-label">Job title</span> <span class="vcard-field-value">{{ about.badges | join(' | ') }}</span></label>
+            <label class="vcard-field"><input type="checkbox" data-vcard-line="EMAIL;TYPE=INTERNET:{{ contact_email }}" checked> <span class="vcard-field-label">Email</span> <span class="vcard-field-value">{{ contact_email }}</span></label>
+            <label class="vcard-field"><input type="checkbox" data-vcard-line="URL:{{ site_url }}" checked> <span class="vcard-field-label">Website</span> <span class="vcard-field-value">{{ site_url }}</span></label>
+            <label class="vcard-field"><input type="checkbox" data-vcard-line="URL;TYPE=GitHub:https://github.com/{{ github_user }}" checked> <span class="vcard-field-label">GitHub</span> <span class="vcard-field-value">github.com/{{ github_user }}</span></label>
+            <label class="vcard-field"><input type="checkbox" data-vcard-line="URL;TYPE=LinkedIn:https://linkedin.com/in/{{ linkedin_slug }}" checked> <span class="vcard-field-label">LinkedIn</span> <span class="vcard-field-value">linkedin.com/in/{{ linkedin_slug }}</span></label>
+            <label class="vcard-field"><input type="checkbox" data-vcard-line="ADR;TYPE=HOME:;;Fredericksburg;VA;;;United States" checked> <span class="vcard-field-label">Location</span> <span class="vcard-field-value">Fredericksburg, VA</span></label>
+        </fieldset>
+        <p class="vcard-note">Name is always included. No phone number — it stays unpublished, and a downloadable file publishes it just as much as the page would.</p>
+        <pre class="vcard-preview" id="vcard-preview" aria-label="vCard preview">{{ vcard_text }}</pre>
+        <div class="repo-modal-actions">
+            <a href="{{ url_for('contact_vcf') }}" class="repo-btn" id="vcard-download" download="justin-lyons.vcf">Download vCard</a>
+        </div>
+    </div>
+</div>

@@ -78,6 +78,31 @@ def _sidebar_modal_context():
     return {'location_facts': LOCATION_FACTS, 'pokemon_go': POKEMON_GO}
 
 
+def _vcard_lines():
+    """vCard lines from the same config as the sidebar.
+
+    Single source of truth for the contact card: the /justin-lyons.vcf
+    route, the modal's server-rendered preview, and the modal's
+    per-field checkbox lines all render from these values. No phone
+    number by design: the number stays unpublished, and a downloadable
+    file publishes it just as much as the page would.
+    """
+    given, *middle, family = ABOUT_ME.name.split()
+    return [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        f'FN:{ABOUT_ME.name}',
+        f'N:{family};{given};{" ".join(middle)};;',
+        f'TITLE:{" | ".join(ABOUT_ME.badges)}',
+        f'EMAIL;TYPE=INTERNET:{CONTACT_EMAIL}',
+        f'URL:{SITE_URL}',
+        f'URL;TYPE=GitHub:https://github.com/{GITHUB_USER}',
+        f'URL;TYPE=LinkedIn:https://linkedin.com/in/{LINKEDIN_SLUG}',
+        'ADR;TYPE=HOME:;;Fredericksburg;VA;;;United States',
+        'END:VCARD',
+    ]
+
+
 def _site_context():
     """Site identity values every template renders from (see config/site.py)."""
     return {
@@ -85,6 +110,7 @@ def _site_context():
         'github_user': GITHUB_USER,
         'linkedin_slug': LINKEDIN_SLUG,
         'contact_email': CONTACT_EMAIL,
+        'vcard_text': '\r\n'.join(_vcard_lines()) + '\r\n',
     }
 
 
@@ -197,6 +223,23 @@ def create_app():
             '</rss>\n'
         )
         return Response(xml, mimetype='application/rss+xml')
+
+    @application.route('/justin-lyons.vcf')
+    def contact_vcf():
+        """vCard download, built from the same config as the sidebar.
+
+        This is the full card: the direct link and the no-JavaScript
+        fallback for the modal's download button. The modal's toggles
+        build a subset client-side instead — the frozen site has no live
+        Python runtime to customize the file per click. Lines are
+        CRLF-joined per RFC 2426. Frozen like any other route, so the
+        static site serves it with no live Python runtime.
+        """
+        return Response(
+            '\r\n'.join(_vcard_lines()) + '\r\n',
+            mimetype='text/vcard',
+            headers={'Content-Disposition': 'attachment; filename="justin-lyons.vcf"'},
+        )
 
     @application.route('/retro/')
     def retro():

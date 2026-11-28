@@ -752,7 +752,12 @@ def test_face_stretch_play_modal_is_gone(client):
 def test_sidebar_and_retro_use_role_pills_not_a_title_line(client):
     resp = client.get('/')
     assert b'class="vcard-title"' not in resp.data
-    assert b'IT Manager | Automation' not in resp.data
+    # Scoped to the sidebar: the vCard modal legitimately carries the
+    # joined roles as data (its TITLE field, checkbox value, and
+    # preview), which is a contact-file value, not a displayed title
+    # line. A title line in the sidebar itself is still forbidden.
+    sidebar = resp.data.split(b'<aside class="vcard-sidebar">', 1)[1].split(b'</aside>', 1)[0]
+    assert b'IT Manager | Automation' not in sidebar
     # Role pills, in order, in the sidebar; the first takes the primary
     # badge style. The degree stays in the About bio, not in a pill.
     # The pills are buttons that open definition modals.
@@ -781,6 +786,8 @@ def test_sidebar_has_myspace_tooltip_and_social_row(client):
     assert b'aria-label="GitHub"' in resp.data
     assert b'aria-label="LinkedIn"' in resp.data
     assert b'aria-label="Email"' in resp.data
+    assert b'Save contact' in resp.data
+    assert b'justin-lyons.vcf' in resp.data
     css = client.get('/static/css/vcard.css').data.decode()
     assert '.vcard-tooltip' in css
     assert '.vcard-social' in css
@@ -853,6 +860,62 @@ def test_contact_section_has_map_and_mailto_form(client):
     css = client.get('/static/css/vcard.css').data.decode()
     assert '.contact-map' in css
     assert '.contact-form' in css
+
+
+def test_contact_vcf_download(client):
+    # Built from the same config as the sidebar, so it cannot drift
+    # from the page: same name, email, GitHub, LinkedIn, and site URL.
+    resp = client.get('/justin-lyons.vcf')
+    assert resp.status_code == 200
+    assert resp.mimetype == 'text/vcard'
+    assert 'attachment; filename="justin-lyons.vcf"' in resp.headers['Content-Disposition']
+    body = resp.data.decode()
+    assert body.startswith('BEGIN:VCARD\r\nVERSION:3.0\r\n')
+    assert 'FN:Justin P. Lyons\r\n' in body
+    assert 'N:Lyons;Justin;P.;;\r\n' in body
+    assert 'TITLE:IT Manager | Automation Engineer | Full-Stack Developer\r\n' in body
+    assert 'EMAIL;TYPE=INTERNET:justinplyons@gmail.com\r\n' in body
+    assert 'URL:https://justinlyons.dev\r\n' in body
+    assert 'URL;TYPE=GitHub:https://github.com/enonymous1\r\n' in body
+    assert 'URL;TYPE=LinkedIn:https://linkedin.com/in/justinplyons\r\n' in body
+    assert 'ADR;TYPE=HOME:;;Fredericksburg;VA;;;United States\r\n' in body
+    assert body.endswith('END:VCARD\r\n')
+    # No phone number by design: it stays unpublished, and a
+    # downloadable file publishes it just as much as the page would.
+    assert '322-7999' not in body
+    assert 'TEL' not in body
+
+
+def test_vcard_modal_present_with_field_toggles(client):
+    import re
+
+    resp = client.get('/')
+    assert b'id="vcard-modal-open"' in resp.data
+    assert b'aria-controls="vcard-modal"' in resp.data
+    assert b'id="vcard-modal"' in resp.data
+    assert b'data-vcard-name="Justin P. Lyons"' in resp.data
+    assert b'A vCard is a contact file' in resp.data
+    assert b'Include in the download' in resp.data
+    assert b'id="vcard-preview"' in resp.data
+    assert b'BEGIN:VCARD' in resp.data
+    assert b'id="vcard-download"' in resp.data
+    assert b'href="/justin-lyons.vcf"' in resp.data
+    # Six toggleable fields, all on by default; the name is always in
+    # and has no checkbox. Every checkbox line must match a line of the
+    # route's output, so the modal and the download cannot drift apart.
+    lines = re.findall(rb'data-vcard-line="([^"]+)"', resp.data)
+    assert len(lines) == 6
+    checked = re.findall(rb'<input type="checkbox" data-vcard-line="[^"]+" checked>', resp.data)
+    assert len(checked) == 6
+    vcf = client.get('/justin-lyons.vcf').data.decode()
+    for line in lines:
+        assert line.decode() in vcf
+    # The sidebar — and so the modal — is shared by the blog post and
+    # tag pages too.
+    post = client.get('/blog/interesting-links/')
+    assert b'id="vcard-modal"' in post.data
+    tag = client.get('/blog/tag/gig-work/')
+    assert b'id="vcard-modal"' in tag.data
 
 
 def test_homepage_links_to_retro_mode(client):
