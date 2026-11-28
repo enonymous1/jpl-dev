@@ -75,4 +75,14 @@ The site feature taught me the happy path. The [vCard workbench](https://enonymo
 
 The part I keep coming back to is the Version History tab: the same contact rendered as vCard 2.1, 3.0, and 4.0, with the differing lines highlighted. The 2.1 version uses bare parameters like `TEL;WORK;VOICE` and quoted-printable encoding, 3.0 moves to `TYPE=` parameters, and 4.0 switches to `tel:` URIs and adds `KIND:individual`. Seeing the same person three ways is the fastest way to understand what each version actually changed — and why 3.0 is still the one to ship.
 
-Source for the history and the spec details: the [vCard workbench](https://github.com/enonymous1/vcard-workbench) itself, and the RFCs it implements — [RFC 2426](https://www.rfc-editor.org/rfc/rfc2426) for 3.0 and [RFC 6350](https://www.rfc-editor.org/rfc/rfc6350) for 4.0.
+## Is anything replacing it?
+
+Two things are worth knowing, and the rest is trivia.
+
+**JSContact** is the real successor. [RFC 9553](https://www.rfc-editor.org/rfc/rfc9553) (May 2024) redesigns the contact model from scratch as idiomatic JSON — native localization, strict typing — instead of wrapping vCard's line syntax in brackets, and it pairs with JMAP for modern address-book syncing. For APIs, this is the future. For a file you hand to a phone, it is not there yet: no contacts app imports a `.json` the way it imports a `.vcf`.
+
+**MECARD** is the compact alternative. NTT DoCoMo's format strips the headers and parameters down to a single short string, roughly half the characters of the equivalent vCard, which makes a physically simpler QR code — and iOS and Android cameras still parse it natively. It cannot carry everything a vCard can, so it is a QR shortcut, not a replacement.
+
+The rest are mappings or dead ends. jCard ([RFC 7095](https://www.rfc-editor.org/rfc/rfc7095)) and xCard ([RFC 6351](https://www.rfc-editor.org/rfc/rfc6351)) are JSON and XML renderings of vCard 4.0 that survive in niches — RDAP responses, XMPP — and Portable Contacts and FOAF tried to replace downloadable address books with linkable web profiles in the Web 2.0 era and lost. For a file a phone imports, nothing has displaced vCard. That is why the site ships 3.0.
+
+Source for the history and the spec details: the [vCard workbench](https://github.com/enonymous1/vcard-workbench) itself, and the RFCs it implements — [RFC 2426](https://www.rfc-editor.org/rfc/rfc2426) for 3.0 and [RFC 6350](https://www.rfc-editor.org/rfc/rfc6350) for 4.0, plus [RFC 9553](https://www.rfc-editor.org/rfc/rfc9553) for JSContact.
