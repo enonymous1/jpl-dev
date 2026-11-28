@@ -16,9 +16,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-01">
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-04">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-07">
     <script>
         (function() {
             try {
@@ -40,14 +40,23 @@
                  links: the homepage's tabs.js activates the matching tab
                  from the #hash on load, so #websites and #cv land on the
                  right tab. Blog is the current page. -->
+            <div class="vcard-topbar">
             <nav class="vcard-tabs" aria-label="Portfolio sections">
                 <a href="{{ url_for('index') }}#about">About</a>
-                <a href="{{ url_for('index') }}#projects">Projects</a>
                 <a href="{{ url_for('index') }}#websites">Websites</a>
-                <a href="{{ url_for('index') }}#cv">Curriculum Vitae</a>
+                <a href="{{ url_for('index') }}#projects">Projects</a>
+                <a href="{{ url_for('index') }}#cv">CV</a>
                 <a href="{{ url_for('index') }}#blog" aria-current="page">Blog</a>
+                <a href="{{ url_for('index') }}#videos">Videos</a>
                 <a href="{{ url_for('index') }}#contact">Contact</a>
             </nav>
+            <span class="vcard-tooltip-wrap">
+                <button id="theme-toggle" type="button" class="vcard-theme-toggle" aria-label="Toggle theme" aria-pressed="false" aria-describedby="theme-tooltip">
+                    <i class="bi bi-sun theme-icon-light"></i><i class="bi bi-moon theme-icon-dark hidden"></i>
+                </button>
+                <span class="vcard-tooltip vcard-tooltip--right" id="theme-tooltip" role="tooltip">Toggle light / dark theme</span>
+            </span>
+            </div>
             <article class="blog-post">
                 <p class="blog-back"><a href="{{ url_for('index') }}#blog">&larr; All posts</a></p>
                 <h1 class="blog-post-title">Posts tagged &ldquo;{{ tag }}&rdquo;</h1>
@@ -70,6 +79,7 @@
             {% include "_location_modal.html" %}
             {% include "_pokemon_modal.html" %}
             {% include "_vcard_modal.html" %}
+            {% include "_myspace_modal.html" %}
         </div>
     </div>
 </div>
@@ -82,6 +92,7 @@ window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_defi
 <script src="{{ url_for('static', filename='location-modal.js') }}?v=20261101-01"></script>
 <script src="{{ url_for('static', filename='pokemon-modal.js') }}?v=20261121-01"></script>
 <script src="{{ url_for('static', filename='vcard-modal.js') }}?v=20261128-01"></script>
+<script src="{{ url_for('static', filename='myspace-modal.js') }}?v=20261128-01"></script>
 {% include "_analytics.html" %}
 </body>
 </html>

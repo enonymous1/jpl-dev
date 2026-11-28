@@ -421,21 +421,61 @@ body.vcard-page {
    rounded only where it meets the card (top-right) and where it ends
    (bottom-left), so it reads as part of the card instead of a separate
    full-width bar sitting on top of it. */
-.vcard-tabs {
+/* The topbar is the pill anchored to the main card's top-right corner:
+   the section tabs plus the icon-only theme toggle at the far right.
+   The toggle sits OUTSIDE the tablist element (a tablist must only
+   contain tabs) but inside the same pill, so it reads as one bar. The
+   pill styling lives on the wrapper; the nav inside is just the flex
+   row of tabs. */
+.vcard-topbar {
     position: absolute;
     top: 0;
     right: 0;
+    z-index: 1;
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    align-items: stretch;
+    gap: 8px;
     background: var(--bg-color);
     border: 1px solid var(--border-color);
     border-top: none;
     border-right: none;
     border-radius: 0 var(--vcard-radius) 0 var(--vcard-radius);
     padding: 10px 12px;
+}
+
+.vcard-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
     margin: 0;
-    z-index: 1;
+    /* The pill's background and padding live on .vcard-topbar; the nav
+       inside carries none of its own, so a page-level nav rule can
+       never paint it again (base.css leaked --header-bg here before
+       its rules were scoped to #main-navbar). */
+    background: none;
+    padding: 0;
+}
+
+/* Icon-only theme toggle at the far right of the topbar, styled like a
+   tab button so it reads as part of the bar; the divider sets it apart
+   as a control, not a section. The moon/sun swap and the aria-label
+   are wired in global-theme.js; the hover explanation is the styled
+   tooltip below it, so global-theme.js leaves title alone when the
+   button carries aria-describedby. */
+.vcard-theme-toggle {
+    background: none;
+    border: none;
+    border-left: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 15px;
+    padding: 6px 6px 6px 14px;
+    margin-left: 4px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.vcard-theme-toggle:hover {
+    color: var(--text-color);
 }
 
 .vcard-tabs button,
@@ -498,13 +538,30 @@ body.vcard-page {
         position: static;
     }
 
-    /* On narrow screens the anchored tabs would overlap content, so
-       they become a normal bar above the sections instead. */
-    .vcard-tabs {
+    /* On narrow screens the anchored topbar would overlap content, so
+       it becomes a normal bar above the sections instead. The nav
+       grows to share the first row with the toggle (instead of taking
+       the whole row and stranding the toggle alone on a third row);
+       the toggle stays top-right, its own height. */
+    .vcard-topbar {
         position: static;
+        flex-wrap: wrap;
         border: 1px solid var(--border-color);
         border-radius: var(--vcard-radius);
         margin-bottom: 20px;
+    }
+
+    .vcard-tabs {
+        /* Basis 0 (not auto): with basis auto the nav's hypothetical
+           size is its ~490px one-row width, so it takes a whole flex
+           line alone and the toggle wraps to its own row. Basis 0 lets
+           both share line 1, the nav growing to fill what is left. */
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .vcard-topbar .vcard-tooltip-wrap {
+        align-self: flex-start;
     }
 
     .vcard-main {
@@ -1178,6 +1235,14 @@ body.repo-modal-open {
     transform: translateY(0);
 }
 
+/* Right-aligned tooltip variant for the topbar theme toggle: the
+   button sits at the far right, so a left-aligned 230px bubble would
+   run off the viewport edge. */
+.vcard-tooltip--right {
+    left: auto;
+    right: 0;
+}
+
 /* Icon-only social row where the retro explainer paragraph used to
    sit. The links duplicate the contact list above in icon form, which
    is the usual vCard pattern; only accounts already on the site are
@@ -1226,6 +1291,14 @@ body.repo-modal-open {
    them on hover; the block display keeps it centred in the 36px box
    instead of sitting on the text baseline. */
 .pokemon-icon {
+    display: block;
+}
+
+/* The MySpace mark is the logo's three little avatars, no wordmark: at
+   24px the word would be illegible, but three filled person
+   silhouettes read. Same block display and currentColor fill as the
+   Poké Ball, so it matches the row and tints on hover. */
+.myspace-icon {
     display: block;
 }
 
@@ -1561,7 +1634,7 @@ html[data-theme="dark"] .location-map iframe {
 
 @media print {
     .vcard-sidebar,
-    .vcard-tabs,
+    .vcard-topbar,
     .resume-print-btn {
         display: none !important;
     }

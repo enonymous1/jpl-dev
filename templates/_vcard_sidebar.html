@@ -21,13 +21,6 @@
                 <li><i class="bi bi-geo-alt"></i> <button type="button" class="vcard-contact-link" id="location-modal-open" aria-haspopup="dialog" aria-controls="location-modal">Fredericksburg, VA</button></li>
             </ul>
             <div class="vcard-sidebar-actions">
-                <span class="vcard-tooltip-wrap">
-                    <a href="{{ url_for('retro') }}" class="repo-btn" aria-label="View the retro skin: the same portfolio in a MySpace-style throwback look" aria-describedby="retro-tooltip">'My' Space</a>
-                    <span class="vcard-tooltip" id="retro-tooltip" role="tooltip">Same portfolio, same information &mdash; in a MySpace-style throwback skin. The clean site stays the default.</span>
-                </span>
-                <button id="theme-toggle" type="button" class="repo-btn" title="Toggle theme" aria-label="Toggle theme" aria-pressed="false">
-                    <i class="bi bi-sun theme-icon-light"></i><i class="bi bi-moon theme-icon-dark hidden"></i> Theme
-                </button>
                 <button type="button" id="vcard-modal-open" class="repo-btn" aria-haspopup="dialog" aria-controls="vcard-modal">
                     <i class="bi bi-person-vcard"></i> Save contact
                 </button>
@@ -43,6 +36,16 @@
                         <line x1="15.4" y1="12" x2="21.8" y2="12" stroke="currentColor" stroke-width="1.6"/>
                         <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
                         <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button type="button" id="myspace-modal-open" aria-haspopup="dialog" aria-controls="myspace-modal" aria-label="Retro mode — the same portfolio in a MySpace-style skin">
+                    <svg class="myspace-icon" viewBox="0 0 30 19" width="24" height="15" aria-hidden="true" focusable="false">
+                        <circle cx="5" cy="5" r="2.7" fill="currentColor"/>
+                        <path d="M0.7 18.8 L0.7 14.5 Q0.7 9.2 5 9.2 Q9.3 9.2 9.3 14.5 L9.3 18.8 Z" fill="currentColor"/>
+                        <circle cx="15" cy="5" r="2.7" fill="currentColor"/>
+                        <path d="M10.7 18.8 L10.7 14.5 Q10.7 9.2 15 9.2 Q19.3 9.2 19.3 14.5 L19.3 18.8 Z" fill="currentColor"/>
+                        <circle cx="25" cy="5" r="2.7" fill="currentColor"/>
+                        <path d="M20.7 18.8 L20.7 14.5 Q20.7 9.2 25 9.2 Q29.3 9.2 29.3 14.5 L29.3 18.8 Z" fill="currentColor"/>
                     </svg>
                 </button>
             </div>

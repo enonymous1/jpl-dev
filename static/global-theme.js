@@ -38,7 +38,12 @@ function _updateThemeToggleButton(theme) {
 
     themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    themeToggle.setAttribute('title',      theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    // No title when the button carries a styled tooltip (aria-describedby):
+    // a native tooltip would double up with the bubble. The 404 nav's
+    // toggle has no tooltip, so it keeps its title.
+    if (!themeToggle.hasAttribute('aria-describedby')) {
+        themeToggle.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function () {

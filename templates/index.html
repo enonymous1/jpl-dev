@@ -19,13 +19,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-01">
     <!-- ?v= cache-bust: vcard.css changed under this same URL and
          browsers/Pages served the stale copy, so the new title size
          and filter pills did not appear. Bump the version whenever
          vcard.css changes. -->
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-04">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-07">
     <!-- Apply the saved theme before first paint, like global-theme.js
          does on load: this copy must stay inline (it runs before the
          external file loads) so the theme never flashes on a dark visit. -->
@@ -52,6 +52,12 @@
         <!-- Main card: tabbed sections, no page reload, so the frozen
              static site needs no live runtime for section switching. -->
         <div class="vcard-main">
+            <!-- The topbar is the pill anchored to the main card's top-right
+                 corner: the section tabs plus the icon-only theme toggle at
+                 the far right. The toggle sits outside the tablist element
+                 (a tablist must only contain tabs) but inside the same
+                 pill, so it reads as one bar. -->
+            <div class="vcard-topbar">
             <nav class="vcard-tabs" role="tablist" aria-label="Portfolio sections">
                 <button type="button" role="tab" aria-selected="true" data-vcard-tab="about">About</button>
                 <button type="button" role="tab" aria-selected="false" data-vcard-tab="websites">Websites</button>
@@ -65,6 +71,13 @@
                 {% endif %}
                 <button type="button" role="tab" aria-selected="false" data-vcard-tab="contact">Contact</button>
             </nav>
+            <span class="vcard-tooltip-wrap">
+                <button id="theme-toggle" type="button" class="vcard-theme-toggle" aria-label="Toggle theme" aria-pressed="false" aria-describedby="theme-tooltip">
+                    <i class="bi bi-sun theme-icon-light"></i><i class="bi bi-moon theme-icon-dark hidden"></i>
+                </button>
+                <span class="vcard-tooltip vcard-tooltip--right" id="theme-tooltip" role="tooltip">Toggle light / dark theme</span>
+            </span>
+            </div>
 
             <section id="vcard-about" data-vcard-section="about" role="tabpanel">
                 <h2 class="vcard-section-title">About Me</h2>
@@ -357,6 +370,7 @@
             {% include "_location_modal.html" %}
             {% include "_pokemon_modal.html" %}
             {% include "_vcard_modal.html" %}
+            {% include "_myspace_modal.html" %}
         </div>
     </div>
 </div>
@@ -390,6 +404,7 @@ window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_defi
 <script src="{{ url_for('static', filename='location-modal.js') }}?v=20261101-01"></script>
 <script src="{{ url_for('static', filename='pokemon-modal.js') }}?v=20261121-01"></script>
 <script src="{{ url_for('static', filename='vcard-modal.js') }}?v=20261128-01"></script>
+<script src="{{ url_for('static', filename='myspace-modal.js') }}?v=20261128-01"></script>
 {% include "_analytics.html" %}
 </body>
 </html>

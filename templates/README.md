@@ -18,6 +18,7 @@ templates/
 ├── _location_modal.html # Shared location modal shell (map + facts carousel)
 ├── _pokemon_modal.html  # Shared Pokémon GO modal shell (trainer + friend code)
 ├── _vcard_modal.html    # Shared vCard modal shell (field toggles + live preview + download)
+├── _myspace_modal.html  # Shared retro-mode modal shell (MySpace skin explainer + link)
 ```
 
 `base.html` is not a master layout: the homepage and retro are standalone

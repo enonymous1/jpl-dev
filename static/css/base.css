@@ -15,25 +15,25 @@ body {
 }
 main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding-bottom: 42px; }
 
-/* 404-page nav shell, kept from the deleted layout.css: this is the only
-   nav on the site (base.html), and these rules still style it — the
-   element padding (no utility sets it) and the link hover background.
-   Moved here rather than dropped so deleting layout.css changes nothing
-   on the one page that uses a nav. */
-nav {
+/* 404-page nav shell, kept from the deleted layout.css: these rules
+   style the one nav on base.html only, so they are scoped to its id.
+   A bare `nav` selector leaked here once (2026-11-28): it painted the
+   vCard tab bars with --header-bg and padded them 1rem, because the
+   tab bars are <nav> elements too. Scoping keeps that from recurring. */
+#main-navbar {
     background: var(--header-bg);
     color: var(--header-text);
     padding: 1rem;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-nav a {
+#main-navbar a {
     color: var(--header-text);
     text-decoration: none;
     padding: 0.5rem 1rem;
     transition: background-color 0.3s ease;
 }
 
-nav a:hover {
+#main-navbar a:hover {
     background: var(--button-hover-bg);
 }

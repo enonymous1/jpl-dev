@@ -1,0 +1,21 @@
+<!-- Retro-mode modal, shared by the homepage, blog post pages, and
+     tag pages: all three render the sidebar include, whose MySpace
+     button opens this dialog. Same interaction contract as the
+     location, Pokémon, and vCard modals: backdrop and close-button
+     clicks and Escape close it, and focus returns to the button that
+     opened it. The button is the MySpace logo's three little avatars,
+     no wordmark — at 24px the word would be illegible, but three
+     person silhouettes read. The link goes to /retro/, the MySpace-
+     style skin over the same portfolio data. -->
+<div id="myspace-modal" class="repo-modal" hidden>
+    <div class="repo-modal-backdrop" data-myspace-close></div>
+    <div class="repo-modal-card pokemon-card" role="dialog" aria-modal="true" aria-labelledby="myspace-modal-title">
+        <button type="button" id="myspace-modal-close" class="repo-modal-close" data-myspace-close aria-label="Close retro mode details">&times;</button>
+        <p class="repo-modal-kicker">Retro mode</p>
+        <h3 id="myspace-modal-title" class="repo-modal-title">MySpace-style skin</h3>
+        <p class="pokemon-intro">The same portfolio in a MySpace-style throwback skin — same information, different decade. No autoplay music, no fake friends, no flashing. Top 8 showcase, its own light/dark toggle, and the same repo data underneath.</p>
+        <div class="repo-modal-actions">
+            <a href="{{ url_for('retro') }}" class="repo-btn">Visit retro mode</a>
+        </div>
+    </div>
+</div>

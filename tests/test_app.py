@@ -774,14 +774,15 @@ def test_sidebar_and_retro_use_role_pills_not_a_title_line(client):
     assert b'<p>Fredericksburg, VA</p>' in retro.data
 
 
-def test_sidebar_has_myspace_tooltip_and_social_row(client):
+def test_sidebar_social_row_has_myspace_button(client):
     resp = client.get('/')
     assert b'View Projects' not in resp.data
-    assert b"'My' Space" in resp.data
-    assert b'id="retro-tooltip"' in resp.data
-    assert b'Same portfolio, same information' in resp.data
-    assert b'Retro mode is the same portfolio' not in resp.data
-    assert b'id="theme-toggle"' in resp.data
+    # The 'My' Space text button and its tooltip are gone: retro mode is
+    # a social-row icon now (the logo's three avatars), opening a modal.
+    assert b"'My' Space" not in resp.data
+    assert b'id="retro-tooltip"' not in resp.data
+    assert b'id="myspace-modal-open"' in resp.data
+    assert b'id="myspace-modal"' in resp.data
     assert b'class="vcard-social"' in resp.data
     assert b'aria-label="GitHub"' in resp.data
     assert b'aria-label="LinkedIn"' in resp.data
@@ -792,6 +793,59 @@ def test_sidebar_has_myspace_tooltip_and_social_row(client):
     assert '.vcard-tooltip' in css
     assert '.vcard-social' in css
     assert '.vcard-small' not in css
+
+
+def test_theme_toggle_in_topbar_not_sidebar(client):
+    resp = client.get('/')
+    assert b'class="vcard-topbar"' in resp.data
+    assert b'id="theme-toggle"' in resp.data
+    assert b'class="vcard-theme-toggle"' in resp.data
+    assert b'aria-describedby="theme-tooltip"' in resp.data
+    assert b'id="theme-tooltip"' in resp.data
+    assert b'Toggle light / dark theme' in resp.data
+    # The toggle moved out of the sidebar into the topbar: the aside
+    # must not contain it, and the topbar must.
+    sidebar = resp.data.split(b'<aside class="vcard-sidebar">', 1)[1].split(b'</aside>', 1)[0]
+    assert b'id="theme-toggle"' not in sidebar
+    topbar = resp.data.split(b'class="vcard-topbar"', 1)[1].split(b'</div>', 1)[0]
+    assert b'id="theme-toggle"' in topbar
+    # The blog post and tag pages carry the same topbar toggle.
+    post = client.get('/blog/interesting-links/')
+    assert b'class="vcard-topbar"' in post.data
+    assert b'id="theme-toggle"' in post.data
+    tag = client.get('/blog/tag/gig-work/')
+    assert b'class="vcard-topbar"' in tag.data
+    assert b'id="theme-toggle"' in tag.data
+
+
+def test_vcard_tabs_nav_carries_no_background_or_padding(client):
+    # Regression (2026-11-28): base.css had a bare `nav` rule that painted
+    # the tab bars with --header-bg (#333 in light mode) and padded them
+    # 1rem, because the tab bars are <nav> elements too. The pill's
+    # background and padding live on .vcard-topbar now; the nav inside
+    # carries none of its own, and the 404 rules are scoped to its id.
+    css = client.get('/static/css/vcard.css').data.decode()
+    tabs_rule = css.split('.vcard-tabs {', 1)[1].split('}', 1)[0]
+    assert 'background: none' in tabs_rule
+    assert 'padding: 0' in tabs_rule
+    base = client.get('/static/css/base.css').data.decode()
+    assert '\nnav {' not in base
+    assert '#main-navbar {' in base
+
+
+def test_myspace_modal_present_with_retro_link(client):
+    resp = client.get('/')
+    assert b'id="myspace-modal"' in resp.data
+    assert b'MySpace-style skin' in resp.data
+    assert b'No autoplay music, no fake friends, no flashing' in resp.data
+    assert b'href="/retro/"' in resp.data
+    assert b'Visit retro mode' in resp.data
+    # The sidebar — and so the modal — is shared by the blog post and
+    # tag pages too.
+    post = client.get('/blog/interesting-links/')
+    assert b'id="myspace-modal"' in post.data
+    tag = client.get('/blog/tag/gig-work/')
+    assert b'id="myspace-modal"' in tag.data
 
 
 def test_repo_card_footer_anchors_github_button_and_socials_centered(client):
@@ -921,7 +975,7 @@ def test_vcard_modal_present_with_field_toggles(client):
 def test_homepage_links_to_retro_mode(client):
     resp = client.get('/')
     assert b'/retro/' in resp.data
-    assert b"'My' Space" in resp.data
+    assert b'id="myspace-modal-open"' in resp.data
 
 
 def test_retro_page_is_a_skin_not_a_second_portfolio(client):
@@ -1086,7 +1140,7 @@ def test_homepage_vcard_tabs(client):
     # The old sticky contact footer is gone: sidebar + Contact tab cover it.
     assert b"Let's Connect" not in resp.data
     # Homepage is standalone: no global top nav, but the theme toggle
-    # moved into the sidebar so light/dark is still reachable.
+    # moved into the topbar so light/dark is still reachable.
     assert b'id="main-navbar"' not in resp.data
     assert b'id="theme-toggle"' in resp.data
 
