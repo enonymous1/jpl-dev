@@ -25,7 +25,7 @@
          and filter pills did not appear. Bump the version whenever
          vcard.css changes. -->
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-08">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-09">
     <!-- Apply the saved theme before first paint, like global-theme.js
          does on load: this copy must stay inline (it runs before the
          external file loads) so the theme never flashes on a dark visit. -->
@@ -287,7 +287,7 @@
             {% if posts %}
             <section id="vcard-blog" data-vcard-section="blog" role="tabpanel" hidden>
                 <h2 class="vcard-section-title">Blog</h2>
-                <p class="blog-feed"><a href="{{ url_for('feed') }}"><i class="bi bi-rss"></i> RSS feed</a></p>
+                <p class="blog-feed"><a href="{{ url_for('feed') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-rss"></i> RSS feed</a></p>
                 <div class="projects-controls">
                     <label class="projects-search-wrap">
                         <i class="bi bi-search" aria-hidden="true"></i>

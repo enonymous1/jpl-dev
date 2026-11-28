@@ -246,6 +246,36 @@ def test_blog_tag_page_has_no_share_buttons(client):
     assert b'id="share-copy"' not in page.data
 
 
+def test_blog_list_is_a_card_grid():
+    """Blog posts render as a card grid, not a plain list.
+
+    Two columns on desktop, one below 800px, summaries clamped to
+    three lines so a long post does not stretch its card. The old
+    list rules (row dividers, first-child exception) are gone.
+    """
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text(
+        encoding='utf-8'
+    )
+    blog_list = css.split('\n.blog-list {')[1].split('}')[0]
+    assert 'display: grid;' in blog_list
+    assert 'grid-template-columns: repeat(2, minmax(0, 1fr));' in blog_list
+    blog_item = css.split('\n.blog-item {')[1].split('}')[0]
+    assert 'border: 1px solid var(--border-color);' in blog_item
+    assert 'border-radius: 12px;' in blog_item
+    summary = css.split('\n.blog-summary {')[1].split('}')[0]
+    assert '-webkit-line-clamp: 3;' in summary
+    assert '.blog-item:first-child' not in css
+    assert '.blog-list {\n        grid-template-columns: 1fr;\n    }' in css
+
+
+def test_blog_rss_feed_opens_in_new_tab(client):
+    """The RSS link opens in a new tab: the feed renders as a bare
+    XML tree with no site navigation, so it is a no-path-back link."""
+    page = client.get('/')
+    assert page.status_code == 200
+    assert b'<a href="/feed.xml" target="_blank" rel="noopener noreferrer">' in page.data
+
+
 def test_blog_loader_rejects_bad_posts(tmp_path):
     from config.blog import load_posts
 
