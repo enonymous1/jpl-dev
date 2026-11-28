@@ -14,8 +14,10 @@ section switching, theme) happens in the browser.
 
 Project listings come from GitHub, not a catalog in the repo: a CI step
 snapshots public repo metadata into `static/data/repos.json` on every
-push to main and once daily on a schedule, and the homepage loads that
-snapshot with a live GitHub API fallback. The site
+push to main, and a daily scheduled workflow commits a refreshed
+snapshot back to main, so the committed snapshot stays current even
+without a push. The homepage loads that snapshot with a live GitHub
+API fallback. The site
 has two skins over the same data — the clean vCard homepage (default)
 and an optional MySpace-style retro mode at `/retro/`.
 
@@ -139,8 +141,17 @@ does not deploy.
   Projects / CV / Blog / Videos / Contact), written for this site rather than
   copied from a template. Sections switch without a reload and
   deep-link via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`, `#contact`.
-  The sidebar carries contact info, the 'My' Space retro link, and the
-  theme toggle; there is no global top nav.
+  The sidebar carries contact info, the 'My' Space retro link, the
+  theme toggle, and a Save contact button; there is no global top nav.
+- **Save contact (vCard)** — The sidebar's Save contact button opens a
+  dialog explaining what a vCard is, with toggles for the six fields
+  (job title, email, website, GitHub, LinkedIn, location — all on by
+  default, name always in), a live preview of the `.vcf` text, and the
+  download inside. The download builds the selected file in the
+  browser; the `/justin-lyons.vcf` route serves the full card as a
+  direct link and a no-JavaScript fallback. No phone number by design:
+  it stays unpublished, and a downloadable file publishes it just as
+  much as the page would.
 - **GitHub-driven Projects** — The Projects tab shows the full repo
   inventory with a search box, sort control (recently updated, name,
   stars), and GitHub-style language filter chips (color dot + count)
@@ -148,8 +159,10 @@ does not deploy.
   show, with a Show-all expand control. Clicking a card opens a preview
   modal with the README rendered in the browser (fetched on open,
   cached for the session), repo metadata, and labeled GitHub / Pages
-  site buttons. Thirty-seven repos carry thumbnail images — real screenshots
-  from their READMEs or Pages landing pages, never placeholders.
+  site buttons. Thirty-eight repos carry thumbnail images — real screenshots
+  from their READMEs or Pages landing pages, never placeholders. The
+  Websites tab's 36 cards use dual-shot composites: a desktop capture
+  beside a mobile one, so the thumbnail shows both layouts at once.
 
 ![Projects tab — search, sort, language chips, and thumbnail cards](assets/projects.png)
 
@@ -163,6 +176,15 @@ does not deploy.
   certifications, top skills, and languages, with a Print / Save as PDF
   button. The definition subtitle is clickable: it cycles through a
   short set of Latin quips, then returns to the definition.
+- **Blog** — Markdown posts with strict front matter (`title`, `slug`,
+  `date`, `summary` required; `tags` and `pinned` optional), tag pages,
+  an RSS feed at `/feed.xml`, and search / sort / tag filters in the
+  tab, pinned posts first in every sort. Unfinished posts live in
+  `content/drafts/`, which the loader never reads.
+- **Videos tab** — Hand-curated uploads from two YouTube channels
+  (Justin Lyons and Enonymous1 Gaming), cards link out to YouTube
+  rather than embedding, thumbnails stored locally and never hotlinked,
+  plus a search box across both channels.
 - **Retro Mode** — `/retro/` is a MySpace-style skin over the same
   About and repo data: a curated Top 8 showcase (filled from recent
   repos if a showcase repo is missing), its own light/dark toggle saved
@@ -174,7 +196,15 @@ does not deploy.
 - **Dark/light themes** — Client-side switching with system-preference
   detection, applied before first paint so the theme never flashes.
   The clean site and retro mode remember their themes independently.
-  Screenshots in this README are in dark mode.
+  Screenshots in this README are in dark mode, desktop shots at
+  1280px wide, mobile shots at a 390px phone viewport.
+- **Responsive** — On narrow screens the sidebar stacks above the main
+  card, the tab bar wraps, and the modals fill the viewport. The
+  desktop homepage above and the phone views below are the same page.
+
+| Mobile homepage — sidebar stacked above the card | Mobile vCard modal — toggles, preview, and download fill the screen |
+| --- | --- |
+| ![Mobile homepage — sidebar stacked above the About card](assets/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, and Download vCard](assets/mobile-vcard.png) |
 - **Glossary and role definitions** — Every Tools & Tech pill and every
   role pill under the name opens a modal with a short definition; terms
   with an official source link out to it.
@@ -190,6 +220,12 @@ does not deploy.
   plus a Copy button (the code copies digits-only, which is what the
   game accepts). The About section no longer lists it; retro keeps it
   as a plain line in its Contacting Justin list.
+- **Analytics** — Pageviews are counted twice, by two independent
+  collectors: GoatCounter (`jpl-dev.goatcounter.com`) and sheetcounter,
+  a Google Apps Script + Sheets collector built for this site. The
+  site loads one vendored `count.js` that beacons to the Sheet first,
+  then to GoatCounter. Brave Shields blocks GoatCounter by default;
+  the Sheet collector exists to measure what it misses.
 
 ### Details worth noticing
 
@@ -238,8 +274,11 @@ GitHub Actions. The workflow:
 
 Pull requests run the same lint/test/build steps without deploying, and
 the workflow can also be re-run manually (`workflow_dispatch`). It also
-runs on a daily schedule (12:00 UTC) so the repo snapshot stays fresh
-even without a push.
+runs on a daily schedule (12:00 UTC), which regenerates the repo
+snapshot into the deploy artifact. A second workflow
+(`.github/workflows/refresh-repos.yml`) runs daily at 13:00 UTC and
+commits the refreshed `repos.json` snapshot back to `main`, so the
+snapshot tracked in the repo stays current even without a push.
 
 GitHub Pages must be configured to deploy from **GitHub Actions** (not
 from a branch folder), because `docs/` is build output and is not
