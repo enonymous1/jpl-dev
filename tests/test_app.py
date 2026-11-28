@@ -1,5 +1,7 @@
 """Smoke tests for the portfolio app: every route renders, 404s are handled."""
 
+from pathlib import Path
+
 import pytest
 
 from app import create_app
@@ -194,6 +196,54 @@ def test_blog_post_external_links_open_in_new_tab(client):
         b'target="_blank" rel="noopener noreferrer"' in post.data
     )
     assert b'href="https://www.rfc-editor.org/rfc/rfc2426" target="_blank"' in post.data
+
+
+def test_blog_post_share_buttons(client):
+    """Post pages carry share buttons; the links are plain share intents.
+
+    X / Facebook / LinkedIn / Reddit open in a new tab with the encoded
+    canonical URL; the email link does not (mailto: has nowhere to open).
+    Copy link and the native share button are wired by share-buttons.js;
+    the native button starts hidden — it only appears when the Web
+    Share API exists.
+    """
+    post = client.get('/blog/vcard-explained-by-building-one/')
+    assert post.status_code == 200
+    encoded = b'https%3A//justinlyons.dev/blog/vcard-explained-by-building-one/'
+    assert b'twitter.com/intent/tweet?text=' in post.data
+    assert b'facebook.com/sharer/sharer.php?u=' + encoded in post.data
+    assert b'linkedin.com/sharing/share-offsite/?url=' + encoded in post.data
+    assert b'reddit.com/submit?url=' + encoded in post.data
+    assert b'target="_blank" rel="noopener noreferrer" aria-label="Share on X"' in post.data
+    assert b'&amp;body=' + encoded + b'" aria-label="Share by email"' in post.data
+    assert b'id="share-copy"' in post.data
+    assert (
+        b'data-copy-url="https://justinlyons.dev/blog/vcard-explained-by-building-one/"'
+        in post.data
+    )
+    assert b'Copy link</span>' in post.data
+    assert b'id="share-native"' in post.data
+    assert b'aria-label="Share\xe2\x80\xa6" hidden>' in post.data
+    assert b'js/share-buttons.js' in post.data
+
+
+def test_share_native_button_stays_hidden_without_web_share_api():
+    """Tailwind's [hidden] rule loses to vcard.css's display rule.
+
+    The native share button starts hidden and is only unhidden by JS
+    when navigator.share exists, so the CSS must hide it explicitly.
+    """
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text(
+        encoding='utf-8'
+    )
+    assert '.blog-share-btn[hidden] {' in css
+    assert 'display: none;' in css.split('.blog-share-btn[hidden] {')[1].split('}')[0]
+
+
+def test_blog_tag_page_has_no_share_buttons(client):
+    page = client.get('/blog/tag/vcard/')
+    assert page.status_code == 200
+    assert b'id="share-copy"' not in page.data
 
 
 def test_blog_loader_rejects_bad_posts(tmp_path):
