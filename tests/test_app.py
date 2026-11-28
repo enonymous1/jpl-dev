@@ -642,10 +642,17 @@ def test_blog_tag_page_lists_only_matching_posts(client):
     assert b'iSecretShop Explained' in resp.data
     assert b'Choosing a Password Manager' not in resp.data
     assert b'2 posts' in resp.data
+    # The passwords tag is now shared by two posts (password manager,
+    # locked-out-of-Windows recovery).
+    passwords = client.get('/blog/tag/passwords/')
+    assert passwords.status_code == 200
+    assert b'Choosing a Password Manager' in passwords.data
+    assert b'Locked Out of Windows' in passwords.data
+    assert b'2 posts' in passwords.data
     # A single-post tag still renders, with the singular count.
-    single = client.get('/blog/tag/passwords/')
+    single = client.get('/blog/tag/windows/')
     assert single.status_code == 200
-    assert b'Choosing a Password Manager' in single.data
+    assert b'Locked Out of Windows' in single.data
     assert b'1 post' in single.data
     assert b'2 posts' not in single.data
     assert client.get('/blog/tag/no-such-tag/').status_code == 404
@@ -662,7 +669,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">10</span>' in html
+    assert '>All <span class="lang-count">11</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Items carry the data the filter reads; the filter script loads.
