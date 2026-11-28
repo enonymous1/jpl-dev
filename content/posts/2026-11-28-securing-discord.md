@@ -19,6 +19,18 @@ This is practitioner advice, not a sponsored roundup. There are no affiliate lin
 - **App vs web:** web is enough for most people, and it is the better privacy default. The desktop app only wins for system-wide push-to-talk, the game overlay, and heavier voice and streaming.
 - **Keep it that way:** a five-minute monthly check of sessions, authorized apps, connections, and those toggles.
 
+The whole job, in order:
+
+<div style="max-width:560px; margin:0 auto 14px; text-align:center;">
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; background:var(--bg-secondary);"><strong>1. Install clean</strong><br><span style="color:var(--text-secondary);">Official download only, no mods or plugins</span></div>
+  <div style="font-size:18px; color:var(--text-secondary); margin:2px 0;">↓</div>
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; background:var(--bg-secondary);"><strong>2. Lock the account</strong><br><span style="color:var(--text-secondary);">Unique password, authenticator-app 2FA, audit sessions</span></div>
+  <div style="font-size:18px; color:var(--text-secondary); margin:2px 0;">↓</div>
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; background:var(--bg-secondary);"><strong>3. Tighten privacy</strong><br><span style="color:var(--text-secondary);">Server DMs off, spam filter on, data toggles off</span></div>
+  <div style="font-size:18px; color:var(--text-secondary); margin:2px 0;">↓</div>
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; background:var(--bg-secondary);"><strong>4. Monthly check</strong><br><span style="color:var(--text-secondary);">Five minutes: sessions, apps, connections, toggles</span></div>
+</div>
+
 ## Install clean
 
 The most common way a Discord account gets stolen is not a Discord breach. It is a bad installer, a mod, or a plugin that steals the login token straight out of the app.
@@ -68,7 +80,17 @@ The desktop app is built with web technologies, so the browser version shares mo
 
 The account privacy settings are identical either way, so the checklist above applies whichever you choose.
 
-My call: web is enough for most people on Windows, Mac, Linux, and Chromebook — chat, voice, video, and screen share all work, with no install to keep updated. Pick the app only if you need system-wide push-to-talk, the game overlay, richer notifications, or consistently heavier voice and streaming. On phones, web works but is cramped; the app is the practical choice there.
+Work down the list until one answers yes:
+
+<div style="max-width:560px; margin:0 auto 14px; text-align:center;">
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; background:var(--bg-secondary);"><strong>Want private-er and simpler, mostly chatting?</strong><br><span style="color:var(--text-secondary);">Yes → <strong>Web</strong></span></div>
+  <div style="font-size:18px; color:var(--text-secondary); margin:2px 0;">↓</div>
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; background:var(--bg-secondary);"><strong>Game or stream daily and need push-to-talk, overlay, or high-quality streaming?</strong><br><span style="color:var(--text-secondary);">Yes → <strong>Desktop app</strong></span></div>
+  <div style="font-size:18px; color:var(--text-secondary); margin:2px 0;">↓</div>
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; background:var(--bg-secondary);"><strong>On a phone?</strong><br><span style="color:var(--text-secondary);">Yes → <strong>Mobile app</strong> — web works but is cramped</span></div>
+  <div style="font-size:18px; color:var(--text-secondary); margin:2px 0;">↓</div>
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 14px;">None of the above? Web is the default — chat, voice, video, and screen share all work, with no install to keep updated.</div>
+</div>
 
 ## Keep it that way — five minutes a month
 

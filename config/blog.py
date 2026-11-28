@@ -328,6 +328,17 @@ def related_posts(post: Post, posts: list[Post] | None = None, limit: int = 3) -
     return [other for _, _, other in scored[:limit]]
 
 
+def posts_without_related(posts: list[Post] | None = None) -> list[Post]:
+    """Posts with no Related posts section — nothing shares a tag.
+
+    A new post lands here when its tags are all new (or it has none),
+    so a test can require each one to be deliberately allowlisted
+    rather than silently shipping with an empty Related section.
+    """
+    source = posts if posts is not None else load_posts()
+    return [post for post in source if not related_posts(post, source)]
+
+
 def load_posts(posts_dir: Path | None = None) -> list[Post]:
     """Load every post in ``posts_dir``, pinned first, then newest first.
 

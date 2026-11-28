@@ -1029,20 +1029,33 @@ body.repo-modal-open {
     margin: 0 0 8px;
 }
 
-/* Share this post at the foot of a post: plain share-intent links (no
-   third-party scripts, so nothing here tracks the reader) plus a
-   native share button — shown only when the Web Share API exists —
-   and a copy-link button. Icon boxes match the sidebar social row. */
-.blog-share {
-    margin-top: 32px;
-    border-top: 1px solid var(--border-color);
-    padding-top: 20px;
+/* Subnav bar under the topbar on post pages: back link at the left,
+   share buttons at the right, one row on desktop, wrapping on mobile.
+   The bar is separated from the article by a rule, like the Related
+   section is at the foot. */
+.blog-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
 }
 
-.blog-share h2 {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 0 0 12px;
+.blog-subnav .blog-back {
+    margin: 0;
+}
+
+/* Share this post, in the subnav bar: plain share-intent links (no
+   third-party scripts, so nothing here tracks the reader) plus a
+   native share button — shown only when the Web Share API exists —
+   and a copy-link button. Icon boxes match the sidebar social row.
+   No heading here: the section's aria-label names it, and the bar
+   stays one row tall. */
+.blog-share {
+    margin: 0;
 }
 
 .blog-share-row {
@@ -1730,6 +1743,7 @@ html[data-theme="dark"] .location-map iframe {
 @media print {
     .vcard-sidebar,
     .vcard-topbar,
+    .blog-subnav,
     .resume-print-btn {
         display: none !important;
     }

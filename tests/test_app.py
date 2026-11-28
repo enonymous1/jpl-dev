@@ -227,6 +227,33 @@ def test_blog_post_share_buttons(client):
     assert b'js/share-buttons.js' in post.data
 
 
+def test_blog_post_subnav_has_back_link_and_share_buttons(client):
+    """Post pages open with a subnav bar, not a share section at the foot.
+
+    Back link at the left (same "All posts" pattern as the tag pages,
+    to the Blog tab — a plain link, not history.back(), so it works
+    for direct visitors too) and the share buttons at the right, all
+    above the title. The old foot-of-post "Share this post" heading
+    is gone.
+    """
+    post = client.get('/blog/vcard-explained-by-building-one/')
+    assert post.status_code == 200
+    html = post.data.decode()
+    assert 'class="blog-subnav"' in html
+    assert 'href="/#blog">&larr; All posts</a>' in html
+    subnav = html.index('class="blog-subnav"')
+    title = html.index('blog-post-title')
+    assert subnav < title
+    assert html.index('All posts') < title
+    assert html.index('id="share-copy"') < title
+    assert '<h2>Share this post</h2>' not in html
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text(
+        encoding='utf-8'
+    )
+    assert '.blog-subnav {' in css
+    assert 'justify-content: space-between;' in css.split('.blog-subnav {')[1].split('}')[0]
+
+
 def test_share_native_button_stays_hidden_without_web_share_api():
     """Tailwind's [hidden] rule loses to vcard.css's display rule.
 
@@ -737,6 +764,40 @@ def test_blog_related_posts_rank_by_shared_tag_count():
     ]
     assert related_posts(post('lonely', [], 10), [current, one_tag]) == []
     assert related_posts(current, [current, one_tag, two_tags], limit=1) == [two_tags]
+
+
+def test_blog_orphan_posts_are_deliberately_allowlisted():
+    """Every post either cross-links or is on the orphan allowlist.
+
+    Related posts come from shared tags, so a new post whose tags are
+    all new ships with no Related section and no way in from other
+    posts. This fails until the author either gives the post a tag
+    shared with a sibling post or adds it here deliberately — a new
+    orphan can never slip in silently. Related links are reciprocal
+    by construction (shared tags), and this asserts that too.
+    """
+    from config.blog import load_posts, posts_without_related, related_posts
+
+    posts = load_posts()
+    # Standalone topics with no sibling post yet: the bookmarks list
+    # (untagged by design), the vCard explainer, the Dead as Disco
+    # alternatives, the FAR overhaul, and the Gmail Purchases post.
+    allowlisted = {
+        'interesting-links',
+        'vcard-explained-by-building-one',
+        'dead-as-disco-alternatives-xbox-android',
+        'far-overhaul-explained',
+        'gmail-purchases-category-marketing',
+    }
+    orphans = {post.slug for post in posts_without_related(posts)}
+    assert orphans == allowlisted, f'orphan posts changed: {sorted(orphans)}'
+    by_slug = {post.slug: post for post in posts}
+    for post in posts:
+        for other in related_posts(post, posts):
+            assert post in related_posts(other, posts), (
+                f'{post.slug} lists {other.slug} but not vice versa'
+            )
+    assert by_slug['securing-discord'] not in posts_without_related(posts)
 
 
 def test_blog_tab_hidden_with_no_posts(client, tmp_path, monkeypatch):

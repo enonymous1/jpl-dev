@@ -112,6 +112,8 @@ Turn it on in this order:
 
 One nuance worth knowing: storing one-time codes inside the same vault as the password they protect is convenient, and it weakens the second factor — if the vault is ever opened, both factors go together. For your most important accounts, keep the codes in a separate authenticator app. For the long tail of accounts, the built-in authenticator is a reasonable trade.
 
+The same order — manager, then second factor, then audit — is how I locked down Discord; the full checklist is in [Securing Discord (and Keeping It That Way)](/blog/securing-discord/).
+
 ## The maintenance schedule
 
 A password manager is not set-and-forget. It is a garden. The schedule:
