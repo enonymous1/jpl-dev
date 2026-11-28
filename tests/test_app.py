@@ -129,6 +129,37 @@ def test_blog_post_parsing_sorting_and_scaffold(tmp_path):
     assert posts[1].url_path == '/blog/newer/'
 
 
+def test_blog_loader_strips_quoted_front_matter_values(tmp_path):
+    """YAML-style quotes wrap a value; they are not part of it.
+
+    Regression: a quoted title used to render with literal "..." in
+    the h1, the blog card, and the RSS feed (the Dead as Disco post
+    shipped that way). Unquoted values and mismatched quotes are
+    untouched.
+    """
+    from config.blog import load_posts
+
+    (tmp_path / 'quoted.md').write_text(
+        '---\ntitle: "Quoted, With Comma"\nslug: quoted\ndate: 2026-01-03\n'
+        "summary: 'Quoted summary.'\n---\n\nBody.\n",
+        encoding='utf-8',
+    )
+    (tmp_path / 'plain.md').write_text(
+        '---\ntitle: Plain Title\nslug: plain\ndate: 2026-01-02\nsummary: Plain.\n---\n\nBody.\n',
+        encoding='utf-8',
+    )
+    (tmp_path / 'mismatched.md').write_text(
+        '---\ntitle: "Starts quoted\nslug: mismatched\ndate: 2026-01-01\n'
+        'summary: M.\n---\n\nBody.\n',
+        encoding='utf-8',
+    )
+    posts = {post.slug: post for post in load_posts(tmp_path)}
+    assert posts['quoted'].title == 'Quoted, With Comma'
+    assert posts['quoted'].summary == 'Quoted summary.'
+    assert posts['plain'].title == 'Plain Title'
+    assert posts['mismatched'].title == '"Starts quoted'
+
+
 def test_blog_loader_rejects_bad_posts(tmp_path):
     from config.blog import load_posts
 
@@ -488,7 +519,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">8</span>' in html
+    assert '>All <span class="lang-count">9</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Items carry the data the filter reads; the filter script loads.

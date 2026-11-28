@@ -112,7 +112,15 @@ def _parse_front_matter(text: str, path: Path) -> tuple[dict[str, str], str]:
         if ':' not in line:
             raise ValueError(f'{path}: bad front-matter line: {line!r}')
         key, value = line.split(':', 1)
-        fields[key.strip()] = value.strip()
+        value = value.strip()
+        # YAML-style quoting: a value wrapped in matching single or
+        # double quotes is stored without them. The parser used to keep
+        # the quotes, so a quoted title rendered with literal "..." in
+        # the h1, the blog card, and the RSS feed (caught 2026-11-28:
+        # the Dead as Disco post shipped that way).
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in '"\'':
+            value = value[1:-1]
+        fields[key.strip()] = value
     unknown = set(fields) - FRONT_MATTER_KEYS
     if unknown:
         raise ValueError(f'{path}: unknown front-matter keys: {sorted(unknown)}')
