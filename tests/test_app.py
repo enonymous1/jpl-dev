@@ -160,6 +160,42 @@ def test_blog_loader_strips_quoted_front_matter_values(tmp_path):
     assert posts['mismatched'].title == '"Starts quoted'
 
 
+def test_blog_external_links_open_in_new_tab(tmp_path):
+    """Post links off-site open in a new tab; same-site ones do not.
+
+    External links take the reader away from the portfolio with no
+    path back, so they get target="_blank" + rel="noopener noreferrer".
+    Relative links, same-site absolute links, mailto: links, and a
+    link-shaped string inside a code span are all untouched.
+    """
+    from config.blog import load_posts
+
+    (tmp_path / 'links.md').write_text(
+        '---\ntitle: Links\nslug: links\ndate: 2026-01-04\nsummary: L.\n---\n\n'
+        '[outside](https://example.com/page) [inside](/blog/other/) '
+        '[home](https://justinlyons.dev/blog/other/) '
+        '[mail](mailto:someone@example.com) '
+        '`[fake](https://example.com)`\n',
+        encoding='utf-8',
+    )
+    post = load_posts(tmp_path)[0]
+    assert 'href="https://example.com/page" target="_blank" rel="noopener noreferrer"' in post.html
+    assert 'href="/blog/other/" target=' not in post.html
+    assert 'href="https://justinlyons.dev/blog/other/" target=' not in post.html
+    assert 'href="mailto:someone@example.com" target=' not in post.html
+    assert '[fake](https://example.com)' in post.html
+
+
+def test_blog_post_external_links_open_in_new_tab(client):
+    post = client.get('/blog/vcard-explained-by-building-one/')
+    assert post.status_code == 200
+    assert (
+        b'href="https://enonymous1.github.io/vcard-workbench/" '
+        b'target="_blank" rel="noopener noreferrer"' in post.data
+    )
+    assert b'href="https://www.rfc-editor.org/rfc/rfc2426" target="_blank"' in post.data
+
+
 def test_blog_loader_rejects_bad_posts(tmp_path):
     from config.blog import load_posts
 

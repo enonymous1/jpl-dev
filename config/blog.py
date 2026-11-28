@@ -27,14 +27,24 @@ by accident.
 Posts are the author's own files in this repo, so bodies render with
 raw HTML allowed (the ``extra`` extension) and no sanitizer: do not
 feed untrusted Markdown through this loader.
+
+Links to other sites open in a new tab (``target="_blank"`` with
+``rel="noopener noreferrer"``): a post link takes the reader away from
+the portfolio with no path back, so it should not replace the page.
+Same-site links and ``mailto:`` links are untouched.
 """
 
 import re
 from dataclasses import dataclass, field
 from datetime import date
+from html import escape as _escape_html
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
 
 import markdown
+
+from config.site import SITE_URL
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 POSTS_DIR = BASE_DIR / 'content' / 'posts'
@@ -149,6 +159,90 @@ def _parse_bool(value: str, path: Path) -> bool:
     raise ValueError(f'{path}: pinned must be true or false, got {value!r}')
 
 
+_SITE_NETLOC = urlparse(SITE_URL).netloc.lower()
+
+
+def _is_external_link(href: str) -> bool:
+    """True when ``href`` leaves this site (different host).
+
+    Relative links, same-site absolute links, fragments, ``mailto:``
+    and friends have no foreign host and stay in the same tab.
+    Protocol-relative links (``//host/...``) carry a host too.
+    """
+    parsed = urlparse(href)
+    if not parsed.netloc:
+        return False
+    if parsed.scheme not in ('', 'http', 'https'):
+        return False
+    return parsed.netloc.lower() != _SITE_NETLOC
+
+
+class _ExternalLinkRewriter(HTMLParser):
+    """Re-emit HTML, marking external ``<a>`` tags to open in a new tab.
+
+    A parser, not a regex: Markdown bodies allow raw HTML, so only a
+    real parse can tell a link apart from a code sample that mentions
+    one. Everything except the added attributes round-trips verbatim.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.parts: list[str] = []
+
+    @staticmethod
+    def _attrs(attrs: list[tuple[str, str | None]]) -> str:
+        out = []
+        for name, value in attrs:
+            if value is None:
+                out.append(f' {name}')
+            else:
+                out.append(f' {name}="{_escape_html(value, quote=True)}"')
+        return ''.join(out)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attrs = list(attrs)
+        if tag == 'a':
+            href = next((v for k, v in attrs if k == 'href'), None)
+            names = {k for k, _ in attrs}
+            if href is not None and _is_external_link(href):
+                if 'target' not in names:
+                    attrs.append(('target', '_blank'))
+                if 'rel' not in names:
+                    attrs.append(('rel', 'noopener noreferrer'))
+        self.parts.append(f'<{tag}{self._attrs(attrs)}>')
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.parts.append(f'<{tag}{self._attrs(attrs)} />')
+
+    def handle_endtag(self, tag: str) -> None:
+        self.parts.append(f'</{tag}>')
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+    def handle_entityref(self, name: str) -> None:
+        self.parts.append(f'&{name};')
+
+    def handle_charref(self, name: str) -> None:
+        self.parts.append(f'&#{name};')
+
+    def handle_comment(self, data: str) -> None:
+        self.parts.append(f'<!--{data}-->')
+
+    def handle_decl(self, decl: str) -> None:
+        self.parts.append(f'<!{decl}>')
+
+    def handle_pi(self, data: str) -> None:
+        self.parts.append(f'<?{data}>')
+
+
+def _open_external_links_in_new_tab(html: str) -> str:
+    rewriter = _ExternalLinkRewriter()
+    rewriter.feed(html)
+    rewriter.close()
+    return ''.join(rewriter.parts)
+
+
 def parse_post(path: Path) -> Post:
     """Parse one post file, validating its front matter and body."""
     text = path.read_text(encoding='utf-8')
@@ -165,6 +259,7 @@ def parse_post(path: Path) -> Post:
     if not body.strip():
         raise ValueError(f'{path}: post body is empty')
     html = markdown.markdown(body, extensions=['extra', 'sane_lists'], output_format='html5')
+    html = _open_external_links_in_new_tab(html)
     return Post(
         slug=slug,
         title=fields['title'],
