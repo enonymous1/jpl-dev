@@ -440,7 +440,9 @@ body.vcard-page {
     border-top: none;
     border-right: none;
     border-radius: 0 var(--vcard-radius) 0 var(--vcard-radius);
-    padding: 10px 12px;
+    /* Right padding is 0: the theme toggle's 48px width already spans
+       to the pill's edge, so the icon centers in the end cap. */
+    padding: 10px 0 10px 12px;
 }
 
 .vcard-tabs {
@@ -461,14 +463,25 @@ body.vcard-page {
    as a control, not a section. The moon/sun swap and the aria-label
    are wired in global-theme.js; the hover explanation is the styled
    tooltip below it, so global-theme.js leaves title alone when the
-   button carries aria-describedby. */
+   button carries aria-describedby. Centering: the button spans the
+   whole end cap — divider to pill edge, 48px = the old 36px button
+   plus the pill's 12px right padding, which now lives here instead —
+   so the icon centers in the cell the eye actually reads, not just
+   in the button box. A 36px flex button left the moon in the exact
+   same pixels: the old 14px/6px padding had already pushed it 4.5px
+   right of the button's center. */
 .vcard-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 36px;
+    padding: 0;
     background: none;
     border: none;
     border-left: 1px solid var(--border-color);
     color: var(--text-secondary);
     font-size: 15px;
-    padding: 6px 6px 6px 14px;
     margin-left: 4px;
     cursor: pointer;
     border-radius: 10px;
@@ -1348,6 +1361,9 @@ body.repo-modal-open {
 .vcard-tooltip-wrap {
     position: relative;
     display: inline-flex;
+    /* The toggle now has an explicit height, so center it in the wrap
+       instead of letting the wrap's stretch alignment top-align it. */
+    align-items: center;
 }
 
 .vcard-tooltip {

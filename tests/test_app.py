@@ -412,6 +412,32 @@ def test_modal_entrance_animation():
     )
 
 
+def test_theme_toggle_icon_centered_in_end_cap():
+    """The moon/sun sits centered in the topbar's end cap.
+
+    The button spans the whole cap — divider to pill edge, 48px = the
+    old 36px button plus the pill's 12px right padding, which now
+    lives here instead — and flex-centers the icon in it. The old
+    14px/6px padding had pushed the icon 4.5px right of the button's
+    center, and a plain 36px flex button would have left the moon in
+    the exact same pixels.
+    """
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text()
+    toggle = css.split('\n.vcard-theme-toggle {', 1)[1].split('}', 1)[0]
+    assert 'display: inline-flex' in toggle
+    assert 'align-items: center' in toggle
+    assert 'justify-content: center' in toggle
+    assert 'width: 48px' in toggle
+    assert 'height: 36px' in toggle
+    assert 'padding: 0' in toggle
+    assert 'border-left: 1px solid var(--border-color)' in toggle
+    assert 'margin-left: 4px' in toggle
+    topbar = css.split('\n.vcard-topbar {', 1)[1].split('}', 1)[0]
+    assert 'padding: 10px 0 10px 12px' in topbar
+    wrap = css.split('\n.vcard-tooltip-wrap {', 1)[1].split('}', 1)[0]
+    assert 'align-items: center' in wrap
+
+
 def test_blog_loader_rejects_bad_posts(tmp_path):
     from config.blog import load_posts
 
