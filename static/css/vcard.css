@@ -636,6 +636,21 @@ body.repo-modal-open {
     background: rgba(0, 0, 0, 0.6);
 }
 
+/* Modal entrance: the card fades in while rising 8px, matching the
+   tab-section entrance (vcard-section-in) so the two feel like one
+   motion language. The animation runs when the shell's hidden
+   attribute is removed, so it replays on every open. */
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 .repo-modal-card {
     position: relative;
     width: min(720px, 100%);
@@ -653,6 +668,15 @@ body.repo-modal-open {
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
     padding: 28px;
     margin: auto;
+    animation: modal-in 0.2s ease;
+}
+
+/* After the rule above: at equal specificity the later rule wins,
+   so the reduced-motion override must sit below it to take effect. */
+@media (prefers-reduced-motion: reduce) {
+    .repo-modal-card {
+        animation: none;
+    }
 }
 
 /* The repo preview is the only modal that renders README tables, so
@@ -933,10 +957,21 @@ body.repo-modal-open {
     padding: 16px;
     border: 1px solid var(--border-color);
     border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .blog-item:hover {
     border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+/* Reduced motion: the hover lift is a transition, so it must be
+   switched off with the rest of the motion. */
+@media (prefers-reduced-motion: reduce) {
+    .blog-item {
+        transition: none;
+    }
 }
 
 /* Blog cards collapse to one column on narrow screens. This block

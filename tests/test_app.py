@@ -373,6 +373,45 @@ def test_license_split_code_mit_content_reserved():
     assert 'not covered by the MIT License' in license_section
 
 
+def test_blog_card_hover_lift_matches_repo_cards():
+    """Blog cards lift on hover like repo cards do.
+
+    The card grid shipped with a border-color hover only; repo cards
+    lift 2px with a shadow. Same values, same 0.2s timing.
+    """
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text()
+    base = css.split('\n.blog-item {', 1)[1].split('}', 1)[0]
+    assert 'transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease' in base
+    hover = css.split('\n.blog-item:hover {', 1)[1].split('}', 1)[0]
+    assert 'border-color: var(--primary-color)' in hover
+    assert 'transform: translateY(-2px)' in hover
+    assert 'box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14)' in hover
+    assert (
+        '@media (prefers-reduced-motion: reduce) {\n'
+        '    .blog-item {\n'
+        '        transition: none;\n'
+        '    }\n'
+        '}' in css
+    )
+
+
+def test_modal_entrance_animation():
+    """Opening a modal fades the card in; reduced motion switches it off."""
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text()
+    assert '@keyframes modal-in' in css
+    assert 'transform: translateY(8px) scale(0.98)' in css
+    assert 'transform: translateY(0) scale(1)' in css
+    card = css.split('\n.repo-modal-card {', 1)[1].split('}', 1)[0]
+    assert 'animation: modal-in 0.2s ease' in card
+    assert (
+        '@media (prefers-reduced-motion: reduce) {\n'
+        '    .repo-modal-card {\n'
+        '        animation: none;\n'
+        '    }\n'
+        '}' in css
+    )
+
+
 def test_blog_loader_rejects_bad_posts(tmp_path):
     from config.blog import load_posts
 
