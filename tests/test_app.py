@@ -303,6 +303,55 @@ def test_blog_rss_feed_opens_in_new_tab(client):
     assert b'<a href="/feed.xml" target="_blank" rel="noopener noreferrer">' in page.data
 
 
+def test_og_image_and_favicon_on_every_page(client):
+    """Every page names the JPL-DEV social card, never the avatar.
+
+    Facebook's scraper found no og:image, so it picked the sidebar
+    avatar for the preview. The explicit card replaces that guess on
+    every surface, including the 404 page.
+    """
+    import struct
+    import xml.etree.ElementTree as ET
+
+    def png_dimensions(path):
+        with open(path, 'rb') as f:
+            header = f.read(33)
+        assert header[:8] == b'\x89PNG\r\n\x1a\n'
+        return struct.unpack('>II', header[16:24])
+
+    static = Path(__file__).resolve().parent.parent / 'static' / 'images'
+    assert png_dimensions(static / 'og-card.png') == (1200, 630)
+    assert png_dimensions(static / 'apple-touch-icon.png') == (180, 180)
+    ET.parse(static / 'favicon.svg')  # must be well-formed XML
+
+    og_image = (
+        b'<meta property="og:image" content="https://justinlyons.dev/static/images/og-card.png">'
+    )
+    for path, status in (
+        ('/', 200),
+        ('/blog/vcard-explained-by-building-one/', 200),
+        ('/blog/tag/vcard/', 200),
+        ('/retro/', 200),
+        ('/no-such-page/', 404),
+    ):
+        page = client.get(path)
+        assert page.status_code == status, path
+        assert og_image in page.data, path
+        assert b'<meta property="og:image:width" content="1200">' in page.data
+        assert b'<meta property="og:image:height" content="630">' in page.data
+        assert b'<meta name="twitter:card" content="summary_large_image">' in page.data
+        assert (
+            b'<meta name="twitter:image" content="https://justinlyons.dev/static/images/og-card.png">'
+            in page.data
+        )
+        assert (
+            b'<link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg">' in page.data
+        )
+        assert (
+            b'<link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png">' in page.data
+        )
+
+
 def test_blog_loader_rejects_bad_posts(tmp_path):
     from config.blog import load_posts
 
