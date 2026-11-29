@@ -148,6 +148,7 @@ PROJECT_THUMBNAILS = {
     'whenwhere-biz-main-site': 'images/project-thumbs/whenwhere-biz-main-site.png',
     'whenwhere-drone-light-shows': 'images/project-thumbs/whenwhere-drone-light-shows.png',
     'whenwhere-biz-coming-soon': 'images/project-thumbs/whenwhere-biz-coming-soon.png',
+    'vcard-workbench': 'images/project-thumbs/vcard-workbench.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -172,6 +173,8 @@ PROJECT_THUMBNAILS = {
 # light shot showed the cream version). Rollout the same day: all 36
 # Websites-tab cards are wide composites now, shot the same way (dark
 # captures, same composite, half-scaled; ~10 MB total for the 36).
+# 2026-11-29: vcard-workbench was the one site the rollout missed —
+# its composite was shot and mapped then, so all 36 cards are wide now.
 # floorplan-studio's mapping switched svg -> png with the rollout:
 # the svg was the repo's own demo render, the png is the live editor.
 # Still no thumbnail for
@@ -202,6 +205,7 @@ WIDE_THUMBNAILS = frozenset(
         'snoodle-pop',
         'ss-space_marine_master_crafted',
         'tech6-cv-generator',
+        'vcard-workbench',
         'video-optimizer-suite',
         'voice-generator',
         'walgreens-photo-prints',

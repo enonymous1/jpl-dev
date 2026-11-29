@@ -417,6 +417,45 @@ body.vcard-page {
     white-space: nowrap;
 }
 
+/* Card controls must read as clickable: the old repo-button hover
+   only swapped the background for a near-identical shade, which was
+   invisible on a dark card, so the hover now takes the primary
+   colour for text and border too — the same treatment the blog tag
+   pills already have. The topic/language pills are real buttons, so
+   they get the same hover, the top chips' filled .active state while
+   their filter applies, and a visible keyboard focus. */
+.vcard-layout .repo-btn:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: var(--accent-color-alpha);
+}
+
+.vcard-layout .repo-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.repo-card-tags button.badge-theme {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.repo-card-tags button.badge-theme:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.repo-card-tags button.badge-theme.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.repo-card-tags button.badge-theme:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
 .vcard-layout .badge-theme {
     border-radius: 999px;
     gap: 5px;

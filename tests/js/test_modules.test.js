@@ -215,7 +215,10 @@ test('sortBlogItems keeps pinned first in every sort', () => {
 });
 
 global.sortWebsites = loader.sortWebsites;
-const { websiteRepoMatches, sortWebsiteRepos } = require('../../static/js/projects.js');
+global.langColor = loader.langColor;
+global.repoSiteUrl = loader.repoSiteUrl;
+global.window = { JPL_CONFIG: { githubUser: 'enonymous1', projectThumbnails: {}, wideThumbnails: [] } };
+const { websiteRepoMatches, sortWebsiteRepos, toggleSearchQuery, toggleLanguageFilter, renderRepoCard } = require('../../static/js/projects.js');
 
 test('websiteRepoMatches filters by language and searches name, description, and topics', () => {
     const repo = { name: 'whenwhere-drone-light-shows', description: 'Drone light shows in Charlottesville', language: 'JavaScript', topics: ['drone-light-show', 'canvas'] };
@@ -243,6 +246,39 @@ test('sortWebsiteRepos keeps web languages first by default, and sorts by recenc
     assert.deepEqual(sortWebsiteRepos(repos, 'web').map((r) => r.name), ['js-site', 'html-site', 'ts-site', 'py-tool']);
     assert.deepEqual(sortWebsiteRepos(repos, 'recent').map((r) => r.name), ['py-tool', 'html-site', 'js-site', 'ts-site']);
     assert.deepEqual(sortWebsiteRepos(repos, 'name').map((r) => r.name), ['html-site', 'js-site', 'py-tool', 'ts-site']);
+});
+
+test('card pill toggles set the topic search or clear it, and the language filter or All', () => {
+    assert.equal(toggleSearchQuery('', 'qr-code'), 'qr-code');
+    assert.equal(toggleSearchQuery('qr-code', 'qr-code'), '');
+    assert.equal(toggleSearchQuery('  QR-Code ', 'qr-code'), '');
+    assert.equal(toggleSearchQuery('parser', 'qr-code'), 'qr-code');
+    assert.equal(toggleLanguageFilter('All', 'TypeScript'), 'TypeScript');
+    assert.equal(toggleLanguageFilter('TypeScript', 'TypeScript'), 'All');
+    assert.equal(toggleLanguageFilter('Python', 'TypeScript'), 'TypeScript');
+});
+
+test('renderRepoCard renders topic and language pills as filter buttons', () => {
+    const repo = {
+        name: 'vcard-workbench',
+        description: 'Client-side vCard workbench',
+        language: 'TypeScript',
+        topics: ['qr-code', 'parser'],
+        html_url: 'https://github.com/enonymous1/vcard-workbench',
+        homepage: 'https://enonymous1.github.io/vcard-workbench/',
+        stargazers_count: 0,
+        forks_count: 0,
+    };
+    const html = renderRepoCard(repo);
+    assert.match(html, /<button[^>]*data-repo-topic="qr-code"/);
+    assert.match(html, /<button[^>]*data-repo-topic="parser"/);
+    assert.match(html, /<button[^>]*data-repo-language="TypeScript"/);
+    assert.doesNotMatch(html, /<span class="badge-theme">qr-code<\/span>/);
+    // The pills matching the active filter carry the active state.
+    const active = renderRepoCard(repo, 'qr-code', 'TypeScript');
+    assert.match(active, /data-repo-topic="qr-code" aria-pressed="true"/);
+    assert.match(active, /data-repo-language="TypeScript" aria-pressed="true"/);
+    assert.match(active, /data-repo-topic="parser" aria-pressed="false"/);
 });
 
 const { VCARD_TABS } = require('../../static/js/tabs.js');

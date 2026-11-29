@@ -159,9 +159,9 @@ does not deploy.
   show, with a Show-all expand control. Clicking a card opens a preview
   modal with the README rendered in the browser (fetched on open,
   cached for the session), repo metadata, and labeled GitHub / Pages
-  site buttons. Thirty-eight repos carry thumbnail images — real screenshots
+  site buttons. Thirty-nine repos carry thumbnail images — real screenshots
   from their READMEs or Pages landing pages, never placeholders. The
-  Websites tab's 36 cards use dual-shot composites: a desktop capture
+  Websites tab's 37 cards use dual-shot composites: a desktop capture
   beside a mobile one, so the thumbnail shows both layouts at once.
 
 ![Projects tab — search, sort, language chips, and thumbnail cards](assets/projects.png)

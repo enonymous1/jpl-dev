@@ -1242,6 +1242,26 @@ def test_repo_card_footer_anchors_github_button_and_socials_centered(client):
     assert 'justify-content: center' in social_block
 
 
+def test_repo_card_pills_are_filter_buttons_with_hover_states(client):
+    # The topic/language pills on a card are buttons that filter the
+    # grid (see the card-pills section in static/js/projects.js), and
+    # the card's buttons get a primary-colour hover so the hovered
+    # control is unmistakable on a dark card.
+    projects_js = client.get('/static/js/projects.js').data
+    assert b'data-repo-topic' in projects_js
+    assert b'data-repo-language' in projects_js
+    assert b'toggleSearchQuery' in projects_js
+    assert b'toggleLanguageFilter' in projects_js
+    css = client.get('/static/css/vcard.css').data.decode()
+    assert '.vcard-layout .repo-btn:hover' in css
+    hover = css.split('.vcard-layout .repo-btn:hover')[1].split('}')[0]
+    assert 'color: var(--primary-color)' in hover
+    assert 'border-color: var(--primary-color)' in hover
+    assert '.repo-card-tags button.badge-theme:hover' in css
+    assert '.repo-card-tags button.badge-theme.active' in css
+    assert '.repo-card-tags button.badge-theme:focus-visible' in css
+
+
 def test_projects_single_grid_with_expand_control(client):
     resp = client.get('/')
     # One grid showing the full inventory, no view toggle: the first
@@ -1644,6 +1664,32 @@ def test_wide_thumbnails_mapping(client):
     css = client.get('/static/css/vcard.css').data.decode()
     wide_rule = css.split('.repo-card-thumb-wide')[1].split('}')[0]
     assert 'aspect-ratio: 9 / 4' in wide_rule
+
+
+def test_every_website_repo_has_a_thumbnail():
+    import json
+
+    from config.projects import PROJECT_THUMBNAILS
+
+    # Mirrors hasWebsite() + filterActiveRepos() in
+    # static/js/repo-loader.js: a repo reaches the Websites grid when
+    # its homepage field is set or it has a Pages site, and forks,
+    # archived repos, and the two hidden-by-design names never do.
+    # This is the guard that would have caught vcard-workbench
+    # shipping without a thumbnail.
+    repos = json.load(open('static/data/repos.json'))
+    sites = {
+        r['name']
+        for r in repos
+        if (r.get('homepage') or r.get('has_pages'))
+        and not r.get('fork')
+        and not r.get('archived')
+        and r['name'] not in ('jpl-dev', 'enonymous1')
+    }
+    assert sites
+    missing = sorted(sites - set(PROJECT_THUMBNAILS))
+    assert not missing, f'website repos without a thumbnail: {missing}'
+    assert 'vcard-workbench' in PROJECT_THUMBNAILS
 
 
 def test_project_card_buttons_are_labeled(client):
