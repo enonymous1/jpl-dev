@@ -33,7 +33,7 @@
          and filter pills did not appear. Bump the version whenever
          vcard.css changes. -->
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-11">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-12">
     <!-- Apply the saved theme before first paint, like global-theme.js
          does on load: this copy must stay inline (it runs before the
          external file loads) so the theme never flashes on a dark visit. -->
@@ -346,7 +346,7 @@
                 {% for section in video_sections %}
                 <div class="video-section">
                 <h3 class="video-section-title">{{ section.platform }} — <a href="{{ section.channel_url }}" target="_blank" rel="noopener">{{ section.channel }} ({{ section.channel_handle }})</a></h3>
-                <div class="video-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="video-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {% for video in section.videos %}
                     {% set video_summary = video.description.split('\n\n')[0] %}
                     <article class="video-card" data-video-title="{{ video.title }}" data-video-description="{{ video_summary }}" data-video-channel="{{ section.channel }}">
@@ -360,6 +360,11 @@
                     </article>
                     {% endfor %}
                 </div>
+                {% if section.videos|length > 12 %}
+                <div class="projects-expand-wrap">
+                    <button type="button" class="projects-expand-btn" data-video-expand aria-expanded="false" hidden>Show all {{ section.videos|length }} videos <i class="bi bi-chevron-down"></i></button>
+                </div>
+                {% endif %}
                 </div>
                 {% endfor %}
                 <p id="videos-no-results" class="text-center py-4 text-sm" style="color:var(--text-secondary)" hidden></p>

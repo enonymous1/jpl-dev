@@ -653,6 +653,31 @@ def test_videos_tab_lists_both_channels(client):
     assert b'Overwatch Arcade fun' not in resp.data
 
 
+def test_videos_grid_is_three_columns_with_capped_gaming_section(client):
+    """Videos read denser: 3 columns on desktop, descriptions clamped
+    to two lines, and the 71-video Gaming section starts capped at 12
+    with a Show all button; the 4-video channel has no cap."""
+    resp = client.get('/')
+    assert resp.status_code == 200
+    assert b'video-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3' in resp.data
+    assert resp.data.count(b'data-video-expand') == 1
+    assert b'Show all 71 videos' in resp.data
+    assert b'data-video-expand aria-expanded="false"' in resp.data
+    # The cap belongs to the Gaming section only: the Justin Lyons
+    # heading comes first, the Gaming heading next, the button last.
+    justin_at = resp.data.find(b'Justin Lyons (@JustinLyons364)')
+    gaming_at = resp.data.find(b'Enonymous1 Gaming')
+    expand_at = resp.data.find(b'data-video-expand')
+    assert justin_at < gaming_at < expand_at
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text()
+    desc = css.split('\n.video-description {', 1)[1].split('}', 1)[0]
+    assert 'display: -webkit-box' in desc
+    assert '-webkit-line-clamp: 2' in desc
+    assert 'overflow: hidden' in desc
+    js = (Path(__file__).resolve().parent.parent / 'static' / 'js' / 'videos.js').read_text()
+    assert 'const VIDEOS_INITIAL_COUNT = 12' in js
+
+
 def test_videos_tab_lists_youtube_uploads(client):
     resp = client.get('/')
     assert resp.status_code == 200

@@ -251,7 +251,7 @@ test('vCard tabs include the Videos tab', () => {
     assert.deepEqual(VCARD_TABS, ['about', 'websites', 'projects', 'cv', 'blog', 'videos', 'contact']);
 });
 
-const { videoMatches } = require('../../static/js/videos.js');
+const { videoMatches, videoVisibleAfterCap, VIDEOS_INITIAL_COUNT } = require('../../static/js/videos.js');
 
 test('videoMatches finds titles, descriptions, and channel names', () => {
     assert.equal(videoMatches('Lego Worlds 1 Billion studs method', '', 'Enonymous1 Gaming', 'lego'), true);
@@ -261,6 +261,16 @@ test('videoMatches finds titles, descriptions, and channel names', () => {
     assert.equal(videoMatches('ANVIL Brone', '', 'Enonymous1 Gaming', 'gaming'), true);
     assert.equal(videoMatches('ANVIL Brone', '', 'Enonymous1 Gaming', ''), true);
     assert.equal(videoMatches('ANVIL Brone', '', 'Enonymous1 Gaming', 'zzz'), false);
+});
+
+test('video cap shows the first twelve matches until expanded', () => {
+    assert.equal(VIDEOS_INITIAL_COUNT, 12);
+    assert.equal(videoVisibleAfterCap(true, 0, false), true);
+    assert.equal(videoVisibleAfterCap(true, 11, false), true);
+    assert.equal(videoVisibleAfterCap(true, 12, false), false);
+    assert.equal(videoVisibleAfterCap(true, 70, false), false);
+    assert.equal(videoVisibleAfterCap(true, 70, true), true);
+    assert.equal(videoVisibleAfterCap(false, 0, true), false);
 });
 
 test('buildVCard renders the full card with CRLF joins', () => {

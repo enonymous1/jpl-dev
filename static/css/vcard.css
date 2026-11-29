@@ -392,11 +392,17 @@ body.vcard-page {
     margin: 0 14px 4px;
 }
 
+/* Two lines, like the blog summary's three: unclamped first
+   paragraphs made the tall cards uneven and the tab very long. */
 .video-description {
     font-size: 13px;
     color: var(--text-secondary);
     line-height: 1.5;
     margin: 0 14px 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* Inside the main card, keep the smaller pieces soft too: repo cards
