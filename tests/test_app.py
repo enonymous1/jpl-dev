@@ -352,6 +352,27 @@ def test_og_image_and_favicon_on_every_page(client):
         )
 
 
+def test_license_split_code_mit_content_reserved():
+    """MIT covers the code; the blog posts are all rights reserved.
+
+    LICENSE stays the canonical MIT text (so GitHub still detects it),
+    and the README states the split — the posts in content/posts/ are
+    not covered by the MIT grant.
+    """
+    repo = Path(__file__).resolve().parent.parent
+    license_text = (repo / 'LICENSE').read_text()
+    assert 'Copyright (c) 2024 enonymous1' in license_text
+    assert 'Permission is hereby granted, free of charge' in license_text
+    assert 'all rights reserved' not in license_text.lower()
+
+    readme = (repo / 'README.md').read_text()
+    license_section = readme.split('## License', 1)[1]
+    assert 'MIT License' in license_section
+    assert 'content/posts/' in license_section
+    assert '© Justin P. Lyons, all rights reserved' in license_section
+    assert 'not covered by the MIT License' in license_section
+
+
 def test_blog_loader_rejects_bad_posts(tmp_path):
     from config.blog import load_posts
 

@@ -321,4 +321,6 @@ not commit it.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+The code in this repository is licensed under the MIT License — see [LICENSE](LICENSE).
+
+The blog posts in `content/posts/` and the site's written content are © Justin P. Lyons, all rights reserved. They are not covered by the MIT License.
