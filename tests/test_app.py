@@ -746,7 +746,7 @@ def test_about_build_cards_and_tool_labels(client):
     assert resp.data.count(b'class="build-card-header"') == 6
     # Contributions sits above the stack block, as one card per project.
     assert b'Contributions' in resp.data
-    assert resp.data.index(b'Contributions') < resp.data.index(b'How This Site Is Built')
+    assert resp.data.index(b'Contributions') < resp.data.index(b'About This Site')
     assert b'Skybrush' in resp.data
     assert b'href="https://skybrush.io"' in resp.data
     assert b'skybrush-io/skybrush-server/pull/52' in resp.data
@@ -772,6 +772,59 @@ def test_about_build_cards_and_tool_labels(client):
     assert b'client-side billing analyzer' in resp.data
     # Tool-group labels are larger and full-strength text color.
     assert b'font-size:0.85rem;color:var(--text-color)' in resp.data
+
+
+def test_about_site_card_shows_live_stats(client):
+    from config.repo_stats import site_stats
+
+    stats = site_stats()
+    resp = client.get('/')
+    html = resp.data.decode()
+    assert '<h2>About This Site</h2>' in html
+    assert f'{stats["posts"]:,} blog posts' in html
+    assert f'{stats["videos"]:,} videos' in html
+    assert f'{stats["repos"]:,} public repos tracked' in html
+    assert f'{stats["sites"]:,} live sites' in html
+    assert 'running since January 2024' in html
+    assert f'{stats["files"]:,} files' in html
+    assert f'{stats["lines"]:,} lines' in html
+    assert f'{stats["py_functions"]:,} Python functions' in html
+    assert f'{stats["py_classes"]:,} Python classes' in html
+
+
+def test_repo_stats_match_git_file_list():
+    import subprocess
+    from pathlib import Path
+
+    from config.repo_stats import site_stats
+
+    # Independent cross-check: git's own file list for the same
+    # suffixes, tracked plus untracked-but-not-ignored, so a new file
+    # still counts before it is committed. The walk counts what is on
+    # disk, so this also catches a stale exclusion list.
+    root = Path(__file__).resolve().parent.parent
+    listed = subprocess.run(
+        [
+            'git',
+            'ls-files',
+            '--cached',
+            '--others',
+            '--exclude-standard',
+            '*.py',
+            '*.js',
+            '*.html',
+            '*.css',
+        ],
+        capture_output=True,
+        text=True,
+        cwd=root,
+        check=True,
+    ).stdout.splitlines()
+    stats = site_stats()
+    assert stats['files'] == len(listed)
+    assert stats['lines'] > stats['files']
+    assert stats['py_functions'] > 0
+    assert stats['py_classes'] > 0
 
 
 def test_blog_tab_post_page_and_feed(client):

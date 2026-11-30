@@ -1915,6 +1915,10 @@ html[data-theme="dark"] .location-map iframe {
     color: var(--text-secondary);
 }
 
+.build-card-stats {
+    margin-top: 8px;
+}
+
 /* Links inside cards read as links: Tailwind's preflight strips the
    default link color and underline, so cards state it explicitly. */
 .build-card a {

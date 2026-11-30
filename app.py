@@ -33,6 +33,7 @@ from config.projects import (
     ROLE_DEFINITIONS,
     WIDE_THUMBNAILS,
 )
+from config.repo_stats import site_stats
 from config.resume import (
     RESUME_CERTIFICATIONS,
     RESUME_EDUCATION,
@@ -111,6 +112,7 @@ def _site_context():
         'linkedin_slug': LINKEDIN_SLUG,
         'contact_email': CONTACT_EMAIL,
         'vcard_text': '\r\n'.join(_vcard_lines()) + '\r\n',
+        'site_stats': site_stats(),
     }
 
 
