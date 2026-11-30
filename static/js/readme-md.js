@@ -3,7 +3,9 @@
 // READMEs use (headings, lists, tables, task lists, code, links) and
 // silently drops the rest (strikethrough, footnotes, HTML blocks)
 // rather than pulling in a Markdown dependency. README HTML is escaped
-// BEFORE parsing, so a README can never inject markup into the page.
+// BEFORE parsing, so a README can never inject markup into the page —
+// with one narrow exception: <img> tags (see mdImgTags below), which
+// are rebuilt from scratch from an allowlist of attributes.
 
 // Resolve a README-relative URL to something loadable: images to the
 // raw file, links to the file view on GitHub. Absolute and anchor URLs
@@ -32,14 +34,47 @@ function mdEmphasis(s) {
             .replace(/\*([^*]+)\*/g, '<em>$1</em>')
             .replace(/_([^_]+)_/g, '<em>$1</em>'))).join('');
 }
+// Raw <img> tags in a README, rebuilt from scratch — the one HTML
+// shape the renderer lets through. renderMarkdown escapes the whole
+// README first, so an <img> arrives here as &lt;img ...&gt; with its
+// attributes entity-encoded; this pass decodes just that tag, keeps
+// only src/alt/width/height (width/height must be plain digits),
+// resolves src through resolveReadmeUrl (relative paths become raw
+// file URLs, javascript:/data:text refused), and re-escapes the values
+// before emitting. Anything else — onerror, style, extra attributes,
+// a refused src — is dropped with the tag. Runs first in mdInline so
+// the emitted tag is protected by the later passes (mdEmphasis skips
+// tag segments; the bare-URL lookbehind skips quoted attributes).
+function mdImgTags(s, repo, branch, githubUser) {
+    return s.replace(/&lt;img\b([\s\S]*?)&gt;/gi, (m, attrs) => {
+        const decoded = attrs
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&amp;/g, '&');
+        const found = {};
+        const attrRe = /\b(src|alt|width|height)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+        let attr;
+        while ((attr = attrRe.exec(decoded)) !== null) found[attr[1]] = attr[2] !== undefined ? attr[2] : attr[3];
+        const url = found.src ? resolveReadmeUrl(found.src, repo, branch, true, githubUser) : '';
+        if (!url) return '';
+        let tag = `<img src="${escHtml(url)}" alt="${escHtml(found.alt || '')}" loading="lazy"`;
+        if (/^\d+$/.test(found.width || '')) tag += ` width="${found.width}"`;
+        if (/^\d+$/.test(found.height || '')) tag += ` height="${found.height}"`;
+        return `${tag}>`;
+    });
+}
 // Small, dependency-free Markdown renderer for READMEs, with the HTML
-// escaped first so a README can never inject markup into the page.
+// escaped first so a README can never inject markup into the page
+// (except allowlisted <img> tags, rebuilt by mdImgTags above).
 // Covers the shapes these READMEs actually use: headings, lists
 // (including task lists), tables, blockquotes, code fences and spans,
 // bold/italic, images, and inline and reference-style links.
 function mdInline(text, repo, branch, refs, githubUser) {
     const codes = [];
-    let s = text.replace(/`([^`]+)`/g, (m, code) => {
+    let s = mdImgTags(text, repo, branch, githubUser);
+    s = s.replace(/`([^`]+)`/g, (m, code) => {
         codes.push(`<code>${code}</code>`);
         return `\u0001CODE${codes.length - 1}\u0001`;
     });

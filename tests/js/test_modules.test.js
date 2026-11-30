@@ -150,6 +150,24 @@ test('renderMarkdown resolves reference links and relative images', () => {
     assert.match(html, /src="https:\/\/raw\.githubusercontent\.com\/enonymous1\/demo\/main\/docs\/shot\.png"/);
 });
 
+test('renderMarkdown renders raw img tags in table cells, resolved to raw URLs', () => {
+    const md = '| Desktop, dark | Desktop, light |\n| --- | --- |\n| <img src="screenshots/desktop.png" width="480" alt="Drone light shows on desktop, dark mode"> | <img src="screenshots/desktop-light.png" width="480" alt="Light mode"> |';
+    const html = renderMarkdown(md, repo, 'main', 'enonymous1');
+    assert.match(html, /<img src="https:\/\/raw\.githubusercontent\.com\/enonymous1\/demo\/main\/screenshots\/desktop\.png" alt="Drone light shows on desktop, dark mode" loading="lazy" width="480">/);
+    assert.match(html, /<img src="https:\/\/raw\.githubusercontent\.com\/enonymous1\/demo\/main\/screenshots\/desktop-light\.png" alt="Light mode" loading="lazy" width="480">/);
+    assert.doesNotMatch(html, /&lt;img/);
+});
+
+test('renderMarkdown drops refused img sources and non-allowlisted img attributes', () => {
+    const md = '<img src="javascript:alert(1)" alt="x"> and <img src="shots/a.png" onerror="alert(1)" style="width:9999px" width="abc" alt="ok">';
+    const html = renderMarkdown(md, repo, 'main', 'enonymous1');
+    assert.doesNotMatch(html, /javascript:/);
+    assert.doesNotMatch(html, /onerror/);
+    assert.doesNotMatch(html, /style=/);
+    assert.doesNotMatch(html, /width="abc"/);
+    assert.match(html, /<img src="https:\/\/raw\.githubusercontent\.com\/enonymous1\/demo\/main\/shots\/a\.png" alt="ok" loading="lazy">/);
+});
+
 test('renderMarkdown autolinks angle-bracket and bare URLs like GitHub', () => {
     const md = 'Live: <https://whenwhere.biz/> — see https://example.com/docs, and [Deployment](#deployment).';
     const html = renderMarkdown(md, repo, 'main', 'enonymous1');
