@@ -103,6 +103,8 @@ A locked-down account drifts. Discord moves toggles in updates, new apps get aut
 | Monthly | Leave servers you no longer use; fewer servers, fewer strangers who can reach you | 5 min |
 | When it happens | Messages you did not send, or a login you do not recognize — change your password first (that logs out all devices), then re-check 2FA and Authorized Apps | As needed |
 
+Printable version of this checklist: [Discord Security Checklist (PDF)](/static/pdfs/discord-security-checklist.pdf) — one page, tick it off each month. It matches the table above; if Discord changes a setting, this post and the PDF are updated together.
+
 ## The short version
 
 Download it only from Discord, install nothing extra on top of it, give it a unique password and an authenticator-app second factor, turn off server DMs and the data toggles, and re-check sessions and authorized apps once a month. Discord will still collect what Discord collects — but nobody else will be able to walk in through the front door.

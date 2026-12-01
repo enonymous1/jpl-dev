@@ -254,6 +254,29 @@ def test_blog_post_subnav_has_back_link_and_share_buttons(client):
     assert 'justify-content: space-between;' in css.split('.blog-subnav {')[1].split('}')[0]
 
 
+def test_blog_post_links_printable_checklist_pdf(client):
+    """The Discord post links its printable checklist PDF, and the file ships.
+
+    The PDF lives in static/pdfs/ so the frozen site serves it at
+    /static/pdfs/discord-security-checklist.pdf; the link in the
+    post must point at that exact path, and the file must be a real
+    PDF — a broken link to a missing download is worse than no link.
+    (static/downloads/ was the first pick, but the stock .gitignore
+    ignores every downloads/ dir, so pdfs/ it is.)
+    """
+    post = client.get('/blog/securing-discord/')
+    assert post.status_code == 200
+    assert b'href="/static/pdfs/discord-security-checklist.pdf"' in post.data
+    pdf = (
+        Path(__file__).resolve().parent.parent
+        / 'static'
+        / 'pdfs'
+        / 'discord-security-checklist.pdf'
+    )
+    assert pdf.is_file()
+    assert pdf.read_bytes()[:5] == b'%PDF-'
+
+
 def test_share_native_button_stays_hidden_without_web_share_api():
     """Tailwind's [hidden] rule loses to vcard.css's display rule.
 
