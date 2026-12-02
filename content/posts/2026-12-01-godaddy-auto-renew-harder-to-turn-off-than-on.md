@@ -9,6 +9,10 @@ pinned: false
 
 Turning auto-renew on in GoDaddy is one click. Turning it off took me six clicks, three pop-ups, a forced survey, and a sales pitch — and at every step the big black button said the opposite of what I was trying to do.
 
+> **Update, December 1, 2026:** I filed all three complaints below the same day I documented the flow — FTC, Virginia Attorney General, and BBB. The new "What filing is actually like" section below is what each form really asks, including the traps I hit in them.
+
+> **Virginia law, in plain terms:** Va. Code §§ 59.1-207.45–207.49 requires a seller to give you a cancellation method at least as easy to use as the way you signed up, and the 2026 amendments (HB 1022 / SB 493, effective July 1, 2026) added cancellation-symmetry rules on top. One click to turn auto-renew on; six clicks, a forced survey, and a retention pitch to turn it off is the opposite of that. That is not a design opinion — it is the exact asymmetry the statute prohibits, and a violation is a prohibited practice under the Virginia Consumer Protection Act. Only a court or the Attorney General can make a final determination about a specific company, but measured against the law's own test, this flow fails it on its face.
+
 This is practitioner advice, not legal advice, and not a sponsored post. There are no affiliate links here. The steps below are the ones I checked on December 1, 2026, for a Microsoft 365 mailbox bought through GoDaddy. Names, email addresses, and the business domain have been removed — the flow is the story, not the account. If a label has moved since then, search Renewals & Billing for its name.
 
 ## TL;DR
@@ -17,6 +21,7 @@ This is practitioner advice, not legal advice, and not a sponsored post. There a
 - **Turn off:** expand the subscription, find the small grey **Cancel Plan** text link, pick a reason in a forced survey, get past a "Save when you stay" retention offer, then confirm. Six clicks minimum.
 - **The trick:** at every step the solid black primary button is **Keep Plan** or **View Pricing and Renew**. "Continue to Cancel" / "Confirm Cancel" are pale outline buttons.
 - **It does not delete your mailbox today.** Turning off auto-renew means it keeps working until the date shown, then it ends unless you manually renew.
+- **Virginia law:** the state's auto-renewal law (Va. Code §§ 59.1-207.45–207.49, as amended July 1, 2026) requires cancellation at least as easy as sign-up. This flow is the opposite of that.
 - **Report it:** FTC at ReportFraud.ftc.gov, your state attorney general's consumer protection office, and the BBB. A copy-paste complaint is at the bottom of this post.
 
 ## What turning it on looks like
@@ -90,7 +95,7 @@ This pattern has a name: cancellation asymmetry — signing up (or opting in) is
 
 - The FTC's 2024 Click-to-Cancel Rule, which would have required cancellation to be at least as easy as sign-up, was vacated in full by the Eighth Circuit on July 8, 2025, on procedural grounds, before its main provisions took effect. It is *not* currently in effect.
 - The FTC still enforces the same conduct under Section 5 of the FTC Act and the Restore Online Shoppers' Confidence Act (ROSCA), and in March 2026 it opened a new rulemaking to revive click-to-cancel. No new rule exists yet.
-- State law is where the teeth currently are. In Virginia, where I am, the automatic-renewal law (Va. Code §§ 59.1-207.45–207.49) requires a cancellation method at least as easy to use as the way you signed up, with amendments adding cancellation-symmetry rules effective July 1, 2026. Roughly 30 states now have their own automatic-renewal laws, some stricter than the vacated federal rule. Check your own state's law before citing it — I am not a lawyer.
+- State law is where the teeth currently are. In Virginia, where I am, the automatic-renewal law (Va. Code §§ 59.1-207.45–207.49) requires a cancellation method at least as easy to use as the way you signed up, with amendments adding cancellation-symmetry rules effective July 1, 2026. That is the standard this flow is measured against — and the flow above is not close to meeting it. Roughly 30 states now have their own automatic-renewal laws, some stricter than the vacated federal rule. Check your own state's law before citing it — I am not a lawyer.
 
 That is why reporting still matters even though the federal rule is gone: complaints are what build the pattern file for the next enforcement action or rulemaking.
 
@@ -111,6 +116,40 @@ This is the one most likely to mediate or investigate for you. Search "[your sta
 Not a regulator. GoDaddy usually replies, and the complaint is public, so it helps other customers see the pattern. Do not put anyone else's email address in the public BBB narrative — describe the product and the flow, and keep identifiers to what GoDaddy needs to find the account.
 
 What to expect: none of these usually fixes one account on the spot. The AG may mediate; the FTC builds a case file; the BBB gets you a company reply. If GoDaddy already charged you after you tried to cancel, that is also a card dispute with your bank — a separate step, not just a complaint.
+
+## What filing is actually like
+
+I filed all three on December 1, 2026. The forms have their own traps, so here is what each one actually asks.
+
+### FTC — ReportFraud.ftc.gov
+
+- On the first question, none of the categories fit. Pick **Something else** — this is a subscription / auto-renewal practice, not a phone or shopping problem.
+- The **Comments** box caps at 3,500 characters. The copy-paste text at the bottom of this post fits.
+- **"Did you pay or send money?"** — answer **No** if no unwanted charge actually happened. Answering Yes makes the form ask for an amount, a payment method, and a date.
+- **There is no file upload.** You cannot attach your screenshots — reference them in the comments text instead ("see attached PDF" will not attach anything, so say you documented every screen).
+- You get a report number when you submit. Keep it. The FTC will not resolve your individual complaint; the report goes into the Consumer Sentinel database that law enforcement uses to spot patterns.
+
+### Your state attorney general — consumer protection
+
+Virginia's form is the longest of the three — six sections — and it is also the only one of the three that takes uploads, so this is where your screenshots actually get attached.
+
+- **Have your evidence ready before you start.** The form takes PDFs, images, Word and Excel files, 5 MB per file and 20 MB total.
+- **Company address:** the form requires a mailing address for the company. GoDaddy's is 100 S. Mill Ave, Suite 1600, Tempe, AZ 85281, godaddy.com.
+- **Amounts:** if you are not seeking money, leave the amounts at $0.00 and pick **Not Applicable / Non-monetary** for how payment was made. Do not guess a purchase date or amount you do not know.
+- **The description box caps at 2,000 characters.** The copy-paste text below fits. If you want the full step-by-step flow in front of the reviewer as well, upload it as a second PDF alongside your screenshots — the form has a separate upload for a full complaint description.
+- **FOIA option on the last page:** pick **"I request that my personal contact information NOT be made available for purposes of FOIA requests."** Closed complaints can be disclosed under public-records law, and your contact details are included unless you ask for them to be left out.
+- **One honest caveat:** Virginia's form says the office handles goods and services for personal, family, or home use, and not transactions for business or commercial use. If your mailbox is a business one, say so plainly and file anyway — the office says it will tell you if a complaint is not theirs and forward it to the right agency. The Virginia symmetry law is still the right law to cite for the practice itself.
+- You get a confirmation number when you submit. In Virginia you can send extra documents later by email to the Consumer Protection Section — quote the confirmation number.
+
+### Better Business Bureau — bbb.org
+
+- Pick **"I want help resolving a problem with a business."** That is the complaint route where BBB forwards it and the business has to reply. The "share my experience" option is just a review, with no response.
+- On the eligibility screen, answer **No** to all of it — it is not buyer's remorse, not a price complaint, not just an apology, not a court case.
+- **"Did the issue occur within the last 12 months?"** — answer **Yes**. It defaults oddly and a No marks the complaint stale.
+- **The description caps at 2,000 characters.** The copy-paste text below fits.
+- **Desired settlement:** pick **Other (requires explanation)** — none of the money options fit a practice change. The explanation is the request at the end of the copy-paste text: an opt-out at purchase, and a turn-off as easy as the turn-on.
+- **The BBB narrative is public. The attachments are not.** The form says supporting documents are shared only with the business to resolve the complaint. So: redact the public text — no one else's email address, no domain — and attach the full, unredacted screenshots as documents. The business already has that account information; the public does not need it.
+- The BBB confirmation page does not show a complaint number. It comes by email — save it when it arrives.
 
 ## Copy-paste complaint
 
@@ -134,6 +173,7 @@ If you publish your own version: redact email addresses and account-holder names
 
 - [ ] Turn off auto-renew on the right subscription only — check the expiry date on the Confirm screen before you click Confirm Cancel
 - [ ] Screenshot every step, including the final "CANCELS [date]" / "Auto-Renew Turned Off" state
+- [ ] Read "What filing is actually like" before you start — each form has its own limits (the FTC has no upload, BBB text is public, the AG has a FOIA opt-out to tick)
 - [ ] FTC — ReportFraud.ftc.gov — attach screenshots
 - [ ] State attorney general — consumer protection complaint — attach screenshots
 - [ ] BBB — bbb.org, File a Complaint — GoDaddy — redacted version only
