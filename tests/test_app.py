@@ -487,7 +487,7 @@ def test_blog_loader_rejects_bad_posts(tmp_path):
 
 def _sidebar_block(data: bytes) -> str:
     text = data.decode()
-    start = text.index('<aside class="vcard-sidebar">')
+    start = text.index('<aside class="vcard-sidebar" id="vcard-sidebar">')
     end = text.index('</aside>', start) + len('</aside>')
     return '\n'.join(line.strip() for line in text[start:end].splitlines() if line.strip())
 
@@ -1216,7 +1216,9 @@ def test_sidebar_and_retro_use_role_pills_not_a_title_line(client):
     # joined roles as data (its TITLE field, checkbox value, and
     # preview), which is a contact-file value, not a displayed title
     # line. A title line in the sidebar itself is still forbidden.
-    sidebar = resp.data.split(b'<aside class="vcard-sidebar">', 1)[1].split(b'</aside>', 1)[0]
+    sidebar = resp.data.split(b'<aside class="vcard-sidebar" id="vcard-sidebar">', 1)[1].split(
+        b'</aside>', 1
+    )[0]
     assert b'IT Manager | Automation' not in sidebar
     # Role pills, in order, in the sidebar; the first takes the primary
     # badge style. The degree stays in the About bio, not in a pill.
@@ -1265,7 +1267,9 @@ def test_theme_toggle_in_topbar_not_sidebar(client):
     assert b'Toggle light / dark theme' in resp.data
     # The toggle moved out of the sidebar into the topbar: the aside
     # must not contain it, and the topbar must.
-    sidebar = resp.data.split(b'<aside class="vcard-sidebar">', 1)[1].split(b'</aside>', 1)[0]
+    sidebar = resp.data.split(b'<aside class="vcard-sidebar" id="vcard-sidebar">', 1)[1].split(
+        b'</aside>', 1
+    )[0]
     assert b'id="theme-toggle"' not in sidebar
     topbar = resp.data.split(b'class="vcard-topbar"', 1)[1].split(b'</div>', 1)[0]
     assert b'id="theme-toggle"' in topbar
@@ -1276,6 +1280,41 @@ def test_theme_toggle_in_topbar_not_sidebar(client):
     tag = client.get('/blog/tag/gig-work/')
     assert b'class="vcard-topbar"' in tag.data
     assert b'id="theme-toggle"' in tag.data
+
+
+def test_sidebar_is_collapsible_with_contact_force_open(client):
+    # The contact card collapses to a slim rail and re-opens from it;
+    # the Contact tab forces it open. No persistence: every load starts
+    # expanded, so a first-time visitor always sees the card.
+    home = client.get('/')
+    assert b'class="vcard-layout"' in home.data
+    assert b'class="vcard-layout sidebar-collapsed"' not in home.data
+    assert b'<aside class="vcard-sidebar" id="vcard-sidebar">' in home.data
+    assert b'id="sidebar-collapse"' in home.data
+    assert b'id="sidebar-expand"' in home.data
+    assert b'aria-controls="vcard-sidebar"' in home.data
+    assert b'aria-expanded="true"' in home.data
+    assert b'js/sidebar.js' in home.data
+    # The same shared sidebar (and toggle) renders on post and tag pages.
+    post = client.get('/blog/interesting-links/')
+    assert b'id="sidebar-collapse"' in post.data
+    assert b'id="sidebar-expand"' in post.data
+    assert b'js/sidebar.js' in post.data
+    tag = client.get('/blog/tag/gig-work/')
+    assert b'id="sidebar-collapse"' in tag.data
+    assert b'id="sidebar-expand"' in tag.data
+    sidebar_js = client.get('/static/js/sidebar.js').data.decode()
+    assert 'sidebar-collapsed' in sidebar_js
+    assert 'shouldForceExpandOnTab' in sidebar_js
+    assert 'expandSidebar' in sidebar_js
+    tabs_js = client.get('/static/js/tabs.js').data.decode()
+    assert 'shouldForceExpandOnTab' in tabs_js
+    assert 'expandSidebar()' in tabs_js
+    css = client.get('/static/css/vcard.css').data.decode()
+    assert '.vcard-layout.sidebar-collapsed {' in css
+    assert '.vcard-layout.sidebar-collapsed .vcard-sidebar {' in css
+    assert '.vcard-sidebar-expand[hidden] {' in css
+    assert '.vcard-sidebar-collapse {' in css
 
 
 def test_vcard_tabs_nav_carries_no_background_or_padding(client):

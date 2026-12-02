@@ -1,4 +1,7 @@
-        <aside class="vcard-sidebar">
+        <aside class="vcard-sidebar" id="vcard-sidebar">
+            <button type="button" id="sidebar-collapse" class="vcard-sidebar-collapse" aria-expanded="true" aria-controls="vcard-sidebar" aria-label="Collapse contact card" title="Collapse contact card">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
             <div class="vcard-profile">
                 <button type="button" class="vcard-avatar-btn" id="avatar-easter-egg">
                     <img src="{{ url_for('static', filename=about.profile_image) }}"

@@ -33,7 +33,7 @@
          and filter pills did not appear. Bump the version whenever
          vcard.css changes. -->
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-14">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-15">
     <!-- Apply the saved theme before first paint, like global-theme.js
          does on load: this copy must stay inline (it runs before the
          external file loads) so the theme never flashes on a dark visit. -->
@@ -54,7 +54,9 @@
      uses base.html and its nav. -->
 <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="vcard-layout">
-        <!-- Sidebar: always-visible profile and contact, vCard-style. -->
+        <!-- Sidebar: collapsible profile and contact, vCard-style.
+             Expanded on every load; sidebar.js owns the toggle. -->
+        {% include "_sidebar_expand.html" %}
         {% include "_vcard_sidebar.html" %}
 
         <!-- Main card: tabbed sections, no page reload, so the frozen
@@ -411,6 +413,7 @@ window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_defi
 <script src="{{ url_for('static', filename='js/blog.js') }}"></script>
 <script src="{{ url_for('static', filename='js/videos.js') }}"></script>
 <script src="{{ url_for('static', filename='js/repo-modal.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
 <script src="{{ url_for('static', filename='js/tabs.js') }}"></script>
 <script src="{{ url_for('static', filename='js/contact.js') }}"></script>
 <script src="{{ url_for('static', filename='avatar-easter-egg.js') }}?v=20261122-01"></script>

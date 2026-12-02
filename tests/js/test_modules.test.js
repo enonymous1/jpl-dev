@@ -13,6 +13,7 @@ const { buildContactMailto } = require('../../static/js/contact.js');
 const { nextFactIndex, prevFactIndex } = require('../../static/location-modal.js');
 const { friendCodeDigits } = require('../../static/pokemon-modal.js');
 const { buildVCard } = require('../../static/vcard-modal.js');
+const { setSidebarCollapsed, shouldForceExpandOnTab } = require('../../static/js/sidebar.js');
 
 const repo = {
     name: 'demo',
@@ -28,6 +29,30 @@ test('escHtml escapes markup and quotes, passes plain text through', () => {
     assert.equal(loader.escHtml('plain'), 'plain');
     assert.equal(loader.escHtml(null), '');
     assert.equal(loader.escHtml(undefined), '');
+});
+
+test('sidebar collapse toggles the layout class and aria-expanded; Contact forces it open', () => {
+    assert.equal(shouldForceExpandOnTab('contact'), true);
+    assert.equal(shouldForceExpandOnTab('about'), false);
+    assert.equal(shouldForceExpandOnTab('videos'), false);
+    const classes = new Set();
+    const layout = { classList: { toggle: (name, force) => { if (force) classes.add(name); else classes.delete(name); }, contains: (name) => classes.has(name) } };
+    const attrs = {};
+    const button = { setAttribute: (key, value) => { attrs[key] = value; } };
+    global.document = {
+        querySelector: (selector) => (selector === '.vcard-layout' ? layout : null),
+        getElementById: () => button,
+    };
+    try {
+        assert.equal(setSidebarCollapsed(true), true);
+        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
+        assert.equal(attrs['aria-expanded'], 'false');
+        assert.equal(setSidebarCollapsed(false), true);
+        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
+        assert.equal(attrs['aria-expanded'], 'true');
+    } finally {
+        delete global.document;
+    }
 });
 
 test('filterActiveRepos drops forks, archived, and hidden repos', () => {

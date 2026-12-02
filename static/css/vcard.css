@@ -69,6 +69,88 @@ body.vcard-page {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
 
+/* Collapsible sidebar (2026-12-02): the layout carries
+   .sidebar-collapsed; the sidebar hides and a slim rail button takes
+   its place. No persistence: every load starts expanded. */
+.vcard-layout.sidebar-collapsed {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.vcard-layout.sidebar-collapsed .vcard-sidebar {
+    display: none;
+}
+
+.vcard-sidebar-collapse {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.vcard-sidebar-collapse:hover {
+    color: var(--primary-color);
+    border-color: var(--border-color);
+    background: var(--accent-color-alpha);
+}
+
+.vcard-sidebar-collapse:focus-visible,
+.vcard-sidebar-expand:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* The expand rail: hidden (attribute) until the layout collapses.
+   The [hidden] rule is explicit because Tailwind's preflight
+   [hidden]{display:none} loses to any vcard.css display rule. */
+.vcard-sidebar-expand {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--vcard-radius);
+    position: sticky;
+    top: 20px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.vcard-sidebar-expand[hidden] {
+    display: none;
+}
+
+.vcard-layout.sidebar-collapsed .vcard-sidebar-expand {
+    display: flex;
+}
+
+.vcard-sidebar-expand:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.vcard-sidebar-expand img {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--vcard-radius);
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+.vcard-sidebar-expand-label {
+    display: none;
+}
+
 .vcard-profile {
     text-align: center;
 }
@@ -593,7 +675,30 @@ body.vcard-page {
     }
 
     .vcard-sidebar {
+        /* Relative, not static: it keeps normal flow exactly like
+           static, and it anchors the absolute collapse button — under
+           static the button would fly to the page's top-right. */
+        position: relative;
+    }
+
+    /* Collapsed on a phone, the rail becomes a full-width bar above
+       the content instead of a narrow column beside it. The collapsed
+       desktop rule is two classes, so this must repeat the selector
+       (same specificity, later in the file) to win back one column. */
+    .vcard-layout.sidebar-collapsed {
+        grid-template-columns: 1fr;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-expand {
+        flex-direction: row;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 10px 14px;
         position: static;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-expand-label {
+        display: inline;
     }
 
     /* On narrow screens the anchored topbar would overlap content, so
@@ -1838,6 +1943,7 @@ html[data-theme="dark"] .location-map iframe {
 
 @media print {
     .vcard-sidebar,
+    .vcard-sidebar-expand,
     .vcard-topbar,
     .blog-subnav,
     .resume-print-btn {

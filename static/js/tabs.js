@@ -25,6 +25,11 @@ function activateVcardTab(name) {
     if (VCARD_TABS.includes(name)) {
         history.replaceState(null, '', '#' + name);
     }
+    // The Contact tab is about reaching him, so it re-opens a collapsed
+    // sidebar (sidebar.js owns the state; the typeof guards keep this
+    // file working on pages that never load it).
+    if (typeof shouldForceExpandOnTab === 'function' && shouldForceExpandOnTab(name)
+        && typeof expandSidebar === 'function') expandSidebar();
 }
 
 // Wiring: only on pages that carry the tab bar (the homepage). The
