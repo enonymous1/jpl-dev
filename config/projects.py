@@ -149,6 +149,7 @@ PROJECT_THUMBNAILS = {
     'whenwhere-drone-light-shows': 'images/project-thumbs/whenwhere-drone-light-shows.png',
     'whenwhere-biz-coming-soon': 'images/project-thumbs/whenwhere-biz-coming-soon.png',
     'vcard-workbench': 'images/project-thumbs/vcard-workbench.png',
+    'gh-actions': 'images/project-thumbs/gh-actions.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -190,6 +191,7 @@ WIDE_THUMBNAILS = frozenset(
         'floorplan-studio',
         'fuzzle',
         'gas-auditor',
+        'gh-actions',
         'gmail-filter-builder',
         'godaddy-billing-analyzer',
         'gsa-mas-offer-checklist',
