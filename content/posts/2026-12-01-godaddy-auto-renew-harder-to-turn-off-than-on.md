@@ -151,6 +151,15 @@ Virginia's form is the longest of the three — six sections — and it is also 
 - **The BBB narrative is public. The attachments are not.** The form says supporting documents are shared only with the business to resolve the complaint. So: redact the public text — no one else's email address, no domain — and attach the full, unredacted screenshots as documents. The business already has that account information; the public does not need it.
 - The BBB confirmation page does not show a complaint number. It comes by email — save it when it arrives.
 
+## Experienced this too?
+
+If GoDaddy's auto-renew flow caught you the same way, two things help — in this order:
+
+1. **File your own complaint.** That is what regulators act on: FTC at ReportFraud.ftc.gov, your state attorney general's consumer protection office, and the BBB. The "What filing is actually like" section above is what each form really asks.
+2. **Add yourself to the anonymous tally.** Five quick questions — state, product, year, whether you were charged after trying to cancel, and an optional amount range. No name, no email, no account details, and no free-text box, so there is nowhere to paste them. The totals show, in aggregate, how many people hit the same wall, and if the count grows large enough I will hand the anonymised totals to a consumer lawyer to evaluate. It is not a complaint, and it is not a substitute for filing one.
+
+[Anonymous tally form](/static/godaddy-auto-renew-form.html)
+
 ## Copy-paste complaint
 
 Adapt the brackets. Do not include anyone else's email address in a public version of this.

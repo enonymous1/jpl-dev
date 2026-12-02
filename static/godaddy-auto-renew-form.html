@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Anonymous tally — GoDaddy auto-renewal experiences</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5;
+    background: Canvas; color: CanvasText;
+  }
+  h1 { font-size: 1.4rem; line-height: 1.3; }
+  p, li { font-size: 0.95rem; }
+  .note {
+    border: 1px solid ButtonBorder; border-radius: 8px; padding: 0.75rem 1rem;
+    background: color-mix(in srgb, CanvasText 6%, Canvas);
+  }
+  label { display: block; font-weight: 600; margin: 1rem 0 0.25rem; }
+  select, button {
+    font: inherit; padding: 0.5rem; width: 100%; box-sizing: border-box;
+    background: Field; color: FieldText; border: 1px solid ButtonBorder; border-radius: 6px;
+  }
+  fieldset { border: 1px solid ButtonBorder; border-radius: 6px; margin: 1rem 0 0; padding: 0.75rem 1rem; }
+  legend { font-weight: 600; padding: 0 0.25rem; }
+  fieldset label { display: block; font-weight: 400; margin: 0.35rem 0; }
+  fieldset input { margin-right: 0.4rem; }
+  button[type="submit"] {
+    margin-top: 1.25rem; background: ButtonFace; color: ButtonText;
+    font-weight: 600; cursor: pointer;
+  }
+  button[type="submit"]:disabled { opacity: 0.5; cursor: default; }
+  #status { margin-top: 1rem; font-weight: 600; }
+  #status.error { color: #c0392b; }
+  @media (prefers-color-scheme: dark) { #status.error { color: #ff8a7a; } }
+  a { color: LinkText; }
+  .back { font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<p class="back"><a href="/blog/godaddy-auto-renew-harder-to-turn-off-than-on/">&larr; Back to the GoDaddy auto-renew post</a></p>
+<h1>Anonymous tally: GoDaddy auto-renewal experiences</h1>
+
+<p>Did GoDaddy's auto-renew flow catch you too? This is an <strong>anonymous tally</strong> — five quick questions, no free-text box, and <strong>no name, email, or account details</strong>. Please do not enter any of those anywhere on this page.</p>
+
+<div class="note">
+  <p><strong>What this is for:</strong> showing, in aggregate, how many people hit the same wall — and, if the count grows large enough, handing the anonymised totals to a consumer lawyer to evaluate. It is not a complaint, and it is not legal advice.</p>
+  <p><strong>What actually moves regulators:</strong> filing your own complaint. The post explains how — FTC at ReportFraud.ftc.gov, your state attorney general's consumer protection office, and the BBB. Do that first; this tally is extra, not instead.</p>
+</div>
+
+<div id="not-open" class="note" hidden>
+  <p><strong>Submissions are not open yet.</strong> The tally backend is being connected. The form below will work once it is — check back soon, or file your own complaint in the meantime (see the post).</p>
+</div>
+
+<form id="tally-form" hidden>
+  <label for="state">State (where you were when it happened)</label>
+  <select id="state" name="state" required>
+    <option value="">Select a state…</option>
+    <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option>
+    <option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option>
+    <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option>
+    <option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
+    <option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+    <option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option>
+    <option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option>
+    <option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option>
+    <option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+    <option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option>
+    <option>WY</option><option>Outside the US</option>
+  </select>
+
+  <label for="product">Product that auto-renewed</label>
+  <select id="product" name="product" required>
+    <option value="">Select a product…</option>
+    <option>Domain renewal</option>
+    <option>Microsoft 365 / Email</option>
+    <option>Web hosting</option>
+    <option>Websites + Marketing</option>
+    <option>Domain Protection / privacy</option>
+    <option>Other GoDaddy product</option>
+  </select>
+
+  <label for="year">Year it happened</label>
+  <select id="year" name="year" required>
+    <option value="">Select a year…</option>
+    <option>2023</option><option>2024</option><option>2025</option><option>2026</option>
+  </select>
+
+  <fieldset>
+    <legend>Were you charged after you tried to cancel?</legend>
+    <label><input type="radio" name="charged_after_cancel" value="Yes" required> Yes</label>
+    <label><input type="radio" name="charged_after_cancel" value="No"> No — I cancelled in time</label>
+    <label><input type="radio" name="charged_after_cancel" value="Gave up"> I gave up trying to cancel</label>
+    <label><input type="radio" name="charged_after_cancel" value="Not sure"> Not sure</label>
+  </fieldset>
+
+  <label for="amount">Amount range (optional)</label>
+  <select id="amount" name="amount">
+    <option value="">Prefer not to say</option>
+    <option>Under $50</option>
+    <option>$50–$200</option>
+    <option>$200–$500</option>
+    <option>Over $500</option>
+  </select>
+
+  <fieldset>
+    <legend>Did you file a complaint anywhere? (optional — tick all that apply)</legend>
+    <label><input type="checkbox" name="filed" value="FTC"> FTC (ReportFraud.ftc.gov)</label>
+    <label><input type="checkbox" name="filed" value="State AG"> State attorney general</label>
+    <label><input type="checkbox" name="filed" value="BBB"> BBB</label>
+    <label><input type="checkbox" name="filed" value="No"> No, not yet</label>
+  </fieldset>
+
+  <button type="submit" id="submit-btn">Submit anonymously</button>
+  <p id="status" role="status"></p>
+</form>
+
+<script>
+  // Paste the Google Apps Script web app exec URL here after deploying Code.gs.
+  // Leave empty until then — the page shows a "not open yet" note instead of the form.
+  var GAS_URL = "";
+
+  var form = document.getElementById("tally-form");
+  var notOpen = document.getElementById("not-open");
+  var statusEl = document.getElementById("status");
+
+  if (!GAS_URL) {
+    notOpen.hidden = false;
+  } else {
+    form.hidden = false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    statusEl.className = "";
+    statusEl.textContent = "Submitting…";
+    var filed = [];
+    form.querySelectorAll('input[name="filed"]:checked').forEach(function (c) { filed.push(c.value); });
+    var payload = {
+      state: form.state.value,
+      product: form.product.value,
+      year: form.year.value,
+      charged_after_cancel: form.charged_after_cancel.value,
+      amount: form.amount.value || "Prefer not to say",
+      filed: filed.join(", ")
+    };
+    fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.ok) {
+          form.reset();
+          statusEl.textContent = "Thank you — recorded. If you have not filed your own complaint yet, the post explains how (FTC, your state AG, BBB). That is the step regulators act on.";
+        } else {
+          throw new Error((data && data.error) || "rejected");
+        }
+      })
+      .catch(function () {
+        statusEl.className = "error";
+        statusEl.textContent = "Something went wrong submitting — please try again later, or just file your own complaint directly (see the post).";
+        btn.disabled = false;
+      });
+  });
+</script>
+</body>
+</html>
