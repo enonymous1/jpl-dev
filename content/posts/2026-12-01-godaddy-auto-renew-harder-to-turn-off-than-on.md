@@ -99,6 +99,20 @@ This pattern has a name: cancellation asymmetry — signing up (or opting in) is
 
 That is why reporting still matters even though the federal rule is gone: complaints are what build the pattern file for the next enforcement action or rulemaking.
 
+## What would fix this
+
+Reporting documents the problem; changing the law is what fixes it for the next person. Virginia already has the symmetry rule from the 2026 amendments, so the fix here is narrower than starting over — amend the existing statute (Va. Code §§ 59.1-207.45–207.49) to add the three things California already has that Virginia does not:
+
+1. **Online signup means online cancel, explicitly.** If you subscribed online, you must be able to cancel online — no phone call, no chat loop, no multi-screen obstacle course to reach the same button.
+2. **A private right of action, or per-violation penalties.** Right now enforcement depends almost entirely on the Attorney General choosing to act. California lets consumers sue directly, with up to $2,500 per violation — that is what makes companies take the rule seriously before anyone files.
+3. **Reminder and consent-record rules.** A notice before an annual renewal, and a requirement that the company keep proof you actually consented to the renewal terms.
+
+**How to push for it:** contact your Virginia House delegate and state senator — find them on the General Assembly's "Who's My Legislator" page — and the Attorney General's office, which can recommend legislation. Ask them to carry or support an amendment with the three points above. A short message works; something like this:
+
+> I am a constituent in [district/county]. On [date], I turned off auto-renewal on a GoDaddy subscription and it took six clicks, a forced survey, and a retention offer to undo a one-click opt-in. Virginia law (Va. Code §§ 59.1-207.45–207.49, as amended July 1, 2026) already requires cancellation at least as easy as sign-up. I am asking you to support strengthening that law with (1) an explicit online-cancel requirement for online signups, (2) a private right of action or per-violation penalties, and (3) renewal reminders and consent records, as California already has. I have filed complaints with the FTC, the Attorney General, and the BBB.
+
+**Honest expectations:** the General Assembly just acted on this in 2026, so there may be little appetite to revisit it immediately; sessions are short, most bills die in committee, and business groups lobby against these rules. Getting a hearing is already a win, and passage is usually a multi-year effort. The nearer-term win is Attorney General attention to the pattern — which is another reason the complaints above matter.
+
 ## Where to report it
 
 File in this order, and attach your screenshots to each one. Use the same short description everywhere so the pattern is easy to match across databases.
