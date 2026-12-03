@@ -1338,6 +1338,15 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert 'sidebar-collapsed' in sidebar_js
     assert 'shouldForceExpandOnTab' in sidebar_js
     assert 'expandSidebar' in sidebar_js
+    # Auto-collapse on scroll: desktop only, hysteresis thresholds,
+    # passive listener throttled through requestAnimationFrame.
+    assert 'handleAutoCollapse' in sidebar_js
+    assert 'COLLAPSE_SCROLL_Y' in sidebar_js
+    assert 'EXPAND_SCROLL_Y' in sidebar_js
+    assert '(min-width: 801px)' in sidebar_js
+    assert 'passive: true' in sidebar_js
+    assert 'requestAnimationFrame' in sidebar_js
+    assert '[data-vcard-tab="contact"][aria-selected="true"]' in sidebar_js
     tabs_js = client.get('/static/js/tabs.js').data.decode()
     assert 'shouldForceExpandOnTab' in tabs_js
     assert 'expandSidebar()' in tabs_js

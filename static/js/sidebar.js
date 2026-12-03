@@ -2,14 +2,37 @@
 // The sidebar starts expanded on every load (no persistence): a first-time
 // visitor always sees the contact card. Collapse lasts for the session;
 // the Contact tab forces it back open (see tabs.js).
+//
+// Auto-collapse: on desktop, scrolling down past COLLAPSE_SCROLL_Y
+// collapses the card so long grids get the full width; scrolling back
+// near the top re-opens it. The two thresholds differ (hysteresis) so
+// it cannot flicker at one boundary. The user's own clicks win: a
+// manual re-open while scrolled pins it open until the top, and a
+// manual collapse is never undone by scrolling. The Contact tab is
+// exempt — it forces the card open, so auto-collapse never fires
+// there. Mobile is exempt too: the card stacks above the content and
+// scrolls away on its own.
 const SIDEBAR_COLLAPSED_CLASS = 'sidebar-collapsed';
+const COLLAPSE_SCROLL_Y = 600;
+const EXPAND_SCROLL_Y = 150;
+const DESKTOP_QUERY = '(min-width: 801px)';
 
-function setSidebarCollapsed(collapsed) {
+let autoCollapsed = false;
+let pinnedOpen = false;
+
+function setSidebarCollapsed(collapsed, byAuto = false) {
     const layout = document.querySelector('.vcard-layout');
     if (!layout) return false;
     layout.classList.toggle(SIDEBAR_COLLAPSED_CLASS, collapsed);
     document.getElementById('sidebar-collapse')?.setAttribute('aria-expanded', String(!collapsed));
     document.getElementById('sidebar-expand')?.setAttribute('aria-expanded', String(!collapsed));
+    autoCollapsed = collapsed && byAuto;
+    if (!collapsed && !byAuto) {
+        // A manual re-open while scrolled pins the card open until the
+        // top; a manual re-open at the top needs no pin.
+        pinnedOpen = typeof window !== 'undefined' && window.scrollY > COLLAPSE_SCROLL_Y;
+    }
+    if (collapsed && !byAuto) pinnedOpen = false;
     return true;
 }
 
@@ -23,13 +46,60 @@ function shouldForceExpandOnTab(name) {
     return name === 'contact';
 }
 
+function isDesktop() {
+    return typeof window !== 'undefined'
+        && typeof window.matchMedia === 'function'
+        && window.matchMedia(DESKTOP_QUERY).matches;
+}
+
+function contactTabActive() {
+    return document.querySelector('[data-vcard-tab="contact"][aria-selected="true"]') !== null;
+}
+
+// One scroll step, exported for tests: the listener throttles it
+// through requestAnimationFrame. Not run on load — a deep link that
+// lands scrolled should not shift the layout before the user moves.
+function handleAutoCollapse() {
+    if (!isDesktop()) return;
+    const y = window.scrollY;
+    const layout = document.querySelector('.vcard-layout');
+    if (!layout) return;
+    if (y < EXPAND_SCROLL_Y) {
+        pinnedOpen = false;
+        if (autoCollapsed) setSidebarCollapsed(false, true);
+        return;
+    }
+    if (y > COLLAPSE_SCROLL_Y
+        && !layout.classList.contains(SIDEBAR_COLLAPSED_CLASS)
+        && !pinnedOpen
+        && !contactTabActive()) {
+        setSidebarCollapsed(true, true);
+    }
+}
+
 // Wiring: only on pages that carry the layout (homepage, blog post,
 // tag). The document guard keeps this file requireable under Node.
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
     document.getElementById('sidebar-collapse')?.addEventListener('click', () => setSidebarCollapsed(true));
     document.getElementById('sidebar-expand')?.addEventListener('click', () => setSidebarCollapsed(false));
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+            ticking = false;
+            handleAutoCollapse();
+        });
+    }, { passive: true });
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { setSidebarCollapsed, expandSidebar, shouldForceExpandOnTab };
+    module.exports = {
+        setSidebarCollapsed,
+        expandSidebar,
+        shouldForceExpandOnTab,
+        handleAutoCollapse,
+        COLLAPSE_SCROLL_Y,
+        EXPAND_SCROLL_Y,
+    };
 }

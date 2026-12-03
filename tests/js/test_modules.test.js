@@ -13,7 +13,7 @@ const { buildContactMailto } = require('../../static/js/contact.js');
 const { nextFactIndex, prevFactIndex } = require('../../static/location-modal.js');
 const { friendCodeDigits } = require('../../static/pokemon-modal.js');
 const { buildVCard } = require('../../static/vcard-modal.js');
-const { setSidebarCollapsed, shouldForceExpandOnTab } = require('../../static/js/sidebar.js');
+const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
 
 const repo = {
     name: 'demo',
@@ -52,6 +52,77 @@ test('sidebar collapse toggles the layout class and aria-expanded; Contact force
         assert.equal(attrs['aria-expanded'], 'true');
     } finally {
         delete global.document;
+    }
+});
+
+test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact exempt, manual wins', () => {
+    const classes = new Set();
+    const layout = { classList: { toggle: (name, force) => { if (force) classes.add(name); else classes.delete(name); }, contains: (name) => classes.has(name) } };
+    const attrs = {};
+    const button = { setAttribute: (key, value) => { attrs[key] = value; } };
+    let desktop = true;
+    let contactActive = false;
+    const prevWindow = global.window;
+    const prevDocument = global.document;
+    const win = {
+        scrollY: 0,
+        matchMedia: () => ({ matches: desktop }),
+        requestAnimationFrame: (fn) => fn(),
+    };
+    global.document = {
+        querySelector: (selector) => {
+            if (selector === '.vcard-layout') return layout;
+            if (selector === '[data-vcard-tab="contact"][aria-selected="true"]') return contactActive ? {} : null;
+            return null;
+        },
+        getElementById: () => button,
+    };
+    global.window = win;
+    try {
+        // Scrolled down on desktop: auto-collapses.
+        win.scrollY = COLLAPSE_SCROLL_Y + 100;
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
+        // Back near the top: auto re-opens.
+        win.scrollY = EXPAND_SCROLL_Y - 50;
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
+        // Contact tab active: no auto-collapse.
+        contactActive = true;
+        win.scrollY = COLLAPSE_SCROLL_Y + 100;
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
+        contactActive = false;
+        // Mobile: no auto-collapse.
+        desktop = false;
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
+        desktop = true;
+        // Manual re-open while scrolled pins it open...
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
+        setSidebarCollapsed(false);
+        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
+        // ...until the top clears the pin, then it collapses again.
+        win.scrollY = EXPAND_SCROLL_Y - 50;
+        handleAutoCollapse();
+        win.scrollY = COLLAPSE_SCROLL_Y + 100;
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
+        // A manual collapse is never undone by scrolling to the top.
+        setSidebarCollapsed(true);
+        win.scrollY = EXPAND_SCROLL_Y - 50;
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
+    } finally {
+        // Restore the file-level stubs (global.window carries JPL_CONFIG
+        // for the projects tests below); delete only what was absent.
+        if (prevDocument === undefined) delete global.document;
+        else global.document = prevDocument;
+        if (prevWindow === undefined) delete global.window;
+        else global.window = prevWindow;
     }
 });
 
