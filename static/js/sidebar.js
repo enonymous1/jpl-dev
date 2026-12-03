@@ -1,17 +1,17 @@
 // ── Collapsible contact sidebar ────────────────────────────────────────────
 // The sidebar starts expanded on every load (no persistence): a first-time
 // visitor always sees the contact card. Collapse lasts for the session;
-// the Contact tab forces it back open (see tabs.js).
+// the Contact and CV tabs force it back open (see tabs.js).
 //
 // Auto-collapse: on desktop, scrolling down past COLLAPSE_SCROLL_Y
 // collapses the card so long grids get the full width; scrolling back
 // near the top re-opens it. The two thresholds differ (hysteresis) so
 // it cannot flicker at one boundary. The user's own clicks win: a
 // manual re-open while scrolled pins it open until the top, and a
-// manual collapse is never undone by scrolling. The Contact tab is
-// exempt — it forces the card open, so auto-collapse never fires
-// there. Mobile is exempt too: the card stacks above the content and
-// scrolls away on its own.
+// manual collapse is never undone by scrolling. The Contact and CV
+// tabs are exempt — they force the card open, so auto-collapse never
+// fires there. Mobile is exempt too: the card stacks above the
+// content and scrolls away on its own.
 const SIDEBAR_COLLAPSED_CLASS = 'sidebar-collapsed';
 const COLLAPSE_SCROLL_Y = 600;
 const EXPAND_SCROLL_Y = 150;
@@ -40,10 +40,12 @@ function expandSidebar() {
     return setSidebarCollapsed(false);
 }
 
-// The Contact tab is about reaching him, so selecting it re-opens a
-// collapsed sidebar instead of leaving the contact card hidden.
+// The Contact and CV tabs are about reaching him, so selecting one
+// re-opens a collapsed sidebar instead of leaving the contact card
+// hidden — a recruiter reading the CV should always see how to
+// reach him.
 function shouldForceExpandOnTab(name) {
-    return name === 'contact';
+    return name === 'contact' || name === 'cv';
 }
 
 function isDesktop() {
@@ -52,8 +54,11 @@ function isDesktop() {
         && window.matchMedia(DESKTOP_QUERY).matches;
 }
 
-function contactTabActive() {
-    return document.querySelector('[data-vcard-tab="contact"][aria-selected="true"]') !== null;
+// Tabs where the contact card must stay visible: Contact and CV.
+const PINNED_TABS = ['contact', 'cv'];
+
+function pinnedTabActive() {
+    return PINNED_TABS.some((name) => document.querySelector(`[data-vcard-tab="${name}"][aria-selected="true"]`) !== null);
 }
 
 // One scroll step, exported for tests: the listener throttles it
@@ -72,7 +77,7 @@ function handleAutoCollapse() {
     if (y > COLLAPSE_SCROLL_Y
         && !layout.classList.contains(SIDEBAR_COLLAPSED_CLASS)
         && !pinnedOpen
-        && !contactTabActive()) {
+        && !pinnedTabActive()) {
         setSidebarCollapsed(true, true);
     }
 }

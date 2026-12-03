@@ -33,6 +33,7 @@ test('escHtml escapes markup and quotes, passes plain text through', () => {
 
 test('sidebar collapse toggles the layout class and aria-expanded; Contact forces it open', () => {
     assert.equal(shouldForceExpandOnTab('contact'), true);
+    assert.equal(shouldForceExpandOnTab('cv'), true);
     assert.equal(shouldForceExpandOnTab('about'), false);
     assert.equal(shouldForceExpandOnTab('videos'), false);
     const classes = new Set();
@@ -61,7 +62,7 @@ test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact exempt,
     const attrs = {};
     const button = { setAttribute: (key, value) => { attrs[key] = value; } };
     let desktop = true;
-    let contactActive = false;
+    let activeTab = null;
     const prevWindow = global.window;
     const prevDocument = global.document;
     const win = {
@@ -72,7 +73,7 @@ test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact exempt,
     global.document = {
         querySelector: (selector) => {
             if (selector === '.vcard-layout') return layout;
-            if (selector === '[data-vcard-tab="contact"][aria-selected="true"]') return contactActive ? {} : null;
+            if (selector.startsWith('[data-vcard-tab="')) return selector.includes('"' + activeTab + '"') ? {} : null;
             return null;
         },
         getElementById: () => button,
@@ -88,11 +89,15 @@ test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact exempt,
         handleAutoCollapse();
         assert.equal(layout.classList.contains('sidebar-collapsed'), false);
         // Contact tab active: no auto-collapse.
-        contactActive = true;
+        activeTab = 'contact';
         win.scrollY = COLLAPSE_SCROLL_Y + 100;
         handleAutoCollapse();
         assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        contactActive = false;
+        // CV tab active: no auto-collapse either.
+        activeTab = 'cv';
+        handleAutoCollapse();
+        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
+        activeTab = null;
         // Mobile: no auto-collapse.
         desktop = false;
         handleAutoCollapse();
