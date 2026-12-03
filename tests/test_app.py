@@ -375,6 +375,37 @@ def test_og_image_and_favicon_on_every_page(client):
         )
 
 
+def test_seo_basics_homepage_title_canonical_and_person_schema(client):
+    """Homepage title carries his name; every real page canonicalizes
+    to itself; the homepage carries a parsed Person schema. The 404
+    has no canonical: there is no page to canonicalize to."""
+    import json
+    import re
+
+    home = client.get('/')
+    assert '<title>Justin P. Lyons — Portfolio</title>'.encode() in home.data
+    assert b'<link rel="canonical" href="https://justinlyons.dev/">' in home.data
+    match = re.search(rb'<script type="application/ld\+json">(.*?)</script>', home.data, re.DOTALL)
+    assert match is not None
+    person = json.loads(match.group(1))
+    assert person['@type'] == 'Person'
+    assert person['name'] == 'Justin P. Lyons'
+    assert person['url'] == 'https://justinlyons.dev/'
+    assert 'https://github.com/enonymous1' in person['sameAs']
+    assert 'https://linkedin.com/in/justinplyons' in person['sameAs']
+    for path, canonical in (
+        ('/blog/interesting-links/', 'https://justinlyons.dev/blog/interesting-links/'),
+        ('/blog/tag/gig-work/', 'https://justinlyons.dev/blog/tag/gig-work/'),
+        ('/retro/', 'https://justinlyons.dev/retro/'),
+    ):
+        page = client.get(path)
+        assert page.status_code == 200, path
+        assert f'<link rel="canonical" href="{canonical}">'.encode() in page.data, path
+    missing = client.get('/no-such-page/')
+    assert missing.status_code == 404
+    assert b'rel="canonical"' not in missing.data
+
+
 def test_license_split_code_mit_content_reserved():
     """MIT covers the code; the blog posts are all rights reserved.
 

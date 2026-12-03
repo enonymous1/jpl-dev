@@ -5,12 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
-    <title>Home - JPL-DEV</title>
+    <title>Justin P. Lyons — Portfolio</title>
     <meta name="description" content="Justin P. Lyons — portfolio, projects and tools, built with Flask and Tailwind CSS and deployed as a static site.">
     <meta property="og:title" content="JPL-DEV — Justin P. Lyons">
     <meta property="og:description" content="Portfolio, projects and tools by Justin P. Lyons.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ site_url }}/">
+    <link rel="canonical" href="{{ site_url }}/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Justin P. Lyons",
+        "url": "{{ site_url }}/",
+        "jobTitle": "IT Manager | Automation Engineer | Full-Stack Developer",
+        "sameAs": [
+            "https://github.com/{{ github_user }}",
+            "https://linkedin.com/in/{{ linkedin_slug }}"
+        ]
+    }
+    </script>
     <meta property="og:image" content="{{ site_url }}/static/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">

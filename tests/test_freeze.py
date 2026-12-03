@@ -20,6 +20,12 @@ def test_freeze_writes_404_robots_and_sitemap(monkeypatch, tmp_path):
     assert '404' in not_found
     robots = (tmp_path / 'robots.txt').read_text(encoding='utf-8')
     assert 'Sitemap: https://justinlyons.dev/sitemap.xml' in robots
+    # AI training crawlers are disallowed; search crawlers stay allowed.
+    for bot in freeze.AI_TRAINING_BOTS:
+        assert f'User-agent: {bot}\nDisallow: /' in robots
+    assert 'User-agent: Googlebot' not in robots
+    assert 'User-agent: Bingbot' not in robots
+    assert 'User-agent: Applebot\n' not in robots
     sitemap = (tmp_path / 'sitemap.xml').read_text(encoding='utf-8')
     assert '<loc>https://justinlyons.dev/</loc>' in sitemap
     assert '<loc>https://justinlyons.dev/retro/</loc>' in sitemap

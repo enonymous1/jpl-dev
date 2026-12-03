@@ -28,6 +28,30 @@ from config.site import CONTACT_EMAIL, GITHUB_USER, LINKEDIN_SLUG, SITE_URL  # n
 
 logger = logging.getLogger(__name__)
 
+# AI training crawlers kept out of robots.txt's blanket Allow. These are
+# the established training/bot user-agents (OpenAI, Anthropic, Common
+# Crawl, Google's AI training, Perplexity, Apple, Meta, ByteDance,
+# Cohere, DuckDuckGo, You.com) — not search crawlers. Googlebot,
+# Bingbot and Applebot stay allowed, so search indexing is unaffected.
+# Robots.txt is a request, not a lock: a scraper that ignores it
+# ignores these lines too.
+AI_TRAINING_BOTS = [
+    'GPTBot',
+    'ChatGPT-User',
+    'OAI-SearchBot',
+    'CCBot',
+    'ClaudeBot',
+    'anthropic-ai',
+    'Google-Extended',
+    'PerplexityBot',
+    'Applebot-Extended',
+    'Meta-ExternalAgent',
+    'Bytespider',
+    'cohere-ai',
+    'DuckAssistBot',
+    'YouBot',
+]
+
 # Endpoints whose parameterized routes a @freezer.register_generator
 # above already covers. Anything parameterized outside this set (and
 # outside 'static') must fail the build: a missing generator would
@@ -117,8 +141,10 @@ def _write_static_extras(destination):
     with open(os.path.join(destination, '404.html'), 'w', encoding='utf-8') as f:
         f.write(not_found)
 
+    robots = f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n'
+    robots += ''.join(f'\nUser-agent: {bot}\nDisallow: /\n' for bot in AI_TRAINING_BOTS)
     with open(os.path.join(destination, 'robots.txt'), 'w', encoding='utf-8') as f:
-        f.write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+        f.write(robots)
 
     routes = _static_routes()
     today = date.today().isoformat()
