@@ -45,6 +45,11 @@ body.vcard-page {
     gap: 20px;
     align-items: start;
     width: 100%;
+    /* Collapse/expand eases the column width (0.2s, the same beat as
+       the modal entrance) instead of snapping it. The collapsed
+       column is a fixed 58px so the two values interpolate; `auto`
+       would make the transition jump. */
+    transition: grid-template-columns 0.2s ease;
 }
 
 .vcard-layout > * {
@@ -67,13 +72,21 @@ body.vcard-page {
     position: sticky;
     top: 20px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    /* Clips the card's content to its own box while the grid column
+       animates, so expanding reads as a wipe instead of the content
+       spilling over the main area. Nothing inside the card (quip
+       bubble, collapse button) extends past its box. */
+    overflow: hidden;
 }
 
 /* Collapsible sidebar (2026-12-02): the layout carries
    .sidebar-collapsed; the sidebar hides and a slim rail button takes
-   its place. No persistence: every load starts expanded. */
+   its place. No persistence: every load starts expanded.
+   The collapsed column is 58px, the rail's own width (40px avatar +
+   8px padding each side + 1px border each side), so the
+   grid-template-columns transition can interpolate it. */
 .vcard-layout.sidebar-collapsed {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 58px minmax(0, 1fr);
 }
 
 .vcard-layout.sidebar-collapsed .vcard-sidebar {
@@ -666,6 +679,10 @@ body.vcard-page {
 @media (prefers-reduced-motion: reduce) {
     .vcard-section-enter {
         animation: none;
+    }
+
+    .vcard-layout {
+        transition: none;
     }
 }
 

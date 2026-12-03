@@ -1355,13 +1355,18 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert '.vcard-layout.sidebar-collapsed .vcard-sidebar {' in css
     assert '.vcard-sidebar-expand[hidden] {' in css
     assert '.vcard-sidebar-collapse {' in css
-    # Mobile: the sidebar is relative (to anchor the collapse button),
-    # so the desktop top: 20px sticky threshold must be cleared — under
-    # relative it is a real 20px offset that eats the grid gap exactly.
-    mobile = css.split('@media (max-width: 800px)', 1)[1]
-    mobile_sidebar = mobile.split('.vcard-sidebar {', 1)[1].split('}', 1)[0]
-    assert 'position: relative' in mobile_sidebar
-    assert 'top: auto' in mobile_sidebar
+    # Collapse/expand eases instead of snapping: the layout
+    # transitions grid-template-columns (0.2s), the collapsed column
+    # is a fixed 58px so the values interpolate, the sidebar clips
+    # its content to its box while the column animates, and reduced
+    # motion turns the transition off.
+    layout_rule = css.split('.vcard-layout {', 1)[1].split('}', 1)[0]
+    assert 'transition: grid-template-columns 0.2s ease' in layout_rule
+    collapsed_rule = css.split('.vcard-layout.sidebar-collapsed {', 1)[1].split('}', 1)[0]
+    assert 'grid-template-columns: 58px minmax(0, 1fr)' in collapsed_rule
+    sidebar_rule = css.split('\n.vcard-sidebar {', 1)[1].split('}', 1)[0]
+    assert 'overflow: hidden' in sidebar_rule
+    assert '.vcard-layout {\n        transition: none;\n    }' in css
 
 
 def test_vcard_tabs_nav_carries_no_background_or_padding(client):
