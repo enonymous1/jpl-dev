@@ -677,8 +677,12 @@ body.vcard-page {
     .vcard-sidebar {
         /* Relative, not static: it keeps normal flow exactly like
            static, and it anchors the absolute collapse button — under
-           static the button would fly to the page's top-right. */
+           static the button would fly to the page's top-right.
+           top: auto (2026-12-03): the desktop rule's top: 20px is
+           the sticky threshold, but under relative it is a real
+           20px downward offset that ate the 20px grid gap exactly. */
         position: relative;
+        top: auto;
     }
 
     /* Collapsed on a phone, the rail becomes a full-width bar above

@@ -1355,6 +1355,13 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert '.vcard-layout.sidebar-collapsed .vcard-sidebar {' in css
     assert '.vcard-sidebar-expand[hidden] {' in css
     assert '.vcard-sidebar-collapse {' in css
+    # Mobile: the sidebar is relative (to anchor the collapse button),
+    # so the desktop top: 20px sticky threshold must be cleared — under
+    # relative it is a real 20px offset that eats the grid gap exactly.
+    mobile = css.split('@media (max-width: 800px)', 1)[1]
+    mobile_sidebar = mobile.split('.vcard-sidebar {', 1)[1].split('}', 1)[0]
+    assert 'position: relative' in mobile_sidebar
+    assert 'top: auto' in mobile_sidebar
 
 
 def test_vcard_tabs_nav_carries_no_background_or_padding(client):
