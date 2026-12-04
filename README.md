@@ -138,11 +138,12 @@ does not deploy.
 ## Features
 
 - **vCard homepage** — A sidebar + tabbed main card (About / Websites /
-  Projects / CV / Blog / Videos / Contact), written for this site rather than
+  Projects / Blog / Videos / Contact), written for this site rather than
   copied from a template. Sections switch without a reload and
   deep-link via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`, `#contact`.
   The sidebar carries contact info, the 'My' Space retro link, the
-  theme toggle, and a Save contact button; there is no global top nav.
+  theme toggle, a Save contact button, and a View CV button that opens
+  the CV tab (which has no nav button of its own); there is no global top nav.
 - **Save contact (vCard)** — The sidebar's Save contact button opens a
   dialog explaining what a vCard is, with toggles for the six fields
   (job title, email, website, GitHub, LinkedIn, location — all on by

@@ -56,7 +56,7 @@ test('sidebar collapse toggles the layout class and aria-expanded; Contact force
     }
 });
 
-test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact exempt, manual wins', () => {
+test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact and CV exempt, manual wins', () => {
     const classes = new Set();
     const layout = { classList: { toggle: (name, force) => { if (force) classes.add(name); else classes.delete(name); }, contains: (name) => classes.has(name) } };
     const attrs = {};
@@ -73,7 +73,9 @@ test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact exempt,
     global.document = {
         querySelector: (selector) => {
             if (selector === '.vcard-layout') return layout;
-            if (selector.startsWith('[data-vcard-tab="')) return selector.includes('"' + activeTab + '"') ? {} : null;
+            // Sections report their visibility: the pinned-tab check
+            // reads the visible section, not the nav button (CV has none).
+            if (selector.startsWith('[data-vcard-section="')) return { hidden: !selector.includes('"' + activeTab + '"') };
             return null;
         },
         getElementById: () => button,
@@ -88,12 +90,12 @@ test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact exempt,
         win.scrollY = EXPAND_SCROLL_Y - 50;
         handleAutoCollapse();
         assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        // Contact tab active: no auto-collapse.
+        // Contact section visible: no auto-collapse.
         activeTab = 'contact';
         win.scrollY = COLLAPSE_SCROLL_Y + 100;
         handleAutoCollapse();
         assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        // CV tab active: no auto-collapse either.
+        // CV section visible: no auto-collapse either.
         activeTab = 'cv';
         handleAutoCollapse();
         assert.equal(layout.classList.contains('sidebar-collapsed'), false);

@@ -1,9 +1,11 @@
 // ── vCard section tabs ─────────────────────────────────────────────────────
-// About / Websites / Projects / CV / Blog / Videos / Contact,
-// no reload. Deep-linkable via #about, #projects, #websites, #cv, #blog,
-// #videos, #contact so a link can open a specific section on the frozen
-// static site. One list drives both the history update and the hash
-// handler, so they can't drift apart.
+// About / Websites / Projects / Blog / Videos / Contact, no reload.
+// CV is still a tab section (and #cv still deep-links), but it has no
+// nav button: it opens from the sidebar's View CV link. Deep-linkable
+// via #about, #projects, #websites, #cv, #blog, #videos, #contact so
+// a link can open a specific section on the frozen static site. One
+// list drives both the history update and the hash handler, so they
+// can't drift apart.
 const VCARD_TABS = ['about', 'websites', 'projects', 'cv', 'blog', 'videos', 'contact'];
 
 function activateVcardTab(name) {
@@ -22,6 +24,9 @@ function activateVcardTab(name) {
         }
     });
     tabs.forEach(b => { b.setAttribute('aria-selected', String(b.getAttribute('data-vcard-tab') === name)); });
+    // The nav has no CV button to carry the selected state, so the
+    // sidebar's View CV link carries it instead.
+    document.getElementById('sidebar-cv')?.setAttribute('aria-current', String(name === 'cv'));
     if (VCARD_TABS.includes(name)) {
         history.replaceState(null, '', '#' + name);
     }
@@ -37,6 +42,15 @@ function activateVcardTab(name) {
 if (typeof document !== 'undefined') {
     document.querySelectorAll('[data-vcard-tab]').forEach(b => {
         b.addEventListener('click', () => activateVcardTab(b.getAttribute('data-vcard-tab')));
+    });
+    // The CV tab has no nav button (it lives on the sidebar as View CV);
+    // intercept the sidebar link so it switches tabs in place instead
+    // of navigating. On pages without tabs.js (blog post/tag) the link
+    // falls back to plain navigation to /#cv, which the hash handler
+    // picks up on load.
+    document.getElementById('sidebar-cv')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        activateVcardTab('cv');
     });
     // CV print button lives with the section code: it prints the whole
     // page, and the print stylesheet hides everything but the CV.

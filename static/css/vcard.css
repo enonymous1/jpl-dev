@@ -322,6 +322,15 @@ body.vcard-page {
     margin-top: 16px;
 }
 
+/* The View CV link reads as active while the CV tab is showing: the
+   nav has no CV button to carry the selected state, so the link
+   carries it instead (aria-current set by tabs.js). */
+#sidebar-cv[aria-current="true"] {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: var(--accent-color-alpha);
+}
+
 .vcard-main {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);

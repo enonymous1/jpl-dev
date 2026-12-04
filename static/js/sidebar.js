@@ -55,10 +55,15 @@ function isDesktop() {
 }
 
 // Tabs where the contact card must stay visible: Contact and CV.
+// Read from the visible section, not the nav button — CV has no nav
+// button, so aria-selected can never report it as active.
 const PINNED_TABS = ['contact', 'cv'];
 
 function pinnedTabActive() {
-    return PINNED_TABS.some((name) => document.querySelector(`[data-vcard-tab="${name}"][aria-selected="true"]`) !== null);
+    return PINNED_TABS.some((name) => {
+        const section = document.querySelector('[data-vcard-section="' + name + '"]');
+        return section !== null && !section.hidden;
+    });
 }
 
 // One scroll step, exported for tests: the listener throttles it

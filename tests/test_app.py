@@ -554,7 +554,8 @@ def test_avatar_quips_script_is_external_and_shared(client):
 def test_cv_tab_renders_profile_data(client):
     resp = client.get('/')
     assert resp.status_code == 200
-    assert b'data-vcard-tab="cv"' in resp.data
+    # CV has no nav button: it opens from the sidebar's View CV link.
+    assert b'id="sidebar-cv"' in resp.data
     assert b'data-vcard-section="cv"' in resp.data
     assert b'Curriculum Vitae' in resp.data
     assert b'course of life' in resp.data
@@ -578,8 +579,10 @@ def test_cv_tab_renders_profile_data(client):
     assert b'Agile Foundations' in resp.data
     assert b'IT Infrastructure Management' in resp.data
     assert b'id="resume-print-btn"' in resp.data
-    # The blog post pages share the sidebar, not the CV tab.
+    # The blog post pages share the sidebar, not the CV tab — but the
+    # sidebar's View CV link is there, falling back to /#cv navigation.
     post = client.get('/blog/interesting-links/')
+    assert b'id="sidebar-cv"' in post.data
     assert b'data-vcard-section="cv"' not in post.data
 
 
@@ -1323,6 +1326,7 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert b'<aside class="vcard-sidebar" id="vcard-sidebar">' in home.data
     assert b'id="sidebar-collapse"' in home.data
     assert b'id="sidebar-expand"' in home.data
+    assert b'id="sidebar-cv"' in home.data
     assert b'aria-controls="vcard-sidebar"' in home.data
     assert b'aria-expanded="true"' in home.data
     assert b'js/sidebar.js' in home.data
@@ -1350,6 +1354,7 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert 'requestAnimationFrame' in sidebar_js
     assert "PINNED_TABS = ['contact', 'cv']" in sidebar_js
     assert 'pinnedTabActive' in sidebar_js
+    assert 'data-vcard-section="' in sidebar_js
     assert "name === 'cv'" in sidebar_js
     tabs_js = client.get('/static/js/tabs.js').data.decode()
     assert 'shouldForceExpandOnTab' in tabs_js
@@ -1370,6 +1375,20 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert 'grid-template-columns: 58px minmax(0, 1fr)' in collapsed_rule
     sidebar_rule = css.split('\n.vcard-sidebar {', 1)[1].split('}', 1)[0]
     assert 'overflow: hidden' in sidebar_rule
+    # Mobile: the sidebar is relative (to anchor the collapse button),
+    # so the desktop top: 20px sticky threshold must be cleared — under
+    # relative it is a real 20px offset that eats the grid gap exactly.
+    mobile = css.split('@media (max-width: 800px)', 1)[1]
+    mobile_sidebar = mobile.split('.vcard-sidebar {', 1)[1].split('}', 1)[0]
+    assert 'position: relative' in mobile_sidebar
+    assert 'top: auto' in mobile_sidebar
+    # The CV tab's selected state lives on the sidebar link, not a
+    # nav button, so it gets the same active treatment as a selected
+    # tab (primary color, border, tinted background).
+    sidebar_link = css.split('#sidebar-cv[aria-current="true"] {', 1)[1].split('}', 1)[0]
+    assert 'color: var(--primary-color)' in sidebar_link
+    assert 'border-color: var(--primary-color)' in sidebar_link
+    assert 'background: var(--accent-color-alpha)' in sidebar_link
     assert '.vcard-layout {\n        transition: none;\n    }' in css
 
 
@@ -1703,15 +1722,25 @@ def test_homepage_vcard_tabs(client):
     assert b'data-vcard-section="projects"' in resp.data
     assert b'data-vcard-section="websites"' in resp.data
     assert b'id="websites-grid"' in resp.data
-    # Nav order: Websites (live showcase) before Projects (full catalog),
-    # and the CV tab is labeled CV, not Curriculum Vitae.
+    # Nav order: Websites (live showcase) before Projects (full catalog).
     websites_tab = resp.data.index(b'data-vcard-tab="websites"')
     projects_tab = resp.data.index(b'data-vcard-tab="projects"')
     assert websites_tab < projects_tab
-    assert b'data-vcard-tab="cv">CV</button>' in resp.data
+    # CV has no nav button: it opens from the sidebar's View CV link,
+    # which switches to the CV tab in place (plain /#cv navigation on
+    # pages without tabs.js). The section and #cv deep link still work.
+    assert b'data-vcard-tab="cv"' not in resp.data
+    assert b'id="sidebar-cv"' in resp.data
+    assert b'href="/#cv"' in resp.data
     # The Websites tab deep-links like the others.
     tabs_js = client.get('/static/js/tabs.js').data
     assert b"'websites'" in tabs_js
+    # The sidebar's View CV link is intercepted by tabs.js so it
+    # switches tabs in place instead of navigating, and it carries
+    # the selected state while the CV tab is showing (the nav has no
+    # CV button to carry it).
+    assert b'sidebar-cv' in tabs_js
+    assert b'aria-current' in tabs_js
     # The old sticky contact footer is gone: sidebar + Contact tab cover it.
     assert b"Let's Connect" not in resp.data
     # Homepage is standalone: no global top nav, but the theme toggle
