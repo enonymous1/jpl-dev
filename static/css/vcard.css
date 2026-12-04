@@ -1702,24 +1702,6 @@ html[data-theme="dark"] .contact-map iframe {
     filter: invert(0.9) hue-rotate(180deg) contrast(0.9) saturate(0.8);
 }
 
-.contact-map-link {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    background: var(--bg-secondary);
-    color: var(--text-color);
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
-
 /* ── Sidebar location button + modal ───────────────────────────────── */
 /* Tailwind's preflight already resets buttons to inherit font and
    color, so the button reads exactly like the sibling links; the

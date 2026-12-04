@@ -1496,7 +1496,11 @@ def test_contact_section_has_map_and_mailto_form(client):
     assert b'buildContactMailto' in contact_js
     # No inline handler: the form submits through the module listener.
     assert b'onsubmit' not in resp.data
-    assert b'Open in Maps' in resp.data
+    # The site's own Open in Maps overlay is gone: the embed's own
+    # place card already links to Maps, and the overlay sat on top of
+    # it. The iframe itself stays. (The location modal keeps its own
+    # Open in Maps action below its map — that one is not an overlay.)
+    assert b'contact-map-link' not in resp.data
     assert b'maps.google.com/maps?q=Fredericksburg' in resp.data
     assert b'Send Message' in resp.data
     assert b'No contact form on purpose' not in resp.data
@@ -1507,6 +1511,7 @@ def test_contact_section_has_map_and_mailto_form(client):
     assert resp.data.count(b'class="vcard-contact"') == 1
     css = client.get('/static/css/vcard.css').data.decode()
     assert '.contact-map' in css
+    assert '.contact-map-link' not in css
     assert '.contact-form' in css
 
 
