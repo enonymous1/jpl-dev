@@ -92,6 +92,7 @@
                 {% if video_sections %}
                 <button type="button" role="tab" aria-selected="false" data-vcard-tab="videos">Videos</button>
                 {% endif %}
+                <button type="button" role="tab" aria-selected="false" data-vcard-tab="services">Services</button>
                 <button type="button" role="tab" aria-selected="false" data-vcard-tab="contact">Contact</button>
             </nav>
             <span class="vcard-tooltip-wrap">
@@ -387,6 +388,32 @@
             </section>
             {% endif %}
 
+            <section id="vcard-services" data-vcard-section="services" role="tabpanel" hidden>
+                <h2 class="vcard-section-title">Services</h2>
+                <p class="text-sm mb-3" style="color:var(--text-secondary)">Freelance services, each demonstrated by work already on this site.</p>
+                <div class="build-cards">
+                    {% for service in services %}
+                    <article class="build-card">
+                        <div class="build-card-header">
+                            <div class="build-card-icon"><i class="bi {{ service.icon }}" aria-hidden="true"></i></div>
+                            <h3 class="build-card-title">{{ service.name }}</h3>
+                        </div>
+                        <p class="build-card-blurb">{{ service.blurb }}</p>
+                        <p class="build-card-blurb"><strong>Demonstrated by:</strong> {% for demo in service.demos %}{% if demo.url %}<a href="{{ demo.url }}" target="_blank" rel="noopener noreferrer">{{ demo.label }}</a>{% else %}{{ demo.label }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>
+                        <button type="button" class="repo-btn" data-service="{{ service.name }}">Ask about this</button>
+                    </article>
+                    {% endfor %}
+                    <article class="build-card">
+                        <div class="build-card-header">
+                            <div class="build-card-icon"><i class="bi {{ whenwhere_card.icon }}" aria-hidden="true"></i></div>
+                            <h3 class="build-card-title">{{ whenwhere_card.name }}</h3>
+                        </div>
+                        <p class="build-card-blurb">{{ whenwhere_card.blurb }}</p>
+                        <a class="repo-btn" href="{{ whenwhere_card.url }}" target="_blank" rel="noopener noreferrer">Visit whenwhere.biz <i class="bi bi-box-arrow-up-right"></i></a>
+                    </article>
+                </div>
+            </section>
+
             <div id="repo-modal" class="repo-modal" hidden>
                 <div class="repo-modal-backdrop" data-modal-close></div>
                 <div class="repo-modal-card repo-modal-wide" role="dialog" aria-modal="true" aria-labelledby="repo-modal-title">
@@ -428,6 +455,7 @@ window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_defi
 <script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
 <script src="{{ url_for('static', filename='js/tabs.js') }}"></script>
 <script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+<script src="{{ url_for('static', filename='js/services.js') }}"></script>
 <script src="{{ url_for('static', filename='avatar-easter-egg.js') }}?v=20261122-01"></script>
 <script src="{{ url_for('static', filename='latin-quips.js') }}"></script>
 <script src="{{ url_for('static', filename='glossary-modal.js') }}"></script>

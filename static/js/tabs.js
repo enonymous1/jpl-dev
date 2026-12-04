@@ -1,12 +1,12 @@
 // ── vCard section tabs ─────────────────────────────────────────────────────
-// About / Websites / Projects / Blog / Videos / Contact, no reload.
-// CV is still a tab section (and #cv still deep-links), but it has no
-// nav button: it opens from the sidebar's View CV link. Deep-linkable
-// via #about, #projects, #websites, #cv, #blog, #videos, #contact so
-// a link can open a specific section on the frozen static site. One
-// list drives both the history update and the hash handler, so they
-// can't drift apart.
-const VCARD_TABS = ['about', 'websites', 'projects', 'cv', 'blog', 'videos', 'contact'];
+// About / Websites / Projects / Blog / Videos / Services / Contact,
+// no reload. CV is still a tab section (and #cv still deep-links),
+// but it has no nav button: it opens from the sidebar's View CV link.
+// Deep-linkable via #about, #projects, #websites, #cv, #blog, #videos,
+// #services, #contact so a link can open a specific section on the
+// frozen static site. One list drives both the history update and the
+// hash handler, so they can't drift apart.
+const VCARD_TABS = ['about', 'websites', 'projects', 'cv', 'blog', 'videos', 'services', 'contact'];
 
 function activateVcardTab(name) {
     // Unknown names (e.g. #blog with no posts yet, so no Blog section

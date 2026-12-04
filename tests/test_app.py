@@ -37,7 +37,10 @@ def test_unknown_path_returns_404_page(client):
 def test_homepage_is_a_portfolio_hero_not_a_dashboard(client):
     resp = client.get('/')
     assert b'I build tools that automate repetitive work.' in resp.data
-    assert b'Dashboard' not in resp.data
+    # "Dashboards" now names a service on the Services tab, so the
+    # not-a-dashboard check scopes to the hero section.
+    hero = resp.data.split(b'id="vcard-projects"')[0]
+    assert b'Dashboard' not in hero
     assert b'Quick Stats' not in resp.data
     # The old hardcoded stats had no source; the replacement names real work.
     assert b'What I Build' in resp.data
@@ -792,7 +795,9 @@ def test_about_build_cards_and_tool_labels(client):
     assert b'<h2>Skills</h2>' in resp.data
     assert b'Tools &amp; Tech' not in resp.data
     # Four What I Build cards plus the Contributions and site cards below them.
-    assert resp.data.count(b'class="build-card"') == 6
+    # (Scoped to the About section: the Services tab carries six more.)
+    about = resp.data.split(b'id="vcard-projects"')[0]
+    assert about.count(b'class="build-card"') == 6
     assert b'Automation &amp; data' in resp.data
     assert b'Desktop tools' in resp.data
     assert b'Data pipelines' in resp.data
@@ -800,7 +805,7 @@ def test_about_build_cards_and_tool_labels(client):
     assert b'bi bi-pc-display' in resp.data
     assert b'bi bi-globe' in resp.data
     assert b'bi bi-diagram-3' in resp.data
-    assert resp.data.count(b'class="build-card-header"') == 6
+    assert about.count(b'class="build-card-header"') == 6
     # Contributions sits above the stack block, as one card per project.
     assert b'Contributions' in resp.data
     assert resp.data.index(b'Contributions') < resp.data.index(b'About This Site')
@@ -1485,6 +1490,40 @@ def test_homepage_projects_come_from_github_not_a_catalog(client):
     assert b'schedule-maker' not in resp.data
 
 
+def test_services_tab_renders_five_services_with_ask_buttons(client):
+    resp = client.get('/')
+    assert b'data-vcard-tab="services"' in resp.data
+    assert b'data-vcard-section="services"' in resp.data
+    # The five services from the approved draft, each with an ask button.
+    for name in (
+        b'Automation &amp; data pipelines',
+        b'Dashboards &amp; internal tools',
+        b'Video library optimization',
+        b'Google Sheets &amp; Apps Script tools',
+        b'Custom websites &amp; web apps',
+    ):
+        assert name in resp.data
+    assert resp.data.count(b'data-service="') == 5
+    # Demo links point at the real repos and live site.
+    assert b'https://github.com/enonymous1/gsa-vendor-toolkit' in resp.data
+    assert b'https://github.com/enonymous1/workspace-monitor' in resp.data
+    assert b'https://github.com/enonymous1/video-optimizer-suite' in resp.data
+    assert b'https://github.com/enonymous1/sheetcounter' in resp.data
+    assert b'https://enonymous1.github.io/vcard-workbench/' in resp.data
+    # The 208 dashboard and this site are text demos, not links.
+    assert b'208 Variety Store dashboard' in resp.data
+    # WhenWhere is a link-out card, not a service: no ask button for it.
+    assert b'Drone light shows &amp; event production' in resp.data
+    assert b'https://whenwhere.biz/' in resp.data
+    assert b'data-service="Drone light shows' not in resp.data
+    assert b'js/services.js' in resp.data
+    services_js = client.get('/static/js/services.js').data
+    assert b'serviceAskText' in services_js
+    # The blog post pages share the sidebar, not the Services tab.
+    post = client.get('/blog/interesting-links/')
+    assert b'data-vcard-section="services"' not in post.data
+
+
 def test_contact_section_has_map_and_mailto_form(client):
     resp = client.get('/')
     # Map + form, like the demo's Contact card, instead of a second
@@ -1721,6 +1760,7 @@ def test_homepage_vcard_tabs(client):
         b'data-vcard-tab="about"',
         b'data-vcard-tab="projects"',
         b'data-vcard-tab="websites"',
+        b'data-vcard-tab="services"',
         b'data-vcard-tab="contact"',
     ):
         assert tab in resp.data
@@ -1731,6 +1771,10 @@ def test_homepage_vcard_tabs(client):
     websites_tab = resp.data.index(b'data-vcard-tab="websites"')
     projects_tab = resp.data.index(b'data-vcard-tab="projects"')
     assert websites_tab < projects_tab
+    # Services sits right before Contact: see the work, then hire him.
+    services_tab = resp.data.index(b'data-vcard-tab="services"')
+    contact_tab = resp.data.index(b'data-vcard-tab="contact"')
+    assert services_tab < contact_tab
     # CV has no nav button: it opens from the sidebar's View CV link,
     # which switches to the CV tab in place (plain /#cv navigation on
     # pages without tabs.js). The section and #cv deep link still work.

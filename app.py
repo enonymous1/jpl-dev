@@ -45,6 +45,7 @@ from config.resume import (
     RESUME_SUMMARY,
     RESUME_TOP_SKILLS,
 )
+from config.services import SERVICES, WHENWHERE_CARD
 from config.site import CONTACT_EMAIL, GITHUB_USER, LINKEDIN_SLUG, SITE_URL
 from config.videos import VIDEO_SECTIONS
 
@@ -160,6 +161,8 @@ def create_app():
             project_thumbnails=PROJECT_THUMBNAILS,
             wide_thumbnails=sorted(WIDE_THUMBNAILS),
             video_sections=VIDEO_SECTIONS,
+            services=SERVICES,
+            whenwhere_card=WHENWHERE_CARD,
             resume_certifications=RESUME_CERTIFICATIONS,
             resume_languages=RESUME_LANGUAGES,
             resume_top_skills=RESUME_TOP_SKILLS,

@@ -14,6 +14,7 @@ const { nextFactIndex, prevFactIndex } = require('../../static/location-modal.js
 const { friendCodeDigits } = require('../../static/pokemon-modal.js');
 const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
+const { serviceAskText } = require('../../static/js/services.js');
 
 const repo = {
     name: 'demo',
@@ -22,6 +23,10 @@ const repo = {
     homepage: '',
     has_pages: false,
 };
+
+test('service ask text names the service', () => {
+    assert.equal(serviceAskText('Automation & data pipelines'), "Hi Justin — I'd like to ask about Automation & data pipelines.");
+});
 
 test('escHtml escapes markup and quotes, passes plain text through', () => {
     assert.equal(loader.escHtml('<a href="x">\'y\' & z</a>'),
@@ -405,7 +410,7 @@ test('renderRepoCard renders topic and language pills as filter buttons', () => 
 const { VCARD_TABS } = require('../../static/js/tabs.js');
 
 test('vCard tabs include the Videos tab', () => {
-    assert.deepEqual(VCARD_TABS, ['about', 'websites', 'projects', 'cv', 'blog', 'videos', 'contact']);
+    assert.deepEqual(VCARD_TABS, ['about', 'websites', 'projects', 'cv', 'blog', 'videos', 'services', 'contact']);
 });
 
 const { videoMatches, videoVisibleAfterCap, VIDEOS_INITIAL_COUNT } = require('../../static/js/videos.js');

@@ -138,12 +138,16 @@ does not deploy.
 ## Features
 
 - **vCard homepage** — A sidebar + tabbed main card (About / Websites /
-  Projects / Blog / Videos / Contact), written for this site rather than
+  Projects / Blog / Videos / Services / Contact), written for this site rather than
   copied from a template. Sections switch without a reload and
-  deep-link via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`, `#contact`.
+  deep-link via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`, `#services`, `#contact`.
   The sidebar carries contact info, the 'My' Space retro link, the
   theme toggle, a Save contact button, and a View CV button that opens
   the CV tab (which has no nav button of its own); there is no global top nav.
+- **Services** — Five freelance services, each demonstrated by work already
+  on the site, with an "Ask about this" button that opens the Contact tab
+  and pre-fills the message. Drone shows and event production link out to
+  whenwhere.biz instead — a separate venture, not a service.
 - **Save contact (vCard)** — The sidebar's Save contact button opens a
   dialog explaining what a vCard is, with toggles for the six fields
   (job title, email, website, GitHub, LinkedIn, location — all on by
