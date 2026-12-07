@@ -293,7 +293,8 @@ snapshot tracked in the repo stays current even without a push.
 
 GitHub Pages must be configured to deploy from **GitHub Actions** (not
 from a branch folder), because `docs/` is build output and is not
-tracked in git.
+tracked in git. [WORKFLOWS.md](WORKFLOWS.md) documents both workflows
+in full: triggers, jobs, permissions, and every action they use.
 
 ## Project Structure
 
@@ -325,6 +326,7 @@ tracked in git.
 ├── requirements-dev.txt   # Dev dependencies (pytest, ruff)
 ├── .python-version        # 3.12 (CI also tests 3.11)
 ├── CNAME                  # Custom domain, injected into docs/ at deploy time
+├── WORKFLOWS.md           # What the GitHub Actions workflows do, and why
 └── .github/workflows/     # CI + Pages deploy pipeline
 ```
 
