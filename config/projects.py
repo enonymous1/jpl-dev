@@ -153,6 +153,8 @@ PROJECT_THUMBNAILS = {
     # CLI repo, no site: cropped from the repo's own README hero
     # screenshot (screenshots/interactive-histogram.png there).
     'cs-word-histogram': 'images/project-thumbs/cs-word-histogram.png',
+    # Same: padded to 16:9 from screenshots/deck-display.png there.
+    'console-blackjack': 'images/project-thumbs/console-blackjack.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
