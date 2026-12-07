@@ -157,6 +157,9 @@ PROJECT_THUMBNAILS = {
     'console-blackjack': 'images/project-thumbs/console-blackjack.png',
     # Same: padded to 16:9 from docs/screenshots/main-window.png there.
     'windows-game-of-life': 'images/project-thumbs/windows-game-of-life.png',
+    # Same: padded to 16:9 from screenshots/session.png in each repo.
+    'Peeps-OOP-Demo': 'images/project-thumbs/Peeps-OOP-Demo.png',
+    'BitOps': 'images/project-thumbs/BitOps.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile

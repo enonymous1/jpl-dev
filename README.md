@@ -168,7 +168,7 @@ does not deploy.
   site buttons. Mermaid fences in READMEs render as diagrams, the way
   GitHub shows them: the library is vendored (`static/vendor/`) and
   lazy-loaded only when a modal README actually contains one, in the
-  site's current theme, with the diagram source as the fallback. Forty-three repos carry thumbnail images — real screenshots
+  site's current theme, with the diagram source as the fallback. Forty-five repos carry thumbnail images — real screenshots
   from their READMEs or Pages landing pages, never placeholders. The
   Websites tab's 38 cards use dual-shot composites: a desktop capture
   beside a mobile one, so the thumbnail shows both layouts at once.
