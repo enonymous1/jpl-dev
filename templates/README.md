@@ -31,7 +31,7 @@ page extends `base.html`.
 `index.html` loads its behavior from `static/js/` modules, in order:
 
 ```
-global-theme.js   # theme toggle (also loaded by blog posts + 404)
+global-theme.js   # Light/Dark/Auto theme picker (also loaded by blog posts + 404)
 JPL_CONFIG        # inline: githubUser, contactEmail, projectThumbnails,
                   # glossary data — rendered server-side, read at call time
 js/repo-loader.js # shared repo fetch/filter/site-URL/language helpers

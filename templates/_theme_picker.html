@@ -1,0 +1,17 @@
+{# Light/Dark/Auto theme picker: icon button + menu. The button icon
+   follows html[data-theme-mode] via CSS (base.css), set pre-paint by
+   each page's head script; static/global-theme.js owns the menu and
+   the stored mode. Auto (follow the OS) is the default.
+   Callers pass theme_picker_btn_class, and optionally
+   theme_picker_btn_style / theme_picker_tooltip. #}
+<span class="theme-picker{% if theme_picker_tooltip %} vcard-tooltip-wrap{% endif %}">
+    <button id="theme-toggle" type="button" class="{{ theme_picker_btn_class }}"{% if theme_picker_btn_style %} style="{{ theme_picker_btn_style }}"{% endif %} aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto"{% if theme_picker_tooltip %} aria-describedby="theme-tooltip"{% endif %}>
+        <i class="bi bi-sun theme-icon-light"></i><i class="bi bi-moon theme-icon-dark"></i><i class="bi bi-circle-half theme-icon-auto"></i>
+    </button>
+    {% if theme_picker_tooltip %}<span class="vcard-tooltip vcard-tooltip--right" id="theme-tooltip" role="tooltip">Theme: Light / Dark / Auto</span>{% endif %}
+    <span class="theme-menu" role="menu" aria-label="Theme" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun"></i>Light<i class="bi bi-check2 theme-menu-check" aria-hidden="true"></i></button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon"></i>Dark<i class="bi bi-check2 theme-menu-check" aria-hidden="true"></i></button>
+        <button type="button" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half"></i>Auto<i class="bi bi-check2 theme-menu-check" aria-hidden="true"></i></button>
+    </span>
+</span>

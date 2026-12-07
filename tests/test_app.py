@@ -1306,7 +1306,14 @@ def test_theme_toggle_in_topbar_not_sidebar(client):
     assert b'class="vcard-theme-toggle"' in resp.data
     assert b'aria-describedby="theme-tooltip"' in resp.data
     assert b'id="theme-tooltip"' in resp.data
-    assert b'Toggle light / dark theme' in resp.data
+    assert b'Theme: Light / Dark / Auto' in resp.data
+    # Light/Dark/Auto picker: menu button plus three radio items,
+    # Auto checked by default (it follows the OS).
+    assert b'aria-haspopup="menu"' in resp.data
+    for mode in (b'light', b'dark', b'auto'):
+        assert b'data-theme-mode="' + mode + b'"' in resp.data
+    assert b'aria-checked="true" data-theme-mode="auto"' in resp.data
+    assert b'data-theme-mode="auto"' in resp.data.split(b'<html', 1)[1].split(b'>', 1)[0]
     # The toggle moved out of the sidebar into the topbar: the aside
     # must not contain it, and the topbar must.
     sidebar = resp.data.split(b'<aside class="vcard-sidebar" id="vcard-sidebar">', 1)[1].split(
@@ -1322,6 +1329,11 @@ def test_theme_toggle_in_topbar_not_sidebar(client):
     tag = client.get('/blog/tag/gig-work/')
     assert b'class="vcard-topbar"' in tag.data
     assert b'id="theme-toggle"' in tag.data
+    # The 404 page (base.html nav) carries the same picker.
+    missing = client.get('/no-such-page/')
+    assert missing.status_code == 404
+    assert b'id="theme-toggle"' in missing.data
+    assert b'aria-checked="true" data-theme-mode="auto"' in missing.data
 
 
 def test_sidebar_is_collapsible_with_contact_force_open(client):

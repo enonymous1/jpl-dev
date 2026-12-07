@@ -15,6 +15,7 @@ const { friendCodeDigits } = require('../../static/pokemon-modal.js');
 const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
 const { serviceAskText } = require('../../static/js/services.js');
+const { normalizeThemeMode, resolveThemeMode } = require('../../static/global-theme.js');
 
 const repo = {
     name: 'demo',
@@ -26,6 +27,18 @@ const repo = {
 
 test('service ask text names the service', () => {
     assert.equal(serviceAskText('Automation & data pipelines'), "Hi Justin — I'd like to ask about Automation & data pipelines.");
+});
+
+test('theme mode defaults to auto and resolves against the OS', () => {
+    assert.equal(normalizeThemeMode('light'), 'light');
+    assert.equal(normalizeThemeMode('dark'), 'dark');
+    assert.equal(normalizeThemeMode('auto'), 'auto');
+    assert.equal(normalizeThemeMode(null), 'auto');
+    assert.equal(normalizeThemeMode('sepia'), 'auto');
+    assert.equal(resolveThemeMode('auto', true), 'dark');
+    assert.equal(resolveThemeMode('auto', false), 'light');
+    assert.equal(resolveThemeMode('light', true), 'light');
+    assert.equal(resolveThemeMode('dark', false), 'dark');
 });
 
 test('escHtml escapes markup and quotes, passes plain text through', () => {

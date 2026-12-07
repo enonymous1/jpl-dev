@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-theme-mode="auto">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,16 +27,17 @@
 
     <!-- Custom CSS (theme variables, typography, project-specific) -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-01">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-02">
 
     <!-- Flash the correct theme before first paint to prevent flicker -->
     <script>
         (function() {
             try {
                 const saved = window.localStorage.getItem('jpl_dev_global_theme');
+                const mode = (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
                 const sys = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-                const theme = saved || sys;
-                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-mode', mode);
+                document.documentElement.setAttribute('data-theme', mode === 'auto' ? sys : mode);
             } catch (e) {}
         })();
     </script>
@@ -82,14 +83,8 @@
 
                 <!-- Right: page-specific actions + theme toggle -->
                 <div class="flex items-center gap-1">
-                    <!-- Theme toggle -->
-                    <button id="theme-toggle" type="button"
-                            class="p-1.5 rounded transition-colors"
-                            style="color:var(--nav-text)"
-                            title="Toggle theme" aria-label="Toggle theme" aria-pressed="false">
-                        <i class="bi bi-sun theme-icon-light"></i>
-                        <i class="bi bi-moon theme-icon-dark hidden"></i>
-                    </button>
+                    <!-- Light/Dark/Auto theme picker -->
+                    {% with theme_picker_btn_class='p-1.5 rounded transition-colors', theme_picker_btn_style='color:var(--nav-text)' %}{% include "_theme_picker.html" %}{% endwith %}
                 </div>
             </div>
         </div>

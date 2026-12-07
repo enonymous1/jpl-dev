@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-theme-mode="auto">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,15 +25,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-01">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-02">
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-21">
     <script>
         (function() {
             try {
                 const saved = window.localStorage.getItem('jpl_dev_global_theme');
+                const mode = (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
                 const sys = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-                document.documentElement.setAttribute('data-theme', saved || sys);
+                document.documentElement.setAttribute('data-theme-mode', mode);
+                document.documentElement.setAttribute('data-theme', mode === 'auto' ? sys : mode);
             } catch (e) {}
         })();
     </script>
@@ -60,12 +62,7 @@
                 <a href="{{ url_for('index') }}#videos">Videos</a>
                 <a href="{{ url_for('index') }}#contact">Contact</a>
             </nav>
-            <span class="vcard-tooltip-wrap">
-                <button id="theme-toggle" type="button" class="vcard-theme-toggle" aria-label="Toggle theme" aria-pressed="false" aria-describedby="theme-tooltip">
-                    <i class="bi bi-sun theme-icon-light"></i><i class="bi bi-moon theme-icon-dark hidden"></i>
-                </button>
-                <span class="vcard-tooltip vcard-tooltip--right" id="theme-tooltip" role="tooltip">Toggle light / dark theme</span>
-            </span>
+            {% with theme_picker_btn_class='vcard-theme-toggle', theme_picker_tooltip=true %}{% include "_theme_picker.html" %}{% endwith %}
             </div>
             <!-- Subnav bar under the topbar: back to the blog list at the
                  left, share buttons at the right. The share buttons used

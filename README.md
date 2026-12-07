@@ -141,8 +141,9 @@ does not deploy.
   Projects / Blog / Videos / Services / Contact), written for this site rather than
   copied from a template. Sections switch without a reload and
   deep-link via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`, `#services`, `#contact`.
-  The sidebar carries contact info, the 'My' Space retro link, the
-  theme toggle, a Save contact button, and a View CV button that opens
+  The topbar carries the section tabs and the Light/Dark/Auto theme
+  picker; the sidebar carries contact info, the 'My' Space retro link,
+  a Save contact button, and a View CV button that opens
   the CV tab (which has no nav button of its own); there is no global top nav.
 - **Services** — Five freelance services, each demonstrated by work already
   on the site, with an "Ask about this" button that opens the Contact tab
@@ -201,9 +202,11 @@ does not deploy.
 
 ![Retro mode — the same portfolio data in a MySpace-style skin](screenshots/retro.png)
 
-- **Dark/light themes** — Client-side switching with system-preference
-  detection, applied before first paint so the theme never flashes.
-  The clean site and retro mode remember their themes independently.
+- **Light/Dark/Auto themes** — A three-option picker (sun / moon /
+  half-circle, checkmark on the active mode). Auto follows the OS
+  preference, live, and is the default; the stored preference is the
+  mode, applied before first paint so the theme never flashes. The
+  clean site and retro mode remember their themes independently.
   Screenshots in this README are in dark mode, desktop shots at
   1280px wide, mobile shots at a 390px phone viewport.
 - **Responsive** — On narrow screens the sidebar stacks above the main

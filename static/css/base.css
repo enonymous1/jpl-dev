@@ -37,3 +37,61 @@ main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding
 #main-navbar a:hover {
     background: var(--button-hover-bg);
 }
+
+/* Light/Dark/Auto theme picker (templates/_theme_picker.html,
+   static/global-theme.js). The button icon follows the stored mode
+   via html[data-theme-mode], set pre-paint by each page's head
+   script, so the right icon shows on first paint. */
+.theme-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+#theme-toggle .theme-icon-light,
+#theme-toggle .theme-icon-dark,
+#theme-toggle .theme-icon-auto { display: none; }
+html[data-theme-mode="light"] #theme-toggle .theme-icon-light,
+html[data-theme-mode="dark"] #theme-toggle .theme-icon-dark,
+html[data-theme-mode="auto"] #theme-toggle .theme-icon-auto { display: inline-block; }
+.theme-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    min-width: 168px;
+    padding: 6px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+.theme-menu[hidden] { display: none; }
+.theme-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+.theme-menu button:hover,
+.theme-menu button:focus-visible { background: var(--button-hover-bg); }
+.theme-menu button[aria-checked="true"] {
+    background: var(--primary-color);
+    color: #fff;
+}
+.theme-menu .theme-menu-check {
+    margin-left: auto;
+    visibility: hidden;
+}
+.theme-menu button[aria-checked="true"] .theme-menu-check { visibility: visible; }
+/* The hover tooltip and the open menu occupy the same spot below the
+   button; the menu wins. */
+.theme-picker:has(.theme-menu:not([hidden])) .vcard-tooltip { display: none; }
