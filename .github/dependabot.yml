@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Grouped on purpose: upload-pages-artifact and deploy-pages must
+  # move together (Pages artifact contract), and one combined PR is
+  # easier to review than one PR per action. Monthly is enough for
+  # this repo; security updates are not on this schedule.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+  # Grouped on purpose: the runtime pins (Flask, Frozen-Flask,
+  # Markdown) and the dev pins (pytest, ruff) across
+  # requirements.txt and requirements-dev.txt arrive as one PR, so
+  # a month of bumps is one review and one CI run.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      pip:
+        patterns:
+          - "*"

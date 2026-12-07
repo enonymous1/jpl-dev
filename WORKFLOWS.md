@@ -15,9 +15,7 @@ by every local freeze run.
 | --- | --- | --- | --- |
 | CI and Deploy to GitHub Pages | `.github/workflows/deploy.yml` | Push to `main`, pull requests to `main`, manual dispatch, and daily at 12:00 UTC | Lint, test (Python 3.11 + 3.12, plus the JS module tests), rebuild Tailwind CSS, re-snapshot repo metadata, freeze the site, and deploy it to GitHub Pages |
 | Refresh repo snapshot | `.github/workflows/refresh-repos.yml` | Daily at 13:00 UTC, and manual dispatch | Re-fetches public repo metadata and commits the refreshed `static/data/repos.json` back to `main` when it changed |
-
-There is no Dependabot config on this repo yet, so action and
-dependency bumps are manual (see Notes under Actions used).
+| Dependabot | `.github/dependabot.yml` | Monthly (version updates); security updates as needed | One grouped PR for GitHub Actions bumps, one grouped PR for pip bumps |
 
 ## CI and Deploy to GitHub Pages
 
@@ -109,30 +107,47 @@ dependency bumps are manual (see Notes under Actions used).
   read the committed copy, so a stale one shows a fraction of
   the projects.
 
+## Dependabot
+
+- **Schedule:** monthly version updates for two ecosystems,
+  `github-actions` and `pip`. Security updates are separate and
+  are not held to this schedule.
+- **Grouping:** each ecosystem is one group, so a month of bumps
+  arrives as at most two PRs instead of one PR per dependency.
+  Grouping is also correctness, not just tidiness:
+  upload-pages-artifact and deploy-pages share the Pages
+  artifact contract and must move together, and the pip group
+  covers both requirements files, so the runtime pins (Flask,
+  Frozen-Flask, Markdown) and the dev pins (pytest, ruff) are
+  reviewed and CI-tested in one PR.
+- **Why monthly:** this repo's dependencies move slowly. Monthly
+  grouped PRs keep everything current with two reviews a month
+  at most. Nothing auto-merges; a human merges after CI passes,
+  and merging to `main` deploys, so a bad bump is caught by the
+  test job before it can reach the site.
+
 ## Actions used
 
 Every third-party action these workflows depend on, who makes it,
 where to find it, and what it is for. Versions are the majors
-pinned in the workflow files.
+pinned in the workflow files; Dependabot proposes bumps.
 
 | Action | Vendor | Where to find it | Typical usage | Used here for |
 | --- | --- | --- | --- | --- |
-| `actions/checkout@v5` | GitHub (`actions` org) | [github.com/actions/checkout](https://github.com/actions/checkout) | First step of almost every workflow: clones the repo onto the runner at the commit that triggered the run | Checking out the code in the test, build, and refresh jobs (full history in refresh, for the rebase) |
-| `actions/setup-python@v5` | GitHub (`actions` org) | [github.com/actions/setup-python](https://github.com/actions/setup-python) | Installs a requested Python version on the runner, with optional pip caching keyed on requirements files | Python 3.11/3.12 in the test matrix, 3.12 in build and refresh; pip cache keyed on the requirements files each job installs |
-| `actions/setup-node@v4` | GitHub (`actions` org) | [github.com/actions/setup-node](https://github.com/actions/setup-node) | Installs a requested Node.js version on the runner and puts `node`/`npx` on the PATH | Node 24 for the JS module tests and for the Tailwind CLI build |
-| `actions/configure-pages@v5` | GitHub (`actions` org) | [github.com/actions/configure-pages](https://github.com/actions/configure-pages) | Prepares the runner for a GitHub Pages deployment: enables Pages if needed and exposes the site's base path/URL to later steps | Configuring Pages at the start of the build job |
-| `actions/upload-pages-artifact@v3` | GitHub (`actions` org) | [github.com/actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) | Packages a folder as the special `github-pages` artifact that the deploy step publishes; a thin wrapper over upload-artifact with the name and tarball format Pages expects | Uploading the frozen `docs/` folder from the build job |
-| `actions/deploy-pages@v4` | GitHub (`actions` org) | [github.com/actions/deploy-pages](https://github.com/actions/deploy-pages) | Publishes the `github-pages` artifact to GitHub Pages and reports the deployed URL; needs `pages: write` and `id-token: write` | Deploying the site in the deploy job, gated to `main` |
+| `actions/checkout@v7` | GitHub (`actions` org) | [github.com/actions/checkout](https://github.com/actions/checkout) | First step of almost every workflow: clones the repo onto the runner at the commit that triggered the run | Checking out the code in the test, build, and refresh jobs (full history in refresh, for the rebase) |
+| `actions/setup-python@v7` | GitHub (`actions` org) | [github.com/actions/setup-python](https://github.com/actions/setup-python) | Installs a requested Python version on the runner, with optional pip caching keyed on requirements files | Python 3.11/3.12 in the test matrix, 3.12 in build and refresh; pip cache keyed on the requirements files each job installs |
+| `actions/setup-node@v7` | GitHub (`actions` org) | [github.com/actions/setup-node](https://github.com/actions/setup-node) | Installs a requested Node.js version on the runner and puts `node`/`npx` on the PATH | Node 24 for the JS module tests and for the Tailwind CLI build |
+| `actions/configure-pages@v6` | GitHub (`actions` org) | [github.com/actions/configure-pages](https://github.com/actions/configure-pages) | Prepares the runner for a GitHub Pages deployment: enables Pages if needed and exposes the site's base path/URL to later steps | Configuring Pages at the start of the build job |
+| `actions/upload-pages-artifact@v5` | GitHub (`actions` org) | [github.com/actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) | Packages a folder as the special `github-pages` artifact that the deploy step publishes; a thin wrapper over upload-artifact with the name and tarball format Pages expects | Uploading the frozen `docs/` folder from the build job |
+| `actions/deploy-pages@v5` | GitHub (`actions` org) | [github.com/actions/deploy-pages](https://github.com/actions/deploy-pages) | Publishes the `github-pages` artifact to GitHub Pages and reports the deployed URL; needs `pages: write` and `id-token: write` | Deploying the site in the deploy job, gated to `main` |
 
 Notes:
 
 - Every action here is GitHub's own (`actions` org) — there is no
   community-action dependency in either workflow.
-- The pins lag the C# repos (checkout v7 there, v5 here;
-  upload-pages-artifact/deploy-pages v5/v5 there, v3/v4 here).
-  With no Dependabot on this repo, nothing proposes the bumps;
-  they are a manual edit, and the Pages pair should move
-  together since they share the artifact contract.
+- upload-pages-artifact and deploy-pages are a matched pair
+  with a shared artifact contract, which is why Dependabot
+  groups them (and every other action) into one PR.
 - Each action's own README is the reference for its inputs; the
   GitHub Marketplace listing for each is linked from its repo.
 
@@ -144,7 +159,5 @@ Notes:
 - **No push trigger on the snapshot refresh** — it commits to
   `main`, so a push trigger would loop; the schedule plus the
   deploy it triggers covers freshness.
-- **No Dependabot (yet)** — dependency and action bumps are
-  manual edits, reviewed like any other change. The grouped
-  monthly setup used on the C# repos is the obvious next step if
-  that changes.
+- **No auto-merge** of Dependabot PRs, grouped or otherwise —
+  merging to `main` deploys, so a human reads the bump first.

@@ -38,12 +38,12 @@ jobs:
     # Full history: the commit-back step rebases onto main first so a
     # push that landed after checkout does not reject the push.
     - name: Checkout
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.12'
 
