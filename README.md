@@ -2,7 +2,7 @@
 
 Personal portfolio site, live at [justinlyons.dev](https://justinlyons.dev).
 
-![Homepage — About section with sidebar, hero line, and What I Build cards](assets/homepage.png)
+![Homepage — About section with sidebar, hero line, and What I Build cards](screenshots/homepage.png)
 
 ## Description
 
@@ -172,13 +172,13 @@ does not deploy.
   Websites tab's 37 cards use dual-shot composites: a desktop capture
   beside a mobile one, so the thumbnail shows both layouts at once.
 
-![Projects tab — search, sort, language chips, and thumbnail cards](assets/projects.png)
+![Projects tab — search, sort, language chips, and thumbnail cards](screenshots/projects.png)
 
-![Preview modal — README rendered in the browser](assets/modal.png)
+![Preview modal — README rendered in the browser](screenshots/modal.png)
 
 - **Websites tab** — The project list filtered to repos with a live website (a homepage URL or a GitHub Pages site), shown in full with every card leading with its thumbnail. Clicking a card opens the same preview modal, with the README and a visit-site button. Web languages (HTML, JavaScript, TypeScript) sort first, then the rest, recently updated within each group.
 
-![Websites tab — every project with a live site, each card leading with its preview](assets/websites.png)
+![Websites tab — every project with a live site, each card leading with its preview](screenshots/websites.png)
 
 - **Curriculum Vitae tab** — Headline, summary, experience, education,
   certifications, top skills, and languages, with a Print / Save as PDF
@@ -199,7 +199,7 @@ does not deploy.
   separately from the clean site's theme, no autoplay music, no fake
   friends, no flashing. It freezes like any other route.
 
-![Retro mode — the same portfolio data in a MySpace-style skin](assets/retro.png)
+![Retro mode — the same portfolio data in a MySpace-style skin](screenshots/retro.png)
 
 - **Dark/light themes** — Client-side switching with system-preference
   detection, applied before first paint so the theme never flashes.
@@ -212,7 +212,7 @@ does not deploy.
 
 | Mobile homepage — sidebar stacked above the card | Mobile vCard modal — toggles, preview, and download fill the screen |
 | --- | --- |
-| ![Mobile homepage — sidebar stacked above the About card](assets/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, and Download vCard](assets/mobile-vcard.png) |
+| ![Mobile homepage — sidebar stacked above the About card](screenshots/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, and Download vCard](screenshots/mobile-vcard.png) |
 - **Glossary and role definitions** — Every Tools & Tech pill and every
   role pill under the name opens a modal with a short definition; terms
   with an official source link out to it.
@@ -241,7 +241,7 @@ does not deploy.
   shows a "Hello, World!" speech bubble; clicking cycles quips, and the
   fifth click spins the photo. It resets after 5 idle seconds.
 
-![Avatar easter egg — hover greeting, quip cycle, fifth-click spin](assets/avatar-egg.gif)
+![Avatar easter egg — hover greeting, quip cycle, fifth-click spin](screenshots/avatar-egg.gif)
 
 ## Architecture
 
@@ -305,14 +305,15 @@ tracked in git.
 │                          # (unfinished posts go in content/drafts/,
 │                          # created when needed; the loader never reads it)
 ├── templates/             # Jinja2 templates (vCard homepage, retro skin, 404)
-├── assets/                # README screenshots + avatar GIF (not shipped to Pages)
+├── screenshots/                # README screenshots + avatar GIF (not shipped to Pages)
 ├── static/
 │   ├── css/               # Tailwind bundle + hand-written styles
 │   ├── js/                # Projects grid, preview modal, tabs, contact,
 │   │                      # retro grid/theme (classic scripts, no bundler)
 │   ├── *.js               # Theme, modals, avatar and Latin easter eggs
 │   ├── data/repos.json    # Repo snapshot (refreshed in CI)
-│   └── images/            # Profile photo + project thumbnails
+│   ├── images/            # Profile photo + project thumbnails
+│   └── vendor/            # Vendored mermaid (lazy-loaded; see its README)
 ├── tests/                 # pytest smoke + unit tests
 ├── tests/js/              # node --test cases for the JS modules' pure helpers
 ├── tailwind.config.js     # Tailwind content + theme configuration
