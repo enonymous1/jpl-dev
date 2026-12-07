@@ -2108,6 +2108,25 @@ html[data-theme="dark"] .location-map iframe {
     }
 }
 
+/* Services cards: the action button anchors to the bottom-right
+   corner, so it sits in the same spot on every card regardless of
+   blurb length (grid rows stretch cards to equal height). Scoped to
+   the Services section: About's build cards share .build-card but
+   have no action button. */
+#vcard-services .build-card {
+    display: flex;
+    flex-direction: column;
+}
+
+#vcard-services .build-card p:last-of-type {
+    margin-bottom: 12px;
+}
+
+#vcard-services .repo-btn {
+    align-self: flex-end;
+    margin-top: auto;
+}
+
 /* Search + sort controls, above the filter chips. The Blog tab reuses
    these same classes for its post search, sort, and tag pills. Field
    styling matches the Contact form inputs (page background, border,
