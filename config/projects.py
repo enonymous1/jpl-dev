@@ -155,6 +155,8 @@ PROJECT_THUMBNAILS = {
     'cs-word-histogram': 'images/project-thumbs/cs-word-histogram.png',
     # Same: padded to 16:9 from screenshots/deck-display.png there.
     'console-blackjack': 'images/project-thumbs/console-blackjack.png',
+    # Same: padded to 16:9 from docs/screenshots/main-window.png there.
+    'windows-game-of-life': 'images/project-thumbs/windows-game-of-life.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
