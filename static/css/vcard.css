@@ -1481,7 +1481,10 @@ body.repo-modal-open {
 .repo-modal-readme ol { margin: 0 0 12px; padding-left: 22px; }
 .repo-modal-readme li { margin-bottom: 4px; }
 .repo-modal-readme a { color: var(--primary-color); }
-.repo-modal-readme img { max-width: 100%; height: auto; border-radius: 8px; }
+/* Inline-block, not the preflight's block: badge rows in a README are
+   one paragraph of images and must flow side by side like GitHub.
+   A wide screenshot still takes its paragraph's full width. */
+.repo-modal-readme img { display: inline-block; max-width: 100%; height: auto; border-radius: 8px; }
 .repo-modal-readme hr { border: none; border-top: 1px solid var(--border-color); margin: 18px 0; }
 .repo-modal-readme blockquote {
     border-left: 3px solid var(--primary-color);

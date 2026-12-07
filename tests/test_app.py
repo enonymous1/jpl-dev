@@ -1988,6 +1988,16 @@ def test_repo_preview_modal_is_wide(client):
     assert 'overflow-wrap: break-word' in cell_rule
 
 
+def test_readme_images_flow_inline_for_badge_rows(client):
+    # Tailwind's preflight makes every img display:block, which stacked
+    # README badge rows vertically (cs-word-histogram's CI/License/.NET
+    # badges). The modal rule must put images back inline so a badge
+    # paragraph flows side by side like GitHub.
+    css = client.get('/static/css/vcard.css').data.decode()
+    img_rule = css.split('.repo-modal-readme img {')[1].split('}')[0]
+    assert 'display: inline-block' in img_rule
+
+
 def test_homepage_and_retro_load_js_modules_with_config(client):
     # Page config carries site identity to the modules; retro loads its
     # own pair of modules, not the homepage grid/modal code.
