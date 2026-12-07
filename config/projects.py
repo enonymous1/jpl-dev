@@ -150,6 +150,9 @@ PROJECT_THUMBNAILS = {
     'whenwhere-biz-coming-soon': 'images/project-thumbs/whenwhere-biz-coming-soon.png',
     'vcard-workbench': 'images/project-thumbs/vcard-workbench.png',
     'gh-actions': 'images/project-thumbs/gh-actions.png',
+    # CLI repo, no site: cropped from the repo's own README hero
+    # screenshot (screenshots/interactive-histogram.png there).
+    'cs-word-histogram': 'images/project-thumbs/cs-word-histogram.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
