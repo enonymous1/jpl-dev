@@ -1,0 +1,18 @@
+# Vendored third-party code
+
+## mermaid.min.js
+
+- **What:** Mermaid diagram renderer (flowcharts, sequence diagrams, …),
+  used to render ` ```mermaid ` fences in repo READMEs inside the
+  project preview modal, the way GitHub does.
+- **Version:** 11.12.0
+- **Source:** https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js
+- **SHA-256:** 07e37dfa97b337ccc85365d57eddf99b9706f09db3b59b260d0333b23b343c4b
+- **License:** MIT (https://github.com/mermaid-js/mermaid/blob/develop/LICENSE)
+- **Why vendored:** the site loads no third-party JavaScript at runtime.
+  The bundle is lazy-loaded by `static/js/repo-modal.js` only when a
+  modal README actually contains a diagram, so other pages never pay
+  for its 2.75 MB.
+- **Updating:** download the new `dist/mermaid.min.js` from jsdelivr
+  (or the npm package), replace this file, update the version and
+  SHA-256 above, and re-check a diagram modal in both themes.

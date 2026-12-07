@@ -8,8 +8,9 @@ once at freeze time, so the deployed site carries the counts from the
 commit it was frozen from, and a local dev server shows live counts.
 
 Scope for the repo numbers: source files — Python, JavaScript, HTML,
-CSS — including tests. Data files (repos.json), images, the generated
-docs/ output, and caches are not code and are excluded.
+CSS — including tests. Data files (repos.json), images, vendored
+third-party code (static/vendor/), the generated docs/ output, and
+caches are not his code and are excluded.
 
 Word and character counts are deliberately NOT here: a "word" in code
 is not a unit of anything (one minified line is one word, a long
@@ -35,6 +36,9 @@ _SKIP_PARTS = {
     '.pytest_cache',
     '.ruff_cache',
     '.mypy_cache',
+    # Vendored third-party bundles (mermaid) are not his code; counting
+    # them would inflate the card by thousands of lines.
+    'vendor',
 }
 _HIDDEN_NAMES = ('jpl-dev', 'enonymous1')
 

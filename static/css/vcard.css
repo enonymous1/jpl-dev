@@ -1485,6 +1485,12 @@ body.repo-modal-open {
    one paragraph of images and must flow side by side like GitHub.
    A wide screenshot still takes its paragraph's full width. */
 .repo-modal-readme img { display: inline-block; max-width: 100%; height: auto; border-radius: 8px; }
+/* Mermaid diagram placeholder: the source <pre> shows until the
+   vendored library swaps in the SVG (repo-modal.js), and stays as the
+   fallback if that fails. */
+.repo-modal-mermaid { margin: 0 0 14px; overflow-x: auto; }
+.repo-modal-mermaid pre { margin: 0; }
+.repo-modal-mermaid svg { max-width: 100%; height: auto; }
 .repo-modal-readme hr { border: none; border-top: 1px solid var(--border-color); margin: 18px 0; }
 .repo-modal-readme blockquote {
     border-left: 3px solid var(--primary-color);

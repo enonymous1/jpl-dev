@@ -258,6 +258,20 @@ test('renderMarkdown resolves reference links and relative images', () => {
     assert.match(html, /src="https:\/\/raw\.githubusercontent\.com\/enonymous1\/demo\/main\/docs\/shot\.png"/);
 });
 
+test('renderMarkdown turns mermaid fences into diagram placeholders', () => {
+    const md = 'Before\n\n```mermaid\nflowchart TD\n    A["Deal <b>cards</b>"] --> B\n```\n\nAfter';
+    const html = renderMarkdown(md, repo, 'main', 'enonymous1');
+    // Placeholder div holding the escaped source in a <pre>: the modal
+    // reads it back via textContent and swaps in the rendered SVG; if
+    // the library never loads, the <pre> is the fallback code block.
+    assert.match(html, /<div class="repo-modal-mermaid"><pre>flowchart TD\n {4}A\[&quot;Deal &lt;b&gt;cards&lt;\/b&gt;&quot;\] --&gt; B<\/pre><\/div>/);
+    assert.doesNotMatch(html, /<pre><code>flowchart/);
+    // A plain fence is still a code block, not a placeholder.
+    const plain = renderMarkdown('```\nflowchart TD\n```', repo, 'main', 'enonymous1');
+    assert.match(plain, /<pre><code>flowchart TD<\/code><\/pre>/);
+    assert.doesNotMatch(plain, /repo-modal-mermaid/);
+});
+
 test('renderMarkdown renders raw img tags in table cells, resolved to raw URLs', () => {
     const md = '| Desktop, dark | Desktop, light |\n| --- | --- |\n| <img src="screenshots/desktop.png" width="480" alt="Drone light shows on desktop, dark mode"> | <img src="screenshots/desktop-light.png" width="480" alt="Light mode"> |';
     const html = renderMarkdown(md, repo, 'main', 'enonymous1');

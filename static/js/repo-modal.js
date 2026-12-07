@@ -10,6 +10,57 @@ let repoModalRequest = 0;
 let repoModalReturnFocus = null;
 const repoReadmeCache = new Map();
 
+// Mermaid diagrams: 29 of the READMEs carry ```mermaid fences, which
+// renderMarkdown turns into .repo-modal-mermaid placeholders holding
+// the source in a <pre>. The library is vendored (static/vendor/) and
+// loaded lazily, only when a modal README actually contains a diagram,
+// so other modals never pay for it. Until it renders — or if loading
+// or rendering fails — the placeholder's <pre> shows the source as a
+// code block, which is what the modal always showed.
+let mermaidLoadPromise = null;
+let mermaidRenderSeq = 0;
+
+function loadMermaid() {
+    if (window.mermaid) return Promise.resolve(window.mermaid);
+    if (!mermaidLoadPromise) {
+        mermaidLoadPromise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = '/static/vendor/mermaid.min.js';
+            script.onload = () => resolve(window.mermaid);
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+    }
+    return mermaidLoadPromise;
+}
+
+async function renderMermaidDiagrams(root) {
+    const holders = root.querySelectorAll('.repo-modal-mermaid');
+    if (!holders.length) return;
+    let mermaid;
+    try {
+        mermaid = await loadMermaid();
+    } catch { return; }
+    const dark = document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: dark ? 'dark' : 'default',
+    });
+    for (const holder of holders) {
+        // GitHub renders a literal \n in a label as a line break; stock
+        // mermaid does not (verified against the live console-blackjack
+        // README, whose labels use \n). Match GitHub.
+        const source = (holder.querySelector('pre')?.textContent || '')
+            .replace(/\\n/g, '<br/>');
+        if (!source.trim()) continue;
+        try {
+            const { svg } = await mermaid.render(`repo-mermaid-${++mermaidRenderSeq}`, source);
+            holder.innerHTML = svg;
+        } catch { /* invalid diagram: the source block stays */ }
+    }
+}
+
 function formatRepoDate(iso) {
     try {
         return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
@@ -27,6 +78,7 @@ async function loadRepoReadme(repo, branch) {
     if (!bodyEl) return;
     if (repoReadmeCache.has(repo.name)) {
         bodyEl.innerHTML = repoReadmeCache.get(repo.name);
+        renderMermaidDiagrams(bodyEl);
         return;
     }
     const token = ++repoModalRequest;
@@ -43,6 +95,7 @@ async function loadRepoReadme(repo, branch) {
             const rendered = renderMarkdown(await resp.text(), repo, fallbackBranch, githubUser);
             repoReadmeCache.set(repo.name, rendered);
             bodyEl.innerHTML = rendered;
+            renderMermaidDiagrams(bodyEl);
             return;
         }
         if (resp.status !== 404 && resp.status !== 403) networkError = true;
@@ -58,6 +111,7 @@ async function loadRepoReadme(repo, branch) {
                     const rendered = renderMarkdown(await resp.text(), repo, b, githubUser);
                     repoReadmeCache.set(repo.name, rendered);
                     bodyEl.innerHTML = rendered;
+                    renderMermaidDiagrams(bodyEl);
                     return;
                 }
                 if (resp.status !== 404) { networkError = true; break; }

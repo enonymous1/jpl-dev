@@ -5,7 +5,9 @@
 // rather than pulling in a Markdown dependency. README HTML is escaped
 // BEFORE parsing, so a README can never inject markup into the page —
 // with one narrow exception: <img> tags (see mdImgTags below), which
-// are rebuilt from scratch from an allowlist of attributes.
+// are rebuilt from scratch from an allowlist of attributes. Mermaid
+// fences become placeholders (see renderMarkdown); the vendored
+// mermaid library renders them lazily from repo-modal.js.
 
 // Resolve a README-relative URL to something loadable: images to the
 // raw file, links to the file view on GitHub. Absolute and anchor URLs
@@ -123,9 +125,17 @@ function renderMarkdown(md, repo, branch, githubUser) {
         return '';
     });
     // Fenced code blocks: pulled out before escaping, restored verbatim.
+    // A mermaid fence becomes a diagram placeholder instead: the source
+    // rides in a <pre> (read back via textContent by repo-modal.js,
+    // which lazy-loads the vendored mermaid library and swaps in the
+    // rendered SVG). If that never happens, the <pre> is the fallback —
+    // the same code block this used to render.
     const codeBlocks = [];
     text = text.replace(/```(\w*)\n([\s\S]*?)(?:```|$)/g, (m, lang, code) => {
-        codeBlocks.push(`<pre><code>${escHtml(code.replace(/\n$/, ''))}</code></pre>`);
+        const body = escHtml(code.replace(/\n$/, ''));
+        codeBlocks.push(lang.toLowerCase() === 'mermaid'
+            ? `<div class="repo-modal-mermaid"><pre>${body}</pre></div>`
+            : `<pre><code>${body}</code></pre>`);
         return `\u0000CODE${codeBlocks.length - 1}\u0000`;
     });
     text = escHtml(text);

@@ -882,6 +882,9 @@ def test_repo_stats_match_git_file_list():
         cwd=root,
         check=True,
     ).stdout.splitlines()
+    # Vendored bundles are excluded from the stats on purpose (see
+    # config/repo_stats.py); drop them from git's list the same way.
+    listed = [p for p in listed if not p.startswith('static/vendor/')]
     stats = site_stats()
     assert stats['files'] == len(listed)
     assert stats['lines'] > stats['files']
@@ -1996,6 +1999,29 @@ def test_readme_images_flow_inline_for_badge_rows(client):
     css = client.get('/static/css/vcard.css').data.decode()
     img_rule = css.split('.repo-modal-readme img {')[1].split('}')[0]
     assert 'display: inline-block' in img_rule
+
+
+def test_mermaid_diagrams_render_from_vendored_library(client):
+    # 29 READMEs carry mermaid fences. The library is vendored and
+    # lazy-loaded by the modal only when a README has a diagram; the
+    # placeholder's <pre> is the fallback if it never renders.
+    import os
+
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    bundle = os.path.join(root, 'static', 'vendor', 'mermaid.min.js')
+    assert os.path.isfile(bundle)
+    assert os.path.getsize(bundle) > 2_000_000  # the real bundle, not a stub
+    modal_js = client.get('/static/js/repo-modal.js').data
+    assert b'/static/vendor/mermaid.min.js' in modal_js
+    assert b'renderMermaidDiagrams' in modal_js
+    assert b'repo-modal-mermaid' in modal_js
+    # GitHub turns a literal \n in a label into a line break; stock
+    # mermaid does not, so the loader rewrites it before rendering.
+    assert b"replace(/\\\\n/g, '<br/>')" in modal_js
+    css = client.get('/static/css/vcard.css').data.decode()
+    assert '.repo-modal-mermaid' in css
+    # The homepage itself does not load the library up front.
+    assert b'mermaid.min.js' not in client.get('/').data
 
 
 def test_homepage_and_retro_load_js_modules_with_config(client):
