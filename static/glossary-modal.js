@@ -1,19 +1,125 @@
 // Glossary and role definition modal, shared by the homepage and the
 // blog post pages: both render the sidebar include, whose role pills
 // and (on the homepage) Tools & Tech pills open this modal. Page data
-// travels in window.GLOSSARY_DATA = {terms: {...}, roles: {...}}, set
-// by an inline script before this file loads; the frozen site has no
+// travels in window.GLOSSARY_DATA = {terms, roles, services}, set by
+// an inline script before this file loads; the frozen site has no
 // live Python runtime. Same interaction contract as the project
 // preview: backdrop and close-button clicks and Escape close it, and
 // focus returns to the pill that opened it. Entries without a URL
 // (Team Building, Mentorship, and all three roles) show the definition
 // with no link row.
-(function () {
-    function escHtml(s) {
+//
+// On the homepage, a skill modal also gets a "See it in use" row:
+// buttons to the Projects/Websites/Videos/Services tabs, each shown
+// only when related content actually exists, with counts computed
+// from the same data the tabs render. Matching is exact (language or
+// topic), never substring search alone, so Java does not match
+// JavaScript and Git does not match every github-* topic. Blog pages
+// have no tabs to point at, so the row never renders there.
+
+function skillTopic(term) {
+    return term.toLowerCase().replace(/\s+/g, '-');
+}
+
+function repoSearchMatches(repo, query) {
+    const haystack = [repo.name, repo.description, ...(repo.topics || [])]
+        .filter(Boolean).join(' ').toLowerCase();
+    return haystack.includes(query);
+}
+
+// Decide how a skill filters a repo pool, or null when nothing
+// precisely matches. Language skills use the language filter; topic
+// skills use the search box (the same mechanism as the card topic
+// pills), gated on an exact topic match. The count is what the grid
+// will show under that filter.
+function skillFilter(term, repos) {
+    const langCount = repos.filter((r) => r.language === term).length;
+    if (langCount > 0) return { mode: 'language', value: term, count: langCount };
+    const topic = skillTopic(term);
+    const topicCount = repos.filter((r) => (r.topics || []).includes(topic)).length;
+    if (topicCount === 0) return null;
+    const searchCount = repos.filter((r) => repoSearchMatches(r, topic)).length;
+    // Precision guard: when most search hits are substring accidents
+    // (GitHub: 1 exact topic, 38 substring hits), the link would
+    // promise related content the grid does not show. No link.
+    if (topicCount * 2 < searchCount) return null;
+    return { mode: 'search', value: topic, count: searchCount };
+}
+
+// Services whose demo repos use the skill (demo labels are repo
+// names; non-repo labels like 'this site' simply never match).
+function relatedServices(term, services, repos) {
+    const topic = skillTopic(term);
+    const byName = new Map(repos.map((r) => [r.name, r]));
+    return services.filter((service) => (service.demos || []).some((label) => {
+        const repo = byName.get(label);
+        return repo && (repo.language === term || (repo.topics || []).includes(topic));
+    })).map((service) => service.name);
+}
+
+if (typeof document !== 'undefined') {
+    // Local copy: blog pages load this file without repo-loader.js,
+    // whose escHtml the homepage would otherwise provide.
+    function glossaryEscHtml(s) {
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     let glossaryModalReturnFocus = null;
+    let glossaryCurrentTerm = null;
+
+    function relatedButton(tab, label, mode, value) {
+        const attrs = mode
+            ? ` data-skill-mode="${mode}" data-skill-value="${value}"`
+            : '';
+        return `<button type="button" class="repo-modal-action" data-skill-tab="${tab}"${attrs}>${label}</button>`;
+    }
+
+    async function renderRelated(term) {
+        const holder = document.getElementById('glossary-related');
+        // Homepage only: the tabs and grids this row points at do not
+        // exist on blog pages.
+        if (!holder || !document.getElementById('projects-grid')) return;
+        let repos = window.JPL && window.JPL.repos;
+        if (!repos && typeof loadRepos === 'function' && window.JPL_CONFIG) {
+            const loaded = await loadRepos(window.JPL_CONFIG.githubUser);
+            if (loaded) repos = filterActiveRepos(loaded, window.JPL_CONFIG.githubUser);
+        }
+        if (!repos) return;
+        // The modal may have closed, or another pill opened it, while
+        // the snapshot loaded.
+        const modal = document.getElementById('glossary-modal');
+        if (!modal || modal.hidden || glossaryCurrentTerm !== term) return;
+
+        const buttons = [];
+        const projects = skillFilter(term, repos);
+        if (projects) {
+            buttons.push(relatedButton('projects', `Projects (${projects.count})`, projects.mode, projects.value));
+        }
+        const sites = repos.filter((r) => hasWebsite(r, window.JPL_CONFIG.githubUser));
+        const websites = skillFilter(term, sites);
+        if (websites) {
+            buttons.push(relatedButton('websites', `Websites (${websites.count})`, websites.mode, websites.value));
+        }
+        if (typeof videoMatches === 'function') {
+            const videoCount = [...document.querySelectorAll('.video-card')].filter((card) =>
+                videoMatches(
+                    card.getAttribute('data-video-title'),
+                    card.getAttribute('data-video-description'),
+                    card.getAttribute('data-video-channel'),
+                    term
+                )).length;
+            if (videoCount > 0) {
+                buttons.push(relatedButton('videos', `Videos (${videoCount})`));
+            }
+        }
+        const services = relatedServices(term, (window.GLOSSARY_DATA || {}).services || [], repos);
+        if (services.length > 0) {
+            buttons.push(relatedButton('services', `Services (${services.length})`));
+        }
+        if (buttons.length === 0) return;
+        holder.innerHTML = `<p class="glossary-related-label">See it in use</p>`
+            + `<div class="repo-modal-actions">${buttons.join('')}</div>`;
+    }
 
     function openGlossaryModal(term) {
         const data = window.GLOSSARY_DATA || {};
@@ -26,25 +132,51 @@
         if (!modal || !content) return;
         const kicker = roles[term] ? 'Role' : 'Tools &amp; Tech';
         const link = entry.url
-            ? `<div class="repo-modal-actions"><a class="repo-modal-action repo-modal-action--primary" href="${escHtml(entry.url)}" target="_blank" rel="noopener noreferrer">Official site <i class="bi bi-box-arrow-up-right"></i></a></div>`
+            ? `<div class="repo-modal-actions"><a class="repo-modal-action repo-modal-action--primary" href="${glossaryEscHtml(entry.url)}" target="_blank" rel="noopener noreferrer">Official site <i class="bi bi-box-arrow-up-right"></i></a></div>`
             : '';
-        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${escHtml(term)}</h3><p class="repo-modal-desc">${escHtml(entry.definition)}</p>${link}`;
+        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${glossaryEscHtml(term)}</h3><p class="repo-modal-desc">${glossaryEscHtml(entry.definition)}</p>${link}<div id="glossary-related"></div>`;
+        glossaryCurrentTerm = term;
         glossaryModalReturnFocus = document.activeElement;
         modal.hidden = false;
         document.body.classList.add('repo-modal-open');
         document.getElementById('glossary-modal-close').focus();
+        // Roles get no related row: they are not skills with repos.
+        if (terms[term]) renderRelated(term);
     }
 
     function closeGlossaryModal() {
         const modal = document.getElementById('glossary-modal');
         if (!modal || modal.hidden) return;
         modal.hidden = true;
+        glossaryCurrentTerm = null;
         document.body.classList.remove('repo-modal-open');
         if (glossaryModalReturnFocus && document.contains(glossaryModalReturnFocus)) glossaryModalReturnFocus.focus();
     }
 
     document.addEventListener('click', (e) => {
         if (e.target.closest('[data-glossary-close]')) { closeGlossaryModal(); return; }
+        const skillBtn = e.target.closest('[data-skill-tab]');
+        if (skillBtn) {
+            const tab = skillBtn.getAttribute('data-skill-tab');
+            const term = glossaryCurrentTerm;
+            closeGlossaryModal();
+            if (typeof activateVcardTab === 'function') activateVcardTab(tab);
+            if ((tab === 'projects' || tab === 'websites') && typeof applySkillFilter === 'function') {
+                applySkillFilter(tab, skillBtn.getAttribute('data-skill-mode'), skillBtn.getAttribute('data-skill-value'));
+            } else if (tab === 'videos') {
+                const input = document.getElementById('videos-search');
+                if (input) {
+                    input.value = term;
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            }
+            // Land keyboard focus in the tab's search box (or its nav
+            // button for Services, which has no filter to set).
+            const focusTarget = document.getElementById(`${tab}-search`)
+                || document.querySelector(`[data-vcard-tab="${tab}"]`);
+            if (focusTarget) focusTarget.focus();
+            return;
+        }
         const pill = e.target.closest('[data-glossary-term]');
         if (pill) openGlossaryModal(pill.getAttribute('data-glossary-term'));
     });
@@ -52,4 +184,9 @@
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeGlossaryModal();
     });
-})();
+}
+
+// Node-test exports (guarded: browsers never define module).
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { skillFilter, relatedServices };
+}

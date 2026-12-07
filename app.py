@@ -66,6 +66,14 @@ def _glossary_context():
             term: {'definition': entry.definition, 'url': entry.url}
             for term, entry in ROLE_DEFINITIONS.items()
         },
+        # Service demo repo labels, so the glossary modal can point a
+        # skill at the services whose demos use it (matched against
+        # the repo snapshot in the browser; non-repo labels like
+        # 'this site' simply never match).
+        'service_demos': [
+            {'name': service['name'], 'demos': [d['label'] for d in service['demos']]}
+            for service in SERVICES
+        ],
     }
 
 

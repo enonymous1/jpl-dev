@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-02">
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-21">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-22">
     <script>
         (function() {
             try {
@@ -134,7 +134,7 @@
 <script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
 <script src="{{ url_for('static', filename='avatar-easter-egg.js') }}?v=20261122-01"></script>
 <script>
-window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_definitions | tojson }}};
+window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_definitions | tojson }}, services: {{ service_demos | tojson }}};
 </script>
 <script src="{{ url_for('static', filename='glossary-modal.js') }}"></script>
 <script src="{{ url_for('static', filename='location-modal.js') }}?v=20261101-01"></script>

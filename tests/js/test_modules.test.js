@@ -16,6 +16,7 @@ const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
 const { serviceAskText } = require('../../static/js/services.js');
 const { normalizeThemeMode, resolveThemeMode } = require('../../static/global-theme.js');
+const { skillFilter, relatedServices } = require('../../static/glossary-modal.js');
 
 const repo = {
     name: 'demo',
@@ -39,6 +40,41 @@ test('theme mode defaults to auto and resolves against the OS', () => {
     assert.equal(resolveThemeMode('auto', false), 'light');
     assert.equal(resolveThemeMode('light', true), 'light');
     assert.equal(resolveThemeMode('dark', false), 'dark');
+});
+
+test('skill filter matches exactly, never by substring accident', () => {
+    const repos = [
+        { name: 'py-tool', language: 'Python', topics: ['python', 'flask'], description: 'A Flask app' },
+        { name: 'js-site', language: 'JavaScript', topics: ['javascript', 'github-pages'], description: '' },
+        { name: 'gh-actions-demo', language: 'Python', topics: ['github-actions'], description: 'CI' },
+        { name: 'misc', language: 'Kotlin', topics: ['github'], description: 'Uses GitHub daily' },
+    ];
+    // Language skills use the language filter with its exact count.
+    assert.deepEqual(skillFilter('Python', repos), { mode: 'language', value: 'Python', count: 2 });
+    // Topic skills search the hyphenated topic; count is the grid's.
+    assert.deepEqual(skillFilter('Flask', repos), { mode: 'search', value: 'flask', count: 1 });
+    assert.deepEqual(skillFilter('GitHub Actions', repos), { mode: 'search', value: 'github-actions', count: 1 });
+    // Java must not match JavaScript; Git/GitHub must not match the
+    // github-* topics. No exact match (or only substring noise): null.
+    assert.equal(skillFilter('Java', repos), null);
+    assert.equal(skillFilter('Git', repos), null);
+    assert.equal(skillFilter('GitHub', repos), null);
+    assert.equal(skillFilter('Flutter', repos), null);
+});
+
+test('related services come from demo repos using the skill', () => {
+    const repos = [
+        { name: 'dash', language: 'Python', topics: ['flask'] },
+        { name: 'pipe', language: 'Python', topics: ['pandas'] },
+    ];
+    const services = [
+        { name: 'Dashboards', demos: ['dash', 'this site'] },
+        { name: 'Automation', demos: ['pipe'] },
+        { name: 'Video', demos: ['not-a-repo'] },
+    ];
+    assert.deepEqual(relatedServices('Python', services, repos), ['Dashboards', 'Automation']);
+    assert.deepEqual(relatedServices('Flask', services, repos), ['Dashboards']);
+    assert.deepEqual(relatedServices('Docker', services, repos), []);
 });
 
 test('escHtml escapes markup and quotes, passes plain text through', () => {

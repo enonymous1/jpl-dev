@@ -1117,6 +1117,10 @@ def test_glossary_modal_rendered_on_homepage_and_post_pages(client):
     assert b'programming language for iOS' in resp.data
     assert b'glossary-hint' in resp.data
     assert b'glossary-modal.js' in resp.data
+    # Service demo labels ride along in GLOSSARY_DATA so the modal can
+    # point a skill at the services whose demos use it.
+    assert b'services: [{' in resp.data
+    assert b'workspace-monitor' in resp.data
     post = client.get('/blog/interesting-links/')
     assert b'id="glossary-modal"' in post.data
     assert b'glossary-modal.js' in post.data

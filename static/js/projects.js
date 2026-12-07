@@ -255,6 +255,30 @@ function toggleLanguageFilter(current, lang) {
     return lang === current ? 'All' : lang;
 }
 
+// Apply a filter chosen outside the grids (the glossary modal's
+// "See it in use" buttons). Same state the card pills set, but set
+// outright instead of toggled, and the other filter cleared: the
+// modal's count assumes exactly this filter is active, so the grid
+// must show exactly that many.
+function applySkillFilter(tab, mode, value) {
+    if (tab === 'websites') {
+        selectedWebsiteLanguage = mode === 'language' ? value : 'All';
+        websiteSearchQuery = mode === 'search' ? value : '';
+        syncWebsiteLanguageChips();
+        const input = document.getElementById('websites-search');
+        if (input) input.value = websiteSearchQuery;
+        renderWebsites();
+    } else {
+        selectedLanguage = mode === 'language' ? value : 'All';
+        projectSearchQuery = mode === 'search' ? value : '';
+        syncLanguageChips();
+        const input = document.getElementById('projects-search');
+        if (input) input.value = projectSearchQuery;
+        projectsExpanded = false;
+        renderProjects();
+    }
+}
+
 // Refresh the top language chips' active state from the current
 // selection, without re-rendering them. Shared by the chip click
 // handlers and the card-pill handler below.

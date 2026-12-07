@@ -1029,6 +1029,22 @@ body.repo-modal-open {
     border-color: var(--text-secondary);
 }
 
+/* Glossary modal "See it in use" row: label over the tab buttons
+   (Projects/Websites/Videos/Services with live counts). The buttons
+   reuse .repo-modal-action; the last actions row needs no bottom
+   margin inside the modal card. */
+.glossary-related-label {
+    margin: 4px 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+#glossary-related .repo-modal-actions {
+    margin-bottom: 4px;
+}
+
 /* vCard modal body: the explainer is prose; the fieldset is a bordered
    checkbox list (one line per field, label + muted value); the note
    under it records why there is no phone number; the preview is the
