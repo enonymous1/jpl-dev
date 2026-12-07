@@ -589,9 +589,10 @@ body.vcard-page {
     border-top: none;
     border-right: none;
     border-radius: 0 var(--vcard-radius) 0 var(--vcard-radius);
-    /* Right padding is 0: the theme toggle's 48px width already spans
-       to the pill's edge, so the icon centers in the end cap. */
-    padding: 10px 0 10px 12px;
+    /* Right padding insets the theme toggle from the card border:
+       flush against it, the button's focus outline landed exactly
+       on the border line. */
+    padding: 10px 8px 10px 12px;
 }
 
 .vcard-tabs {
@@ -612,18 +613,15 @@ body.vcard-page {
    as a control, not a section. The moon/sun swap and the aria-label
    are wired in global-theme.js; the hover explanation is the styled
    tooltip below it, so global-theme.js leaves title alone when the
-   button carries aria-describedby. Centering: the button spans the
-   whole end cap — divider to pill edge, 48px = the old 36px button
-   plus the pill's 12px right padding, which now lives here instead —
-   so the icon centers in the cell the eye actually reads, not just
-   in the button box. A 36px flex button left the moon in the exact
-   same pixels: the old 14px/6px padding had already pushed it 4.5px
-   right of the button's center. */
+   button carries aria-describedby. The button is the end cap —
+   divider to near the pill edge, inset by the topbar's 8px right
+   padding so its outline clears the card border — and the icon
+   centers in that cell. */
 .vcard-theme-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
+    width: 40px;
     height: 36px;
     padding: 0;
     background: none;
@@ -2129,11 +2127,22 @@ html[data-theme="dark"] .location-map iframe {
     font: inherit;
     font-size: 14px;
     color: var(--text-color);
-    background: var(--bg-color);
+    background-color: var(--bg-color);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 8px 10px;
+    /* Custom chevron with real right padding: the native arrow sat
+       almost on the border. Stroke matches --text-secondary. */
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding: 8px 34px 8px 12px;
     cursor: pointer;
+}
+
+[data-theme="dark"] .projects-sort-wrap select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23b0b0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .projects-sort-wrap select:focus-visible {
