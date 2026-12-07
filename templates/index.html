@@ -47,7 +47,7 @@
          and filter pills did not appear. Bump the version whenever
          vcard.css changes. -->
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-23">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261128-24">
     <!-- Apply the saved theme before first paint, like global-theme.js
          does on load: this copy must stay inline (it runs before the
          external file loads) so the theme never flashes on a dark visit. -->
@@ -295,10 +295,26 @@
                 <h3 class="contact-form-heading">Contact Form</h3>
                 <form id="contact-form" class="contact-form">
                     <div class="contact-form-row">
-                        <input id="contact-name" name="name" type="text" placeholder="Full name" aria-label="Full name" required autocomplete="name">
-                        <input id="contact-email" name="email" type="email" placeholder="Email address" aria-label="Email address" required autocomplete="email">
+                        <div class="contact-field">
+                            <label for="contact-name">Full name</label>
+                            <div class="contact-input-group">
+                                <i class="bi bi-person" aria-hidden="true"></i>
+                                <input id="contact-name" name="name" type="text" placeholder="Your name" required autocomplete="name">
+                            </div>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-email">Email address</label>
+                            <div class="contact-input-group">
+                                <i class="bi bi-envelope" aria-hidden="true"></i>
+                                <input id="contact-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="contact-email-help">
+                            </div>
+                            <p class="contact-help" id="contact-email-help">So I can reply to you.</p>
+                        </div>
                     </div>
-                    <textarea id="contact-message" name="message" placeholder="Your Message" aria-label="Your Message" rows="5" required></textarea>
+                    <div class="contact-field">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" placeholder="Your message" rows="5" required></textarea>
+                    </div>
                     <div class="contact-form-footer">
                         <p class="contact-form-note">Sending opens your email app with the message addressed to <a href="mailto:{{ contact_email }}">{{ contact_email }}</a> &mdash; nothing is stored on this site.</p>
                         <button type="submit" class="contact-submit"><i class="bi bi-send"></i> Send Message</button>

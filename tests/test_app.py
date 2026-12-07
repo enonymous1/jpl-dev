@@ -1560,9 +1560,15 @@ def test_contact_section_has_map_and_mailto_form(client):
     assert b'maps.google.com/maps?q=Fredericksburg' in resp.data
     assert b'Send Message' in resp.data
     assert b'No contact form on purpose' not in resp.data
-    assert b'placeholder="Full name"' in resp.data
-    assert b'placeholder="Email address"' in resp.data
-    assert b'placeholder="Your Message"' in resp.data
+    # Visible labels name the fields (placeholder-only loses its
+    # purpose once filled); icons sit inside the inputs, and the
+    # email field carries help text.
+    assert b'<label for="contact-name">Full name</label>' in resp.data
+    assert b'<label for="contact-email">Email address</label>' in resp.data
+    assert b'<label for="contact-message">Message</label>' in resp.data
+    assert b'bi bi-person' in resp.data
+    assert b'bi bi-envelope' in resp.data
+    assert b'id="contact-email-help"' in resp.data
     # The contact list appears once, in the sidebar only.
     assert resp.data.count(b'class="vcard-contact"') == 1
     css = client.get('/static/css/vcard.css').data.decode()

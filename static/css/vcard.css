@@ -1851,6 +1851,41 @@ html[data-theme="dark"] .location-map iframe {
     margin-bottom: 12px;
 }
 
+/* Visible labels + help text (Bootstrap/AdminLTE form pattern):
+   placeholder-only fields lose their purpose once filled. */
+.contact-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.contact-input-group {
+    position: relative;
+}
+
+.contact-input-group i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+/* Two classes: must beat the .contact-form input padding shorthand
+   below, which would otherwise reset the icon clearance. */
+.contact-form .contact-input-group input {
+    padding-left: 38px;
+}
+
+.contact-help {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 6px 0 0;
+}
+
 .contact-form input,
 .contact-form textarea {
     width: 100%;
