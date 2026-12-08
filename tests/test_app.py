@@ -976,7 +976,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">13</span>' in html
+    assert '>All <span class="lang-count">14</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Items carry the data the filter reads; the filter script loads.
@@ -1095,8 +1095,9 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
     posts = load_posts()
     # Standalone topics with no sibling post yet: the bookmarks list
     # (untagged by design), the vCard explainer, the Dead as Disco
-    # alternatives, the FAR overhaul, the Gmail Purchases post, and the
-    # GoDaddy auto-renew post (all-new tags, no sibling yet).
+    # alternatives, the FAR overhaul, the Gmail Purchases post, the
+    # GoDaddy auto-renew post, and the microSD recovery post (all-new
+    # tags, no sibling yet).
     allowlisted = {
         'interesting-links',
         'vcard-explained-by-building-one',
@@ -1104,6 +1105,7 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
         'far-overhaul-explained',
         'gmail-purchases-category-marketing',
         'godaddy-auto-renew-harder-to-turn-off-than-on',
+        'recovering-photos-1gb-microsd-card',
     }
     orphans = {post.slug for post in posts_without_related(posts)}
     assert orphans == allowlisted, f'orphan posts changed: {sorted(orphans)}'
