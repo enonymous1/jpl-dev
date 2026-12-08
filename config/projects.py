@@ -160,6 +160,10 @@ PROJECT_THUMBNAILS = {
     # Same: padded to 16:9 from screenshots/session.png in each repo.
     'Peeps-OOP-Demo': 'images/project-thumbs/Peeps-OOP-Demo.png',
     'BitOps': 'images/project-thumbs/BitOps.png',
+    # Dual-shot composite of the live Pages catalog, like the other
+    # Websites-tab cards; added when the site went live and the
+    # every-website-has-a-thumbnail guard caught the gap.
+    'openscad-toolkit': 'images/project-thumbs/openscad-toolkit.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -210,6 +214,7 @@ WIDE_THUMBNAILS = frozenset(
         'landscape-manager',
         'ngo-eval-webapp',
         'number-chomper',
+        'openscad-toolkit',
         'pdf-toolkit',
         'product-lookup-poc',
         'profileforge',
