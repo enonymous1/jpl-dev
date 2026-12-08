@@ -32,6 +32,13 @@ Links to other sites open in a new tab (``target="_blank"`` with
 ``rel="noopener noreferrer"``): a post link takes the reader away from
 the portfolio with no path back, so it should not replace the page.
 Same-site links and ``mailto:`` links are untouched.
+
+A ```` ```mermaid ```` fence becomes a ``.blog-mermaid`` placeholder
+holding the escaped source in a ``<pre>``; ``static/js/blog-mermaid.js``
+lazy-loads the vendored Mermaid library (the same one the repo modal
+uses) and swaps in the rendered SVG, themed to the current light/dark
+mode. Until it renders — or if loading/rendering fails — the source
+shows as a code block.
 """
 
 import re
@@ -243,6 +250,19 @@ def _open_external_links_in_new_tab(html: str) -> str:
     return ''.join(rewriter.parts)
 
 
+_MERMAID_BLOCK_RE = re.compile(r'<pre><code class="language-mermaid">(.*?)</code></pre>', re.DOTALL)
+
+
+def _mermaid_placeholders(html: str) -> str:
+    """Turn mermaid code fences into diagram placeholders.
+
+    The source stays escaped inside a ``<pre>`` (it is already escaped
+    by the Markdown renderer), so the no-JS / render-failure fallback
+    is the source as a code block, same as the repo modal.
+    """
+    return _MERMAID_BLOCK_RE.sub(r'<div class="blog-mermaid"><pre>\1</pre></div>', html)
+
+
 def parse_post(path: Path) -> Post:
     """Parse one post file, validating its front matter and body."""
     text = path.read_text(encoding='utf-8')
@@ -259,6 +279,7 @@ def parse_post(path: Path) -> Post:
     if not body.strip():
         raise ValueError(f'{path}: post body is empty')
     html = markdown.markdown(body, extensions=['extra', 'sane_lists'], output_format='html5')
+    html = _mermaid_placeholders(html)
     html = _open_external_links_in_new_tab(html)
     return Post(
         slug=slug,

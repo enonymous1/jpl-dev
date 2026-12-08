@@ -191,6 +191,37 @@ def test_blog_external_links_open_in_new_tab(tmp_path):
     assert '[fake](https://example.com)' in post.html
 
 
+def test_blog_mermaid_fence_becomes_diagram_placeholder(tmp_path, client):
+    """A ```mermaid fence renders as a .blog-mermaid placeholder.
+
+    blog-mermaid.js lazy-loads the vendored library and swaps in the
+    SVG; the escaped source stays in a <pre> as the no-JS fallback.
+    Ordinary code fences are untouched, and the post template loads
+    the renderer script.
+    """
+    from config.blog import load_posts
+
+    (tmp_path / 'diagram.md').write_text(
+        '---\ntitle: Diagram\nslug: diagram\ndate: 2026-01-05\nsummary: D.\n---\n\n'
+        '```mermaid\nflowchart TD\n    A --> B\n```\n\n'
+        '```python\nprint("hi")\n```\n',
+        encoding='utf-8',
+    )
+    post = load_posts(tmp_path)[0]
+    assert '<div class="blog-mermaid"><pre>flowchart TD' in post.html
+    assert 'A --&gt; B' in post.html
+    assert 'language-mermaid' not in post.html
+    assert 'class="language-python"' in post.html
+
+    page = client.get('/blog/vcard-explained-by-building-one/')
+    assert page.status_code == 200
+    assert b'js/blog-mermaid.js' in page.data
+    script = client.get('/static/js/blog-mermaid.js')
+    assert script.status_code == 200
+    assert b'.blog-mermaid' in script.data
+    assert b'/static/vendor/mermaid.min.js' in script.data
+
+
 def test_blog_post_external_links_open_in_new_tab(client):
     post = client.get('/blog/vcard-explained-by-building-one/')
     assert post.status_code == 200

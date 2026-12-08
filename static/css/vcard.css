@@ -1461,6 +1461,25 @@ body.repo-modal-open {
     border-radius: 8px;
 }
 
+/* Mermaid diagram placeholder (blog-mermaid.js swaps in the SVG).
+   Same shape as .repo-modal-mermaid; centered because post diagrams
+   are usually narrower than the prose column. */
+.blog-mermaid {
+    margin: 0 0 14px;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.blog-mermaid pre {
+    margin: 0;
+    text-align: left;
+}
+
+.blog-mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
 .blog-post-body table {
     border-collapse: collapse;
     margin: 0 0 14px;
