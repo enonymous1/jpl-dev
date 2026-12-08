@@ -14,7 +14,7 @@ const { nextFactIndex, prevFactIndex } = require('../../static/location-modal.js
 const { friendCodeDigits } = require('../../static/pokemon-modal.js');
 const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
-const { serviceAskText } = require('../../static/js/services.js');
+const { serviceAskText, serviceDemoRowHtml, serviceModalHtml } = require('../../static/js/services.js');
 const { normalizeThemeMode, resolveThemeMode } = require('../../static/global-theme.js');
 const { skillFilter, relatedServices } = require('../../static/glossary-modal.js');
 
@@ -28,6 +28,30 @@ const repo = {
 
 test('service ask text names the service', () => {
     assert.equal(serviceAskText('Automation & data pipelines'), "Hi Justin — I'd like to ask about Automation & data pipelines.");
+});
+
+test('service demo rows show thumb, description, and links when present', () => {
+    const row = serviceDemoRowHtml({
+        label: 'photo-stitcher',
+        description: 'Desktop wizard <b>not html</b>',
+        thumb: 'images/project-thumbs/photo-stitcher.png',
+        links: [{ label: 'GitHub', url: 'https://github.com/enonymous1/photo-stitcher' }],
+    });
+    assert.match(row, /<img class="service-demo-thumb" src="\/static\/images\/project-thumbs\/photo-stitcher\.png"/);
+    assert.match(row, /Desktop wizard &lt;b&gt;not html&lt;\/b&gt;/);
+    assert.match(row, />GitHub </);
+    // Text-only demos (work that is not public) are plain rows: an
+    // icon placeholder, no image, no links.
+    const plain = serviceDemoRowHtml({ label: 'this site', description: '', thumb: '', links: [] });
+    assert.match(plain, /service-demo-thumb-empty/);
+    assert.doesNotMatch(plain, /<img|<a /);
+    const modal = serviceModalHtml({
+        name: 'Automation & data pipelines',
+        blurb: 'Scripts.',
+        demos: [{ label: 'this site', description: '', thumb: '', links: [] }],
+    });
+    assert.match(modal, /id="service-modal-title">Automation &amp; data pipelines</);
+    assert.match(modal, /data-service-ask="Automation &amp; data pipelines"/);
 });
 
 test('theme mode defaults to auto and resolves against the OS', () => {

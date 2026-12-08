@@ -15,8 +15,10 @@ Author: JPL Development
 Date: July 2025
 """
 
+import json
 import os
 from datetime import UTC, datetime
+from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 from flask import Flask, Response, abort, render_template
@@ -75,6 +77,55 @@ def _glossary_context():
             for service in SERVICES
         ],
     }
+
+
+def _services_data():
+    """Services with demo evidence for the service modal.
+
+    A demo label that names a repo is enriched from the same snapshot
+    the grids render (description, GitHub and live links) plus the
+    card thumbnail map, so the modal shows the work behind the claim
+    without leaving the site. Text-only demos (work that is not
+    public) pass through with no links or image. Rendered as JSON
+    for services.js; the cards themselves render from SERVICES.
+    """
+    repos_path = Path(__file__).parent / 'static' / 'data' / 'repos.json'
+    repos = {}
+    if repos_path.exists():
+        repos = {r['name']: r for r in json.loads(repos_path.read_text())}
+    data = []
+    for service in SERVICES:
+        demos = []
+        for demo in service['demos']:
+            label = demo['label']
+            repo = repos.get(label)
+            links = []
+            if repo:
+                links.append({'label': 'GitHub', 'url': repo['html_url']})
+                live = repo.get('homepage') or ''
+                if demo.get('url') and demo['url'] != repo['html_url']:
+                    live = demo['url']
+                if live:
+                    links.append({'label': 'Live site', 'url': live})
+            elif demo.get('url'):
+                links.append({'label': 'Visit', 'url': demo['url']})
+            demos.append(
+                {
+                    'label': label,
+                    'description': (repo or {}).get('description') or '',
+                    'thumb': PROJECT_THUMBNAILS.get(label, ''),
+                    'links': links,
+                }
+            )
+        data.append(
+            {
+                'name': service['name'],
+                'icon': service['icon'],
+                'blurb': service['blurb'],
+                'demos': demos,
+            }
+        )
+    return data
 
 
 def _sidebar_modal_context():
@@ -170,6 +221,7 @@ def create_app():
             wide_thumbnails=sorted(WIDE_THUMBNAILS),
             video_sections=VIDEO_SECTIONS,
             services=SERVICES,
+            services_data=_services_data(),
             whenwhere_card=WHENWHERE_CARD,
             resume_certifications=RESUME_CERTIFICATIONS,
             resume_languages=RESUME_LANGUAGES,

@@ -2127,6 +2127,126 @@ html[data-theme="dark"] .location-map iframe {
     margin-top: auto;
 }
 
+/* Selectable service cards open the demo modal; the hover lift and
+   pointer cursor match the repo cards so the click is discoverable.
+   The WhenWhere link-out card carries no data-service-card. */
+#vcard-services .build-card[data-service-card] {
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#vcard-services .build-card[data-service-card]:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    transform: translateY(-2px);
+}
+
+#vcard-services .build-card[data-service-card]:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #vcard-services .build-card[data-service-card] {
+        transition: none;
+    }
+
+    #vcard-services .build-card[data-service-card]:hover {
+        transform: none;
+    }
+}
+
+.service-modal-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    margin: 0 0 4px;
+}
+
+.service-modal-blurb {
+    color: var(--text-secondary);
+    margin: 0 0 16px;
+}
+
+.service-modal-demos-heading {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+}
+
+.service-demos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.service-demo {
+    display: flex;
+    gap: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+    background: var(--bg-color);
+}
+
+.service-demo-thumb {
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 168px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 8px;
+    background: var(--card-bg);
+}
+
+.service-demo-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 28px;
+}
+
+.service-demo-body {
+    min-width: 0;
+}
+
+.service-demo-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+}
+
+.service-demo-desc {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 0 0 10px;
+}
+
+.service-demo .repo-modal-actions {
+    margin-bottom: 0;
+}
+
+.service-modal-actions {
+    justify-content: flex-end;
+    margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+    .service-demo {
+        flex-direction: column;
+    }
+
+    .service-demo-thumb {
+        width: 100%;
+    }
+}
+
 /* Search + sort controls, above the filter chips. The Blog tab reuses
    these same classes for its post search, sort, and tag pills. Field
    styling matches the Contact form inputs (page background, border,

@@ -1533,6 +1533,14 @@ def test_services_tab_renders_five_services_with_ask_buttons(client):
     assert b'Drone light shows &amp; event production' in resp.data
     assert b'https://whenwhere.biz/' in resp.data
     assert b'data-service="Drone light shows' not in resp.data
+    # Cards are selectable and open the demo modal; the WhenWhere
+    # link-out card is not. Modal data is enriched server-side from
+    # the repo snapshot and thumbnail map.
+    assert resp.data.count(b'data-service-card="') == 5
+    assert b'data-service-card="Drone light shows' not in resp.data
+    assert b'id="service-modal"' in resp.data
+    assert b'window.SERVICES_DATA' in resp.data
+    assert b'images/project-thumbs/workspace-monitor' in resp.data
     assert b'js/services.js' in resp.data
     services_js = client.get('/static/js/services.js').data
     assert b'serviceAskText' in services_js
