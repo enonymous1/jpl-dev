@@ -976,7 +976,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">16</span>' in html
+    assert '>All <span class="lang-count">17</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Items carry the data the filter reads; the filter script loads.
@@ -1096,9 +1096,9 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
     # Standalone topics with no sibling post yet: the bookmarks list
     # (untagged by design), the vCard explainer, the Dead as Disco
     # alternatives, the FAR overhaul, the Gmail Purchases post, the
-    # GoDaddy auto-renew post, the microSD recovery post, the
-    # subtitle-format history, and the OpenSCAD history (all-new
-    # tags, no sibling yet).
+    # GoDaddy auto-renew post, the subtitle-format history, and
+    # the OpenSCAD history (all-new tags, no sibling yet). The two
+    # microSD recovery posts share tags, so neither is an orphan.
     allowlisted = {
         'interesting-links',
         'vcard-explained-by-building-one',
@@ -1106,7 +1106,6 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
         'far-overhaul-explained',
         'gmail-purchases-category-marketing',
         'godaddy-auto-renew-harder-to-turn-off-than-on',
-        'recovering-photos-1gb-microsd-card',
         'subtitle-and-caption-formats-history',
         'openscad-history-and-modern-usage',
     }
