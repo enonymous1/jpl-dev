@@ -729,6 +729,19 @@ body.vcard-page {
         display: inline;
     }
 
+    /* On mobile the card collapses upward, not leftward, so the
+       chevrons rotate to match: collapse points up, expand points
+       down. The expand chevron anchors to the right edge, mirroring
+       the collapse button's top-right spot in the open card. */
+    .vcard-sidebar-collapse .bi-chevron-left,
+    .vcard-sidebar-expand .bi-chevron-right {
+        transform: rotate(90deg);
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-expand .bi-chevron-right {
+        margin-left: auto;
+    }
+
     /* On narrow screens the anchored topbar would overlap content, so
        it becomes a normal bar above the sections instead. The nav
        grows to share the first row with the toggle (instead of taking

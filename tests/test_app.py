@@ -1422,6 +1422,12 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert '.vcard-layout.sidebar-collapsed .vcard-sidebar {' in css
     assert '.vcard-sidebar-expand[hidden] {' in css
     assert '.vcard-sidebar-collapse {' in css
+    # Mobile: the card collapses upward, so both chevrons rotate to
+    # point up/down and the expand chevron anchors right.
+    assert '.vcard-sidebar-collapse .bi-chevron-left,' in css
+    assert '.vcard-sidebar-expand .bi-chevron-right {' in css
+    assert 'transform: rotate(90deg)' in css
+    assert '.vcard-layout.sidebar-collapsed .vcard-sidebar-expand .bi-chevron-right {' in css
     # Collapse/expand eases instead of snapping: the layout
     # transitions grid-template-columns (0.2s), the collapsed column
     # is a fixed 58px so the values interpolate, the sidebar clips
