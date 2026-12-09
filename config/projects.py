@@ -164,6 +164,9 @@ PROJECT_THUMBNAILS = {
     # Websites-tab cards; added when the site went live and the
     # every-website-has-a-thumbnail guard caught the gap.
     'openscad-toolkit': 'images/project-thumbs/openscad-toolkit.png',
+    # Same: dual-shot composites of the live Pages demos.
+    'hhihc-redesign': 'images/project-thumbs/hhihc-redesign.png',
+    'hhihc-staff': 'images/project-thumbs/hhihc-staff.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -209,6 +212,8 @@ WIDE_THUMBNAILS = frozenset(
         'gmail-filter-builder',
         'godaddy-billing-analyzer',
         'gsa-mas-offer-checklist',
+        'hhihc-redesign',
+        'hhihc-staff',
         'intranet-dashboard',
         'json-insight',
         'landscape-manager',
