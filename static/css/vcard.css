@@ -1451,7 +1451,11 @@ body.repo-modal-open {
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px 14px;
-    overflow-x: auto;
+    /* Wrap long lines instead of horizontal-scrolling them: prose
+       templates (the Bambu ticket text) were unreadable cut off at
+       the right edge, and wrapped code keeps its indentation. */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     margin: 0 0 14px;
 }
 
