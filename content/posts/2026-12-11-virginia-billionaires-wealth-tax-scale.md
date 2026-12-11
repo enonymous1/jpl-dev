@@ -39,9 +39,11 @@ This is arithmetic, not a policy proposal. The caveats section at the end explai
 Four of the eleven inherited their fortunes — the two Mars heirs, Marquart, and Atkins — but those four hold about **$69.9 billion, or 72.5%** of the total. The other seven are primarily company founders. Geographically it's almost all Northern Virginia and the hunt country west of it; Marquart in Virginia Beach is the exception.
 
 ```mermaid
-pie title "Where the $96.4B sits"
-    "Inherited (4 people)" : 69.91
-    "Founders (7 people)" : 26.50
+%%{init: {'themeVariables': {'pie1': '#d97706', 'pie2': '#0284c7', 'pieSectionTextColor': '#ffffff', 'pieStrokeColor': '#888888', 'pieStrokeWidth': '2px'}}}%%
+pie
+    title Where the $96.4B sits
+    "Inherited — 4 people ($69.9B)" : 69.91
+    "Founders — 7 people ($26.5B)" : 26.50
 ```
 
 The distribution is the story. Jacqueline Mars alone is worth more than the other ten combined:
@@ -77,7 +79,7 @@ Using the latest complete fiscal year (FY2025):
 ```mermaid
 xychart-beta
     title "Annual tax collections vs. the hypothetical wealth tax ($B)"
-    x-axis ["5% wealth tax", "VA state taxes", "Federal taxes from VA"]
+    x-axis ["5% wealth tax", "VA state", "Federal from VA"]
     y-axis "$ billions / year" 0 --> 140
     bar [4.82, 40.26, 125.95]
 ```
@@ -99,8 +101,8 @@ But nobody serious proposes buying a full-time center slot for every infant in t
 
 ```mermaid
 xychart-beta
-    title "Childcare scenarios vs. the hypothetical wealth tax ($B/year)"
-    x-axis ["VDOE affordability plan", "5% wealth tax", "Free family-home care, under-5s", "Free center care, under-5s"]
+    title "Childcare (under-5s) vs. the hypothetical wealth tax ($B/year)"
+    x-axis ["VDOE plan", "5% wealth tax", "Free home care", "Free center care"]
     y-axis "$ billions / year" 0 --> 9
     bar [4.5, 4.82, 6.3, 7.7]
 ```
