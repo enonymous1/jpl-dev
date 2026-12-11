@@ -167,6 +167,8 @@ PROJECT_THUMBNAILS = {
     # Same: dual-shot composites of the live Pages demos.
     'hhihc-redesign': 'images/project-thumbs/hhihc-redesign.png',
     'hhihc-staff': 'images/project-thumbs/hhihc-staff.png',
+    'virginia-sales-tax-map': 'images/project-thumbs/virginia-sales-tax-map.png',
+    'hhihc-hiring-parser': 'images/project-thumbs/hhihc-hiring-parser.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -214,6 +216,8 @@ WIDE_THUMBNAILS = frozenset(
         'gsa-mas-offer-checklist',
         'hhihc-redesign',
         'hhihc-staff',
+        'virginia-sales-tax-map',
+        'hhihc-hiring-parser',
         'intranet-dashboard',
         'json-insight',
         'landscape-manager',
