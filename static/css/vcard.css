@@ -424,6 +424,28 @@ body.vcard-page {
     opacity: 0.8;
 }
 
+/* Blog tags used by a single post start hidden behind the More tags
+   toggle — 44 of 55 pills at last count, each doing nothing search
+   doesn't. Explicit [hidden] because Tailwind preflight loses to
+   the display rule above. */
+.language-filter-btn[hidden] {
+    display: none;
+}
+
+.blog-tags-more .bi-chevron-down {
+    transition: transform 0.2s ease;
+}
+
+.blog-tags-more[aria-expanded='true'] .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blog-tags-more .bi-chevron-down {
+        transition: none;
+    }
+}
+
 .lang-dot {
     display: inline-block;
     width: 10px;

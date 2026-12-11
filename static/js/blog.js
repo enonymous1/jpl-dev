@@ -89,6 +89,19 @@ if (typeof document !== 'undefined') {
         blogSortKey = e.target.value;
         applyBlogFilters();
     });
+    // Single-post tags hide behind the More tags toggle; expanding
+    // reveals them in place. Collapsing keeps the active tag visible
+    // even if it is a singleton, so the filter never looks unselected.
+    document.getElementById('blog-tags-more')?.addEventListener('click', (e) => {
+        const toggle = e.currentTarget;
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.firstChild.textContent = expanded ? 'More tags ' : 'Fewer tags ';
+        document.querySelectorAll('.blog-tag-single').forEach((btn) => {
+            const isActive = btn.getAttribute('data-blog-tag') === selectedBlogTag;
+            btn.hidden = expanded && !isActive;
+        });
+    });
     document.querySelectorAll('[data-blog-tag]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const tag = btn.getAttribute('data-blog-tag');

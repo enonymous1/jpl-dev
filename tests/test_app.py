@@ -979,6 +979,13 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '>All <span class="lang-count">20</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
+    # Single-post tags start hidden behind the More tags toggle;
+    # multi-post tags stay visible. far is a singleton, gig-work is not.
+    assert 'class="language-filter-btn blog-tag-single" data-blog-tag="far"' in html
+    assert 'aria-pressed="false" hidden>far' in html
+    assert 'class="language-filter-btn" data-blog-tag="gig-work"' in html
+    assert 'id="blog-tags-more"' in html
+    assert 'aria-expanded="false"' in html
     # Items carry the data the filter reads; the filter script loads.
     assert 'data-blog-date="2026-11-25"' in html
     assert 'data-blog-pinned="true"' in html
