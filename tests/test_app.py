@@ -990,7 +990,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert 'data-blog-date="2026-11-25"' in html
     assert 'data-blog-pinned="true"' in html
     assert 'id="blog-no-results"' in html
-    assert 'js/blog.js' in html
+    assert 'js/blog.js?v=20261211-01' in html
 
 
 def test_blog_tag_pills_are_links_on_homepage_and_post_pages(client):
