@@ -993,6 +993,16 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert 'js/blog.js?v=20261211-01' in html
 
 
+def test_interesting_links_accordion_first_section_open(client):
+    resp = client.get('/blog/interesting-links/')
+    assert resp.status_code == 200
+    html = resp.data.decode()
+    assert html.count('class="links-accordion"') == 7
+    assert html.count('class="links-accordion" open') == 1
+    assert 'Development Tools &amp; References' in html
+    assert 'vcard.css?v=20261212-01' in html
+
+
 def test_blog_tag_pills_are_links_on_homepage_and_post_pages(client):
     resp = client.get('/')
     assert b'href="/blog/tag/gig-work/"' in resp.data

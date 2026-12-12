@@ -2446,3 +2446,84 @@ html[data-theme="dark"] .location-map iframe {
 .repo-card-thumb-wide {
     aspect-ratio: 9 / 4;
 }
+
+/* Interesting Links accordion (2026-12-12): native details/summary styled
+   like the AdminLTE accordion — bordered group, chevron, highlighted open
+   header. Independent toggles; first section open in the markup. */
+.blog-post-body .links-accordion {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin: 0 0 10px;
+    background: var(--card-bg);
+    overflow: hidden;
+}
+
+.blog-post-body .links-accordion summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.blog-post-body .links-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.blog-post-body .links-accordion summary::after {
+    content: '';
+    margin-left: auto;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    flex: none;
+}
+
+.blog-post-body .links-accordion[open] summary {
+    color: var(--primary-color);
+    background: var(--accent-color-alpha);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.blog-post-body .links-accordion[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.blog-post-body .links-accordion summary:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+}
+
+.blog-post-body .links-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 1px 9px;
+}
+
+.blog-post-body .links-accordion ul {
+    margin: 0;
+    padding: 14px 18px 14px 42px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blog-post-body .links-accordion summary::after {
+        transition: none;
+    }
+}
+
+@media print {
+    .blog-post-body .links-accordion:not([open]) > *:not(summary) {
+        display: block;
+    }
+}

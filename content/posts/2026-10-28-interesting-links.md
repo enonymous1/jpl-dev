@@ -14,7 +14,8 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
     - [Title of the page](https://example.com) — one line on why it's worth a look.
 -->
 
-## Development Tools & References
+<details class="links-accordion" markdown="1" open>
+<summary>Development Tools & References <span class="links-count">23</span></summary>
 
 - [Android Game Development Kit](https://developer.android.com/games/agdk) — Google's libraries and tools for building Android games.
 - [Best Buy Developer API](https://bestbuyapis.github.io/api-documentation/#overview) — product catalog and pricing API documentation.
@@ -40,7 +41,10 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
 - [Swift: JSON with Custom Types](https://developer.apple.com/documentation/foundation/archives_and_serialization/using_json_with_custom_types) — Apple's documentation for Codable JSON parsing.
 - [Track Competitor Prices with Google Sheets](https://towardsdatascience.com/how-to-track-your-competitors-prices-with-google-sheets-d4800b2918c5) — scraping prices into a spreadsheet on a schedule.
 
-## Systems, Security & Self-Hosting
+</details>
+
+<details class="links-accordion" markdown="1">
+<summary>Systems, Security & Self-Hosting <span class="links-count">20</span></summary>
 
 - [Awesome Windows](http://web.archive.org/web/20240904094538/https://github.com/Awesome-Windows/Awesome) — curated list of Windows applications and tools (repo gone; archived copy).
 - [Cyclotron](https://github.com/ExpediaGroup/cyclotron) — open-source dashboard platform from Expedia Group (project site gone; repo remains).
@@ -63,7 +67,10 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
 - [Virtual Functions in C++](https://www.geeksforgeeks.org/virtual-functions-and-runtime-polymorphism-in-c-set-1-introduction/) — runtime polymorphism explained.
 - [YunoHost](https://yunohost.org/en/whatsyunohost?q=%2Fwhatsyunohost) — self-hosting server OS with one-click app installs.
 
-## Crypto, Markets & Money
+</details>
+
+<details class="links-accordion" markdown="1">
+<summary>Crypto, Markets & Money <span class="links-count">5</span></summary>
 
 - [0x](https://0x.org/) — APIs for building financial apps on crypto rails.
 - [Binance.US API Documentation](https://docs.binance.us/?python#create-new-order-cust) — trading API reference.
@@ -71,7 +78,10 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
 - [Ghostfolio](https://github.com/ghostfolio/ghostfolio) — open-source wealth and portfolio management.
 - [My Currency Collection](https://www.mycurrencycollection.com/) — reference tools for banknote and coin collectors.
 
-## Deals, Auctions & Saving Money
+</details>
+
+<details class="links-accordion" markdown="1">
+<summary>Deals, Auctions & Saving Money <span class="links-count">7</span></summary>
 
 - [Brad's Deals](https://www.bradsdeals.com/) — curated daily deals and coupons.
 - [Doctor of Credit](https://www.doctorofcredit.com/) — bank account and credit card bonuses, tracked closely.
@@ -81,7 +91,10 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
 - [Public Surplus](https://www.publicsurplus.com/sms/pwcs,va/list/current?orgid=949) — government surplus auctions, Prince William County Schools listings.
 - [UntilGone](https://untilgone.com/) — daily-deal site for closeout merchandise.
 
-## Learning, Design & Reference
+</details>
+
+<details class="links-accordion" markdown="1">
+<summary>Learning, Design & Reference <span class="links-count">19</span></summary>
 
 - [ACE Military Guide](https://militaryguide.acenet.edu/) — college credit recommendations for military training and experience.
 - [Calculator Soup: Physics Calculators](https://www.calculatorsoup.com/calculators/physics/) — displacement, force, and more, with formulas shown.
@@ -103,7 +116,10 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
 - [Triangle Calculator](https://www.calculator.net/triangle-calculator.html) — solve any triangle from sides and angles.
 - [Usability Body of Knowledge Checklist](https://www.usabilitybok.org/checklist) — usability evaluation checklist.
 
-## Games, Cards & Hobbies
+</details>
+
+<details class="links-accordion" markdown="1">
+<summary>Games, Cards & Hobbies <span class="links-count">24</span></summary>
 
 - [Astral TableTop](http://web.archive.org/web/20250330031352/https://www.astraltabletop.com/) — virtual tabletop for role-playing games (site gone; archived copy).
 - [AutoBleem](https://github.com/autobleem/AutoBleem/releases/tag/v0.8.5) — PlayStation Classic modding tool releases.
@@ -130,7 +146,10 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
 - [Soul Knife Rogue Guide](https://blackcitadelrpg.com/soul-knife-rogue-guide-5e/) — D&D 5e subclass build guide.
 - [The Magic Librarities](https://www.magiclibrarities.net/711-rarities-test-prints-english-cards-index.html) — archive of rare and test-print Magic cards.
 
-## Fun Finds
+</details>
+
+<details class="links-accordion" markdown="1">
+<summary>Fun Finds <span class="links-count">15</span></summary>
 
 - [CrimeGrade](https://crimegrade.org/) — crime maps and grades by address.
 - [Dear Photograph](https://dearphotograph.com/) — old photos held up against the present-day scene.
@@ -147,3 +166,5 @@ A running list of links and bookmarks worth sharing, organized by topic. Each li
 - [Unsplash: Sliced Meat Photo](https://unsplash.com/photos/KVacTm0QeEA) — a specific stock photo worth keeping.
 - [Watchy](https://pallavaggarwal.in/2021/07/04/watchy-epaper-display-esp32-smart-watch/amp/) — open-source e-paper smartwatch build.
 - [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) — free media repository behind Wikipedia.
+
+</details>
