@@ -13,6 +13,8 @@ Nine days later, on December 7, it still said "Processing." No shipping email, n
 
 The delay itself is not the story. Black Friday stockouts happen. The story is that "Processing" is a black box: one word that hides whether your order is being packed, waiting on a warehouse, or sitting on an item that does not exist in stock — and nobody tells you which.
 
+> **Update, December 12, 2026:** The ticket finally got a human reply late on December 11 — four days after I filed it, against Bambu's stated 24-hour response time. It confirmed the package is in transit (while calling the ship date "November 9th," three weeks before I ordered; the label was created December 9) and said $10 is the maximum discount they can provide. It never answered which hotend was out of stock, or whether the in-stock item could have shipped separately. Those two questions are still open, and at this point they are staying that way.
+>
 > **Update, December 9, 2026:** A shipment email arrived on December 9 — both hotends, one USPS tracking number, 11 days after I placed the order and two days after the chat and ticket. The $10 coupon also landed in my account that morning: no minimum purchase, valid through March 9, 2027. Nobody ever told me which hotend had been out of stock. And that evening, the order page still said "Processing" — see the end of the timeline.
 
 This is not a sponsored post and there are no affiliate links here. The steps below are the ones I used on December 7, 2026, for an order from Bambu Lab's US store. My order number, ticket number, email, and address are removed — the process is the story, not the account.
@@ -50,6 +52,7 @@ This is not a sponsored post and there are no affiliate links here. The steps be
 | Wed Dec 9, morning | — | An automated discount-code email arrives — subject in Chinese, no amount, code, or terms in the message itself. In my account the coupon is already sitting under Available: $10.00 off, no minimum purchase, valid Dec 9, 2026 to Mar 9, 2027. The email says nothing about which hotend is delayed, or when it ships. |
 | Wed Dec 9, late morning | Processing | Shipment email: both hotends, one USPS tracking number. Eleven days after ordering, eight business days in "Processing." |
 | Wed Dec 9, evening | Processing | The order page still says "Processing," with the Shipped step unchecked. Checking USPS manually: label created that morning in Bordentown, NJ, "USPS Awaiting Item" — the carrier did not have the package yet. |
+| Fri Dec 11, late evening | — | First human ticket reply, four days after filing (24 hours was the stated response time): package in transit, ship date given as "November 9th," $10 is the maximum discount. Which item was out of stock, and the split-ship question: still unanswered. |
 
 Read the middle rows again. For a full working week, the only information available to me was one word — "Processing" — and it was indistinguishable from an order that was about to ship. If I had not gone and asked, I would still not know there was a stock problem at all.
 
