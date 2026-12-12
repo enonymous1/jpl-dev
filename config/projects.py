@@ -169,6 +169,12 @@ PROJECT_THUMBNAILS = {
     'hhihc-staff': 'images/project-thumbs/hhihc-staff.png',
     'virginia-sales-tax-map': 'images/project-thumbs/virginia-sales-tax-map.png',
     'hhihc-hiring-parser': 'images/project-thumbs/hhihc-hiring-parser.png',
+    # Same: added 2026-12-12 when the four sites entered the snapshot
+    # and the every-website-has-a-thumbnail guard caught the gap.
+    'flask-dashboard-template': 'images/project-thumbs/flask-dashboard-template.png',
+    'static-pages-template': 'images/project-thumbs/static-pages-template.png',
+    'virginia-make-it-map': 'images/project-thumbs/virginia-make-it-map.png',
+    'virginia-opportunities-map': 'images/project-thumbs/virginia-opportunities-map.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -207,6 +213,7 @@ WIDE_THUMBNAILS = frozenset(
         'apps-script-samples',
         'dirt-bike-ghost-racer',
         'face-stretch-playground',
+        'flask-dashboard-template',
         'floorplan-studio',
         'fuzzle',
         'gas-auditor',
@@ -217,6 +224,8 @@ WIDE_THUMBNAILS = frozenset(
         'hhihc-redesign',
         'hhihc-staff',
         'virginia-sales-tax-map',
+        'virginia-make-it-map',
+        'virginia-opportunities-map',
         'hhihc-hiring-parser',
         'intranet-dashboard',
         'json-insight',
@@ -229,6 +238,7 @@ WIDE_THUMBNAILS = frozenset(
         'profileforge',
         'sms-toolkit',
         'snoodle-pop',
+        'static-pages-template',
         'ss-space_marine_master_crafted',
         'tech6-cv-generator',
         'vcard-workbench',
