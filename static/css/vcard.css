@@ -3076,3 +3076,34 @@ html {
         display: none;
     }
 }
+
+/* Mobile flush: no card — content fills the viewport like desktop. */
+@media (max-width: 800px) {
+    body.vcard-page > div {
+        padding: 0;
+        max-width: none;
+    }
+
+    .vcard-layout {
+        margin: 0;
+    }
+
+    .vcard-sidebar {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px;
+    }
+
+    .vcard-topbar {
+        overflow: visible;
+        align-items: center;
+    }
+
+    .vcard-topbar .theme-picker {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+    }
+}
