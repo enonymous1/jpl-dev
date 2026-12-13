@@ -45,7 +45,7 @@ function expandSidebar() {
 // hidden — a recruiter reading the CV should always see how to
 // reach him.
 function shouldForceExpandOnTab(name) {
-    return name === 'contact' || name === 'cv';
+    return false; // user decides (2026-12-13)
 }
 
 function isDesktop() {
@@ -70,21 +70,7 @@ function pinnedTabActive() {
 // through requestAnimationFrame. Not run on load — a deep link that
 // lands scrolled should not shift the layout before the user moves.
 function handleAutoCollapse() {
-    if (!isDesktop()) return;
-    const y = window.scrollY;
-    const layout = document.querySelector('.vcard-layout');
-    if (!layout) return;
-    if (y < EXPAND_SCROLL_Y) {
-        pinnedOpen = false;
-        if (autoCollapsed) setSidebarCollapsed(false, true);
-        return;
-    }
-    if (y > COLLAPSE_SCROLL_Y
-        && !layout.classList.contains(SIDEBAR_COLLAPSED_CLASS)
-        && !pinnedOpen
-        && !pinnedTabActive()) {
-        setSidebarCollapsed(true, true);
-    }
+    // Removed 2026-12-13: the user decides; no scroll auto-collapse.
 }
 
 // Wiring: only on pages that carry the layout (homepage, blog post,
@@ -106,15 +92,6 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
         setSidebarCollapsed(!collapsed);
         document.getElementById('sidebar-hamburger')?.setAttribute('aria-expanded', String(collapsed));
     });
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(() => {
-            ticking = false;
-            handleAutoCollapse();
-        });
-    }, { passive: true });
 }
 
 if (typeof module !== 'undefined' && module.exports) {

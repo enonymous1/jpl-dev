@@ -110,8 +110,8 @@ test('escHtml escapes markup and quotes, passes plain text through', () => {
 });
 
 test('sidebar collapse toggles the layout class and aria-expanded; Contact forces it open', () => {
-    assert.equal(shouldForceExpandOnTab('contact'), true);
-    assert.equal(shouldForceExpandOnTab('cv'), true);
+    assert.equal(shouldForceExpandOnTab('contact'), false);
+    assert.equal(shouldForceExpandOnTab('cv'), false);
     assert.equal(shouldForceExpandOnTab('about'), false);
     assert.equal(shouldForceExpandOnTab('videos'), false);
     const classes = new Set();
@@ -134,82 +134,6 @@ test('sidebar collapse toggles the layout class and aria-expanded; Contact force
     }
 });
 
-test('sidebar auto-collapse on scroll: desktop only, hysteresis, Contact and CV exempt, manual wins', () => {
-    const classes = new Set();
-    const layout = { classList: { toggle: (name, force) => { if (force) classes.add(name); else classes.delete(name); }, contains: (name) => classes.has(name) } };
-    const attrs = {};
-    const button = { setAttribute: (key, value) => { attrs[key] = value; } };
-    let desktop = true;
-    let activeTab = null;
-    const prevWindow = global.window;
-    const prevDocument = global.document;
-    const win = {
-        scrollY: 0,
-        matchMedia: () => ({ matches: desktop }),
-        requestAnimationFrame: (fn) => fn(),
-    };
-    global.document = {
-        querySelector: (selector) => {
-            if (selector === '.vcard-layout') return layout;
-            // Sections report their visibility: the pinned-tab check
-            // reads the visible section, not the nav button (CV has none).
-            if (selector.startsWith('[data-vcard-section="')) return { hidden: !selector.includes('"' + activeTab + '"') };
-            return null;
-        },
-        getElementById: () => button,
-    };
-    global.window = win;
-    try {
-        // Scrolled down on desktop: auto-collapses.
-        win.scrollY = COLLAPSE_SCROLL_Y + 100;
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
-        // Back near the top: auto re-opens.
-        win.scrollY = EXPAND_SCROLL_Y - 50;
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        // Contact section visible: no auto-collapse.
-        activeTab = 'contact';
-        win.scrollY = COLLAPSE_SCROLL_Y + 100;
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        // CV section visible: no auto-collapse either.
-        activeTab = 'cv';
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        activeTab = null;
-        // Mobile: no auto-collapse.
-        desktop = false;
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        desktop = true;
-        // Manual re-open while scrolled pins it open...
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
-        setSidebarCollapsed(false);
-        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), false);
-        // ...until the top clears the pin, then it collapses again.
-        win.scrollY = EXPAND_SCROLL_Y - 50;
-        handleAutoCollapse();
-        win.scrollY = COLLAPSE_SCROLL_Y + 100;
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
-        // A manual collapse is never undone by scrolling to the top.
-        setSidebarCollapsed(true);
-        win.scrollY = EXPAND_SCROLL_Y - 50;
-        handleAutoCollapse();
-        assert.equal(layout.classList.contains('sidebar-collapsed'), true);
-    } finally {
-        // Restore the file-level stubs (global.window carries JPL_CONFIG
-        // for the projects tests below); delete only what was absent.
-        if (prevDocument === undefined) delete global.document;
-        else global.document = prevDocument;
-        if (prevWindow === undefined) delete global.window;
-        else global.window = prevWindow;
-    }
-});
 
 test('filterActiveRepos drops forks, archived, and hidden repos', () => {
     const repos = [
