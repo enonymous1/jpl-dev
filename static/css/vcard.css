@@ -2960,3 +2960,47 @@ html {
         margin-right: 0;
     }
 }
+
+/* Mobile shell fix: header wraps above stacked sidebar, no overlap,
+   footer flows at page end instead of covering content. */
+@media (max-width: 800px) {
+    body.vcard-page {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .vcard-topbar {
+        position: sticky;
+        top: 0;
+        height: auto;
+        min-height: 52px;
+        flex-wrap: wrap;
+        row-gap: 0;
+        padding: 6px 12px;
+    }
+
+    .vcard-sidebar {
+        position: static;
+        width: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .vcard-main {
+        margin-left: 0;
+        margin-top: 0;
+        padding: 16px;
+    }
+
+    .vcard-footer {
+        position: static;
+        left: 0;
+        height: auto;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+
+    .vcard-hamburger {
+        display: none;
+    }
+}
