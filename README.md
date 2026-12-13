@@ -137,14 +137,15 @@ does not deploy.
 
 ## Features
 
-- **vCard homepage** — A sidebar + tabbed main card (About / Websites /
-  Projects / Blog / Videos / Services / Contact), written for this site rather than
-  copied from a template. Sections switch without a reload and
-  deep-link via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`, `#services`, `#contact`.
-  The topbar carries the section tabs and the Light/Dark/Auto theme
-  picker; the sidebar carries contact info, the 'My' Space retro link,
-  a Save contact button, and a View CV button that opens
-  the CV tab (which has no nav button of its own); there is no global top nav.
+- **AdminLTE-style shell** — Fixed header (hamburger, section tabs and
+  the Light/Dark/Auto theme picker anchored right), fixed footer, and
+  a full-height collapsible sidebar carrying the brand, contact card,
+  Skills, and social links; collapsing leaves a 64px icon rail with
+  hover tooltips. Sections (About / Websites / Projects / Blog /
+  Videos / Services / Contact) switch without a reload and deep-link
+  via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`,
+  `#services`, `#contact`. The View CV button opens the CV tab, which
+  has no nav button of its own.
 - **Services** — Five freelance services, each demonstrated by work already
   on the site, with an "Ask about this" button that opens the Contact tab
   and pre-fills the message. Drone shows and event production link out to
@@ -240,11 +241,6 @@ does not deploy.
 
 ### Details worth noticing
 
-- **Avatar easter egg** — Hovering (or focusing) the profile photo
-  shows a "Hello, World!" speech bubble; clicking cycles quips, and the
-  fifth click spins the photo. It resets after 5 idle seconds.
-
-![Avatar easter egg — hover greeting, quip cycle, fifth-click spin](screenshots/avatar-egg.gif)
 
 ## Architecture
 
@@ -314,7 +310,7 @@ in full: triggers, jobs, permissions, and every action they use.
 │   ├── css/               # Tailwind bundle + hand-written styles
 │   ├── js/                # Projects grid, preview modal, tabs, contact,
 │   │                      # retro grid/theme (classic scripts, no bundler)
-│   ├── *.js               # Theme, modals, avatar and Latin easter eggs
+│   ├── *.js               # Theme, modals, Latin easter egg
 │   ├── data/repos.json    # Repo snapshot (refreshed in CI)
 │   ├── images/            # Profile photo + project thumbnails
 │   └── vendor/            # Vendored mermaid (lazy-loaded; see its README)
