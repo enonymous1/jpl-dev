@@ -92,6 +92,13 @@ function handleAutoCollapse() {
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
     document.getElementById('sidebar-collapse')?.addEventListener('click', () => setSidebarCollapsed(true));
     document.getElementById('sidebar-expand')?.addEventListener('click', () => setSidebarCollapsed(false));
+    // Collapsed rail: clicking the avatar expands the sidebar.
+    document.querySelector('.vcard-avatar')?.addEventListener('click', () => {
+        const layout = document.querySelector('.vcard-layout');
+        if (layout?.classList.contains(SIDEBAR_COLLAPSED_CLASS)) {
+            setSidebarCollapsed(false);
+        }
+    });
     // AdminLTE hamburger: toggles the sidebar rail from the header.
     document.getElementById('sidebar-hamburger')?.addEventListener('click', () => {
         const layout = document.querySelector('.vcard-layout');

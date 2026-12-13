@@ -2879,3 +2879,9 @@ body.vcard-page {
 .vcard-main {
     width: auto;
 }
+
+@media (min-width: 801px) {
+    .vcard-layout.sidebar-collapsed .vcard-avatar {
+        cursor: pointer;
+    }
+}
