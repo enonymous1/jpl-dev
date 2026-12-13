@@ -3124,3 +3124,13 @@ html {
     height: 22px;
     display: block;
 }
+
+.vcard-topbar > * {
+    align-self: center;
+}
+
+.vcard-topbar .theme-picker {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
