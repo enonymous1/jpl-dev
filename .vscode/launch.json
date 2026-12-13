@@ -1,0 +1,1 @@
+{"configurations":[{"args":["--app","app","run","--debug","--port","5000"],"console":"integratedTerminal","jinja":true,"justMyCode":true,"module":"flask","name":"jpl-dev: Flask dev server","request":"launch","type":"debugpy"}],"version":"0.2.0"}
