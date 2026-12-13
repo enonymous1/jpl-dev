@@ -4,6 +4,7 @@ slug: choosing-a-mapping-library-for-a-choropleth
 date: 2026-12-12
 summary: "Four families of mapping tools — static-choropleth libraries, slippy-map viewers, no-code makers, and desktop GIS — compared against a hand-rolled SVG approach, with the requirement changes that should trigger a switch."
 tags: [data-visualization, maps, javascript, open-data]
+card: Leaflet 44.5M downloads/mo · MapLibre 38.3M · deck.gl 5.5M
 pinned: false
 ---
 

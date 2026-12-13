@@ -228,6 +228,16 @@ def create_app():
             resume_top_skills=RESUME_TOP_SKILLS,
         )
 
+    @application.route('/blog/')
+    def blog_board():
+        """Editorial board index: every post as a sticky note, linking to
+        the post pages. Standalone reader theme, no profile sidebar."""
+        return render_template(
+            'blog_board.html',
+            posts=load_posts(),
+            **_site_context(),
+        )
+
     @application.route('/blog/<slug>/')
     def blog_post(slug):
         """Render one blog post. Unknown slugs 404 like any other route."""

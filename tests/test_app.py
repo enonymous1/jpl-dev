@@ -993,6 +993,17 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert 'js/blog.js?v=20261211-01' in html
 
 
+def test_blog_board_index_lists_every_post(client):
+    resp = client.get('/blog/')
+    assert resp.status_code == 200
+    html = resp.data.decode()
+    assert html.count('class="reader-note"') == 22
+    assert 'The Blog' in html
+    assert '113 links' in html  # card snippet renders
+    home = client.get('/').data.decode()
+    assert 'Blog board' in home
+
+
 def test_interesting_links_accordion_first_section_open(client):
     resp = client.get('/blog/interesting-links/')
     assert resp.status_code == 200

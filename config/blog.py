@@ -56,7 +56,7 @@ from config.site import SITE_URL
 BASE_DIR = Path(__file__).resolve().parent.parent
 POSTS_DIR = BASE_DIR / 'content' / 'posts'
 
-FRONT_MATTER_KEYS = {'title', 'slug', 'date', 'summary', 'tags', 'pinned'}
+FRONT_MATTER_KEYS = {'title', 'slug', 'date', 'summary', 'tags', 'pinned', 'card'}
 REQUIRED_KEYS = {'title', 'slug', 'date', 'summary'}
 
 _SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -77,6 +77,7 @@ class Post:
     summary: str
     tags: list[str] = field(default_factory=list)
     pinned: bool = False
+    card: str = ''
     html: str = ''
 
     @property
@@ -288,6 +289,7 @@ def parse_post(path: Path) -> Post:
         summary=fields['summary'],
         tags=_parse_tags(fields.get('tags', ''), path),
         pinned=_parse_bool(fields.get('pinned', 'false'), path),
+        card=fields.get('card', ''),
         html=html,
     )
 

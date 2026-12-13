@@ -325,7 +325,7 @@
             {% if posts %}
             <section id="vcard-blog" data-vcard-section="blog" role="tabpanel" hidden>
                 <h2 class="vcard-section-title">Blog</h2>
-                <p class="blog-feed"><a href="{{ url_for('feed') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-rss"></i> RSS feed</a></p>
+                <p class="blog-feed"><a href="{{ url_for('blog_board') }}"><i class="bi bi-journal-text"></i> Blog board</a> · <a href="{{ url_for('feed') }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-rss"></i> RSS feed</a></p>
                 <div class="projects-controls">
                     <label class="projects-search-wrap">
                         <i class="bi bi-search" aria-hidden="true"></i>

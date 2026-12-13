@@ -4,6 +4,7 @@ slug: virginia-minimum-wage-history-and-comparison
 date: 2026-12-11
 summary: "Virginia's wage floor goes $12.77 → $13.75 → $15.00 by 2028, while the federal $7.25 has been frozen since 2009. The history, the regional patchwork, the tipped-wage gap, and how peer countries — including Denmark, which has no statutory minimum at all — set their floors."
 tags: [virginia, minimum-wage, labor, data]
+card: $7.25 federal since 2009 → $12.77 → $13.75 → $15.00
 pinned: false
 ---
 

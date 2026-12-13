@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    <title>The Blog — Justin P. Lyons</title>
+    <meta name="description" content="Notes on automation, Virginia data, and building in public.">
+    <meta property="og:title" content="The Blog — Justin P. Lyons">
+    <meta property="og:description" content="Notes on automation, Virginia data, and building in public.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ site_url }}/blog/">
+    <link rel="canonical" href="{{ site_url }}/blog/">
+    <meta property="og:image" content="{{ site_url }}/static/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="JPL-DEV — Justin P. Lyons">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ site_url }}/static/images/og-card.png">
+    <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet"
+          integrity="sha384-DeN988K4Vg0cDrUgVHjrVM0+ogMrXsv0AZYIH40/9VGpjC7zi8TFGdnPwL1EkU/T" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/blog-reader.css') }}?v=20261212-01">
+    <script>
+        (function() {
+            try {
+                const saved = window.localStorage.getItem('jpl_dev_global_theme');
+                const mode = (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
+                const sys = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme-mode', mode);
+                document.documentElement.setAttribute('data-theme', mode === 'auto' ? sys : mode);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body class="reader-page">
+<div class="reader-wrap">
+    <header class="reader-masthead">
+        <p class="reader-kicker">justinlyons.dev</p>
+        <h1>The Blog</h1>
+        <p class="reader-sub">Notes on automation, Virginia data, and building in public</p>
+        <nav class="reader-nav" aria-label="Blog">
+            <a href="{{ url_for('index') }}#blog">Profile</a>
+            <a href="{{ url_for('feed') }}">RSS feed</a>
+            {% include "_theme_picker.html" %}
+        </nav>
+    </header>
+    <main class="reader-board">
+        {% for post in posts %}
+        <article class="reader-note">
+            <p class="reader-meta">{{ post.date_label }}{% if post.pinned %} · Pinned{% endif %}</p>
+            <h2><a href="{{ post.url_path }}">{{ post.title }}</a></h2>
+            {% if post.card %}<p class="reader-card">{{ post.card }}</p>{% endif %}
+            <p class="reader-summary">{{ post.summary }}</p>
+            {% if post.tags %}<p class="reader-tags">{% for tag in post.tags %}<a href="/blog/tag/{{ tag }}/">#{{ tag }}</a> {% endfor %}</p>{% endif %}
+        </article>
+        {% endfor %}
+    </main>
+    <footer class="reader-footer">
+        <a href="{{ url_for('index') }}">← Back to the profile</a>
+    </footer>
+</div>
+<script src="{{ url_for('static', filename='global-theme.js') }}"></script>
+</body>
+</html>

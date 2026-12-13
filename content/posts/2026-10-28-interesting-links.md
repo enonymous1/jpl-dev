@@ -3,6 +3,7 @@ title: Interesting Links
 slug: interesting-links
 date: 2026-10-28
 summary: A running list of links and bookmarks worth sharing, organized by topic with a one-line note on each.
+card: 113 links · 7 sections · verified Dec 2026
 pinned: true
 ---
 
