@@ -175,6 +175,7 @@ PROJECT_THUMBNAILS = {
     'static-pages-template': 'images/project-thumbs/static-pages-template.png',
     'virginia-make-it-map': 'images/project-thumbs/virginia-make-it-map.png',
     'virginia-opportunities-map': 'images/project-thumbs/virginia-opportunities-map.png',
+    'planisphere': 'images/project-thumbs/planisphere.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -226,6 +227,7 @@ WIDE_THUMBNAILS = frozenset(
         'virginia-sales-tax-map',
         'virginia-make-it-map',
         'virginia-opportunities-map',
+        'planisphere',
         'hhihc-hiring-parser',
         'intranet-dashboard',
         'json-insight',
