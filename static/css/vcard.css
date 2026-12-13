@@ -2898,3 +2898,21 @@ html {
     gap: 10px;
     margin-top: 16px;
 }
+
+/* Sidebar skill pills, AdminLTE profile style: soft filled chips,
+   still glossary-clickable. */
+.vcard-skills .glossary-pill {
+    background: var(--accent-color-alpha);
+    border: 1px solid transparent;
+    color: var(--primary-color);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.72rem !important;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.vcard-skills .glossary-pill:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
