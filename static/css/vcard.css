@@ -3004,3 +3004,69 @@ html {
         display: none;
     }
 }
+
+/* Mobile top-nav (AdminLTE): brand top-left, hamburger right opens
+   the section menu; contact sidebar is the home content. */
+.vcard-mobile-brand {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .vcard-topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 0 16px;
+    }
+
+    body.vcard-page {
+        padding-top: 56px;
+    }
+
+    .vcard-mobile-brand {
+        display: inline;
+        font-weight: 700;
+        color: var(--text-color);
+        text-decoration: none;
+        margin-right: auto;
+    }
+
+    .vcard-mobile-brand span {
+        color: var(--primary-color);
+    }
+
+    .vcard-hamburger {
+        display: inline-flex;
+        margin-right: 0;
+        order: 3;
+    }
+
+    .vcard-tabs {
+        display: none;
+        position: fixed;
+        top: 56px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        padding: 8px 16px 16px;
+        z-index: 49;
+    }
+
+    .vcard-layout.mobile-nav-open .vcard-tabs {
+        display: flex;
+    }
+
+    .vcard-tabs button,
+    .vcard-tabs a {
+        text-align: left;
+        padding: 12px 8px;
+        font-size: 17px;
+    }
+}

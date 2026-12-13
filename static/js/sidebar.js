@@ -85,9 +85,19 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
             setSidebarCollapsed(false);
         }
     });
+    // Mobile: choosing a section closes the nav menu.
+    document.querySelectorAll('[data-vcard-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+            document.querySelector('.vcard-layout')?.classList.remove('mobile-nav-open');
+        });
+    });
     // AdminLTE hamburger: toggles the sidebar rail from the header.
     document.getElementById('sidebar-hamburger')?.addEventListener('click', () => {
         const layout = document.querySelector('.vcard-layout');
+        if (!isDesktop()) {
+            layout?.classList.toggle('mobile-nav-open');
+            return;
+        }
         const collapsed = layout?.classList.contains(SIDEBAR_COLLAPSED_CLASS);
         setSidebarCollapsed(!collapsed);
         document.getElementById('sidebar-hamburger')?.setAttribute('aria-expanded', String(collapsed));

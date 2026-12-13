@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-02">
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261213-19">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261213-20">
     <script>
         (function() {
             try {
@@ -65,6 +65,7 @@
                  from the #hash on load, so #websites and #cv land on the
                  right tab. Blog is the current page. -->
             <div class="vcard-topbar">
+            <a href="/" class="vcard-mobile-brand">JPL<span>/DEV</span> Justin P. Lyons</a>
             <button type="button" id="sidebar-hamburger" class="vcard-hamburger" aria-expanded="true" aria-controls="vcard-sidebar" aria-label="Toggle sidebar"><i class="bi bi-list" aria-hidden="true"></i></button>
             <nav class="vcard-tabs" aria-label="Portfolio sections">
                 <a href="{{ url_for('index') }}#about">About</a>
