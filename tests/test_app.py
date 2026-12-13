@@ -571,7 +571,6 @@ def test_blog_post_uses_vcard_shell_and_shared_sidebar(client):
     assert _sidebar_block(home.data) == _sidebar_block(post.data)
 
 
-
 def test_cv_tab_renders_profile_data(client):
     resp = client.get('/')
     assert resp.status_code == 200
@@ -1268,7 +1267,6 @@ def test_role_definition_modals_use_approved_wording(client):
         for badge in ABOUT_ME.badges:
             assert f'data-glossary-term="{badge}"'.encode() in resp.data
         assert b'Directs an organization' in resp.data
-
 
 
 def test_face_stretch_play_modal_is_gone(client):
