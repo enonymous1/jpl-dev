@@ -3148,3 +3148,15 @@ html {
         border-bottom: 1px solid var(--border-color);
     }
 }
+
+@media (max-width: 800px) {
+    html,
+    body {
+        scrollbar-gutter: auto;
+    }
+
+    .vcard-topbar {
+        right: 0;
+        width: 100vw;
+    }
+}
