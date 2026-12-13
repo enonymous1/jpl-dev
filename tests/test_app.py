@@ -1397,20 +1397,10 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert 'sidebar-collapsed' in sidebar_js
     assert 'shouldForceExpandOnTab' in sidebar_js
     assert 'expandSidebar' in sidebar_js
-    # Auto-collapse on scroll: desktop only, hysteresis thresholds,
-    # passive listener throttled through requestAnimationFrame.
-    # Contact and CV are pinned tabs: no auto-collapse there, and
-    # selecting one forces the card open.
-    assert 'handleAutoCollapse' in sidebar_js
-    assert 'COLLAPSE_SCROLL_Y' in sidebar_js
-    assert 'EXPAND_SCROLL_Y' in sidebar_js
-    assert '(min-width: 801px)' in sidebar_js
-    assert 'passive: true' in sidebar_js
-    assert 'requestAnimationFrame' in sidebar_js
-    assert "PINNED_TABS = ['contact', 'cv']" in sidebar_js
-    assert 'pinnedTabActive' in sidebar_js
-    assert 'data-vcard-section="' in sidebar_js
-    assert "name === 'cv'" in sidebar_js
+    # No auto-collapse (2026-12-13): the user decides via hamburger
+    # or avatar click; no scroll listener, no force-expand on tabs.
+    assert 'user decides' in sidebar_js
+    assert "addEventListener('scroll'" not in sidebar_js
     tabs_js = client.get('/static/js/tabs.js').data.decode()
     assert 'shouldForceExpandOnTab' in tabs_js
     assert 'expandSidebar()' in tabs_js
