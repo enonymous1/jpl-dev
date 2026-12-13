@@ -39,9 +39,7 @@
     <!-- Poppins, the same geometric sans the demo vCard uses: rounder
          letterforms than the system sans, easy to read at small sizes.
          Falls back to the system sans if the font CDN is unreachable. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/poppins/poppins.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-02">

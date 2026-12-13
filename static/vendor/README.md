@@ -30,3 +30,11 @@
 - **Updating:** download `font/bootstrap-icons.css` and
   `font/fonts/bootstrap-icons.woff{,2}` from the new version, replace,
   update hashes above.
+
+## poppins/
+
+- **What:** Poppins latin subsets, weights 400/500/600/700 (woff2).
+- **Source:** Google Fonts css2 API, downloaded 2026-12-13.
+- **License:** OFL 1.1 (https://github.com/itfoundry/Poppins)
+- **Why vendored:** no Google Fonts CDN — renders offline/in
+  screenshots, no visitor IP leak to Google.
