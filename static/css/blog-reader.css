@@ -83,13 +83,16 @@ html[data-theme-mode='auto'] .reader-nav .theme-icon-auto { display: inline; }
     background: var(--reader-note);
     border: 1px solid var(--reader-note-border);
     box-shadow: 2px 3px 8px var(--reader-shadow);
-    padding: 22px 20px 16px;
+    padding: 36px 20px 16px;
     margin: 0 0 20px;
     position: relative;
 }
 .reader-note::before {
     content: '';
-    position: absolute; top: -10px; left: 50%;
+    /* Tape sits fully inside the note: with CSS columns, a pseudo
+       overflowing the top edge gets painted at the previous column's
+       bottom fragment (orphan tapes at the page foot). */
+    position: absolute; top: 6px; left: 50%;
     transform: translateX(-50%) rotate(-2deg);
     width: 90px; height: 22px;
     background: var(--reader-tape);
