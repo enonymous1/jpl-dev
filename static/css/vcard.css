@@ -2892,3 +2892,9 @@ body.vcard-page {
 html {
     scrollbar-gutter: auto;
 }
+
+.exit-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
