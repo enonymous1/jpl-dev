@@ -16,3 +16,17 @@
 - **Updating:** download the new `dist/mermaid.min.js` from jsdelivr
   (or the npm package), replace this file, update the version and
   SHA-256 above, and re-check a diagram modal in both themes.
+
+## bootstrap-icons/
+
+- **What:** Bootstrap Icons font + CSS (the `bi-*` glyphs site-wide).
+- **Version:** 1.11.2
+- **Source:** https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/
+- **SHA-256:** css `bd6146337f91518bdf30381cd35ab6db9ea4056572bfb7d8c7d6a3bd642c7fba`,
+  woff2 `5b2dd4d4f81cd1f52a50b0833ea12c8f63f2c4ae4d2c5a799fcc741feb2ea40f`
+- **License:** MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+- **Why vendored:** icons must render offline and in screenshots; the
+  CDN copy left blank glyphs whenever jsDelivr was unreachable.
+- **Updating:** download `font/bootstrap-icons.css` and
+  `font/fonts/bootstrap-icons.woff{,2}` from the new version, replace,
+  update hashes above.
