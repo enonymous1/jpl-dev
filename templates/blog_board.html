@@ -22,7 +22,7 @@
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet"
           integrity="sha384-DeN988K4Vg0cDrUgVHjrVM0+ogMrXsv0AZYIH40/9VGpjC7zi8TFGdnPwL1EkU/T" crossorigin="anonymous">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/blog-reader.css') }}?v=20261212-01">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/blog-reader.css') }}?v=20261212-02">
     <script>
         (function() {
             try {
@@ -47,14 +47,19 @@
             {% include "_theme_picker.html" %}
         </nav>
     </header>
-    <main class="reader-board">
+    <div class="reader-tools">
+        <input class="reader-search" id="reader-search" type="search" placeholder="Search posts…" aria-label="Search posts">
+        <span class="reader-filter-status" id="reader-filter-status" role="status"></span>
+        <button class="reader-filter-clear" id="reader-filter-clear" type="button" hidden>Clear filter</button>
+    </div>
+    <main class="reader-board" id="reader-board">
         {% for post in posts %}
-        <article class="reader-note">
+        <article class="reader-note" data-tags="{{ post.tags | join(' ') }}" data-search="{{ (post.title ~ ' ' ~ post.summary ~ ' ' ~ post.card) | lower }}">
             <p class="reader-meta">{{ post.date_label }}{% if post.pinned %} · Pinned{% endif %}</p>
             <h2><a href="{{ post.url_path }}">{{ post.title }}</a></h2>
             {% if post.card %}<p class="reader-card">{{ post.card }}</p>{% endif %}
             <p class="reader-summary">{{ post.summary }}</p>
-            {% if post.tags %}<p class="reader-tags">{% for tag in post.tags %}<a href="/blog/tag/{{ tag }}/">#{{ tag }}</a> {% endfor %}</p>{% endif %}
+            {% if post.tags %}<p class="reader-tags">{% for tag in post.tags %}<button type="button" data-tag="{{ tag }}" aria-pressed="false">#{{ tag }}</button> {% endfor %}</p>{% endif %}
         </article>
         {% endfor %}
     </main>
@@ -63,5 +68,45 @@
     </footer>
 </div>
 <script src="{{ url_for('static', filename='global-theme.js') }}"></script>
+<script>
+(function () {
+    var notes = Array.prototype.slice.call(document.querySelectorAll('.reader-note'));
+    var search = document.getElementById('reader-search');
+    var status = document.getElementById('reader-filter-status');
+    var clear = document.getElementById('reader-filter-clear');
+    var activeTag = '';
+    function apply() {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        notes.forEach(function (note) {
+            var tags = (note.getAttribute('data-tags') || '').split(' ');
+            var ok = (!activeTag || tags.indexOf(activeTag) !== -1) &&
+                     (!q || (note.getAttribute('data-search') || '').indexOf(q) !== -1);
+            note.hidden = !ok;
+            if (ok) shown += 1;
+        });
+        document.querySelectorAll('.reader-tags button').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-tag') === activeTag ? 'true' : 'false');
+        });
+        var filtering = Boolean(activeTag || q);
+        clear.hidden = !filtering;
+        status.textContent = filtering ? shown + ' of ' + notes.length + ' posts' : '';
+    }
+    document.querySelectorAll('.reader-tags button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var tag = btn.getAttribute('data-tag');
+            activeTag = activeTag === tag ? '' : tag;
+            apply();
+        });
+    });
+    search.addEventListener('input', apply);
+    clear.addEventListener('click', function () {
+        activeTag = '';
+        search.value = '';
+        apply();
+        search.focus();
+    });
+})();
+</script>
 </body>
 </html>

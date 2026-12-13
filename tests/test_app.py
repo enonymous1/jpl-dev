@@ -1002,6 +1002,9 @@ def test_blog_board_index_lists_every_post(client):
     assert '113 links' in html  # card snippet renders
     home = client.get('/').data.decode()
     assert 'Blog board' in home
+    assert 'id="reader-search"' in html
+    assert 'data-tag="virginia"' in html
+    assert '/blog/tag/' not in html  # tags filter in place, no view jump
 
 
 def test_interesting_links_accordion_first_section_open(client):

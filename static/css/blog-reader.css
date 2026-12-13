@@ -94,11 +94,6 @@ html[data-theme-mode='auto'] .reader-nav .theme-icon-auto { display: inline; }
     width: 90px; height: 22px;
     background: var(--reader-tape);
 }
-.reader-note:nth-child(3n+2) { transform: rotate(0.6deg); }
-.reader-note:nth-child(3n) { transform: rotate(-0.5deg); }
-@media (prefers-reduced-motion: reduce) {
-    .reader-note { transform: none; }
-}
 
 .reader-meta { color: var(--reader-accent); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
 .reader-note h2 { font-size: 20px; font-weight: 400; line-height: 1.3; margin: 8px 0; }
@@ -119,3 +114,30 @@ html[data-theme-mode='auto'] .reader-nav .theme-icon-auto { display: inline; }
 .reader-footer { text-align: center; margin-top: 36px; }
 .reader-footer a { color: var(--reader-accent); text-decoration: none; }
 .reader-footer a:hover { text-decoration: underline; }
+
+/* Themed scrollbar, site-wide standard. */
+html { scrollbar-width: thin; scrollbar-color: var(--reader-accent) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--reader-card-border); border-radius: 999px; border: 2px solid var(--reader-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--reader-accent); }
+
+.reader-tools { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.reader-search {
+    font-family: inherit; font-size: 15px; padding: 10px 16px; min-width: 260px;
+    background: var(--reader-note); color: var(--reader-text);
+    border: 1px solid var(--reader-note-border); border-radius: 999px;
+}
+.reader-search:focus { outline: 2px solid var(--reader-accent); outline-offset: 2px; }
+.reader-filter-status { align-self: center; color: var(--reader-muted); font-style: italic; font-size: 14px; }
+.reader-filter-clear {
+    font-family: inherit; font-size: 14px; padding: 8px 14px; cursor: pointer;
+    background: none; color: var(--reader-accent);
+    border: 1px solid var(--reader-accent); border-radius: 999px;
+}
+.reader-note[hidden] { display: none; }
+.reader-tags button {
+    font: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+    color: var(--reader-muted); font-style: italic;
+}
+.reader-tags button:hover, .reader-tags button[aria-pressed='true'] { color: var(--reader-accent); }
