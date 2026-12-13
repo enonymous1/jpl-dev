@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-02">
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261213-06">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261213-07">
     <script>
         (function() {
             try {
@@ -159,5 +159,6 @@ window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_defi
 <script src="{{ url_for('static', filename='js/share-buttons.js') }}"></script>
 <script src="{{ url_for('static', filename='js/blog-mermaid.js') }}"></script>
 {% include "_analytics.html" %}
+{% include "_vcard_footer.html" %}
 </body>
 </html>

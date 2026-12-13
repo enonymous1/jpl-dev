@@ -2787,3 +2787,52 @@ body.vcard-page {
         font-size: 18px;
     }
 }
+
+/* Fixed footer bar (AdminLTE fixed-complete): frozen bottom, offset
+   by the sidebar width, slides with collapse. */
+.vcard-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 20px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: left 0.2s ease;
+}
+
+.vcard-footer-links {
+    display: flex;
+    gap: 16px;
+}
+
+.vcard-footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.vcard-footer a:hover {
+    color: var(--primary-color);
+}
+
+body.vcard-page {
+    padding-bottom: 64px;
+}
+
+@media (min-width: 801px) {
+    .vcard-footer {
+        left: 300px;
+    }
+
+    body:has(.vcard-layout.sidebar-collapsed) .vcard-footer {
+        left: 64px;
+    }
+}
