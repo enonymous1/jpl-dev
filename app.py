@@ -316,6 +316,20 @@ def create_app():
             headers={'Content-Disposition': 'attachment; filename="justin-lyons.vcf"'},
         )
 
+    @application.route('/site.webmanifest')
+    def webmanifest():
+        """Web app manifest at the root path browsers expect."""
+        body = (Path(application.static_folder) / 'site.webmanifest').read_text(encoding='utf-8')
+        return Response(body, mimetype='application/manifest+json')
+
+    @application.route('/.well-known/security.txt')
+    def security_txt():
+        """security.txt (RFC 9116) at its well-known path."""
+        body = (Path(application.static_folder) / '.well-known' / 'security.txt').read_text(
+            encoding='utf-8'
+        )
+        return Response(body, mimetype='text/plain')
+
     @application.route('/retro/')
     def retro():
         """Render the optional retro mode: a MySpace-style skin over the

@@ -1,0 +1,12 @@
+{
+    "name": "Justin P. Lyons",
+    "short_name": "JPL-DEV",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#1a1a1a",
+    "theme_color": "#1a1a1a",
+    "icons": [
+        {"src": "/static/images/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
+        {"src": "/static/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+    ]
+}

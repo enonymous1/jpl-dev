@@ -28,7 +28,12 @@ def test_freeze_writes_404_robots_and_sitemap(monkeypatch, tmp_path):
     assert 'User-agent: Applebot\n' not in robots
     sitemap = (tmp_path / 'sitemap.xml').read_text(encoding='utf-8')
     assert '<loc>https://justinlyons.dev/</loc>' in sitemap
-    assert '<loc>https://justinlyons.dev/retro/</loc>' in sitemap
+    # Retro/feed/manifest/security are not sitemap pages.
+    assert '/retro/' not in sitemap
+    assert 'feed.xml' not in sitemap
+    assert 'site.webmanifest' not in sitemap
+    # Post lastmod is the post date, not freeze day.
+    assert '<lastmod>2026-10-28</lastmod>' in sitemap
     assert '<loc>https://justinlyons.dev/blog/interesting-links/</loc>' in sitemap
     assert '<loc>https://justinlyons.dev/blog/tag/gig-work/</loc>' in sitemap
     # The vCard is a download, not a page: frozen, but not in the sitemap.

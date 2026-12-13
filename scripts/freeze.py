@@ -15,7 +15,6 @@ its own: ``404.html`` (served by GitHub Pages for unknown paths),
 import logging
 import os
 import sys
-from datetime import date
 
 # The scripts live in scripts/, one level below the repo root; the app
 # and config packages live at the root, so that is what goes on sys.path
@@ -110,7 +109,10 @@ def _static_routes():
             continue
         # The vCard is a downloadable contact file, not a page: it
         # freezes to justin-lyons.vcf but does not belong in the sitemap.
-        if rule.rule.endswith('.vcf'):
+        if rule.rule.endswith(('.vcf', '.xml', '.webmanifest', '.txt')):
+            continue
+        # Retro is a novelty skin, not a page to rank.
+        if rule.rule == '/retro/':
             continue
         routes.append(rule.rule)
     # Parameterized blog routes are frozen via the generators above but
@@ -147,9 +149,16 @@ def _write_static_extras(destination):
         f.write(robots)
 
     routes = _static_routes()
-    today = date.today().isoformat()
+    # Honest lastmod: post dates for posts, omitted elsewhere (an
+    # always-today lastmod teaches crawlers to ignore the field).
+    from config.blog import load_posts
+
+    post_dates = {post.url_path: post.date.isoformat() for post in load_posts()}
     urls = ''.join(
-        f'  <url><loc>{SITE_URL}{route}</loc><lastmod>{today}</lastmod></url>\n' for route in routes
+        f'  <url><loc>{SITE_URL}{route}</loc>'
+        + (f'<lastmod>{post_dates[route]}</lastmod>' if route in post_dates else '')
+        + '</url>\n'
+        for route in routes
     )
     with open(os.path.join(destination, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(

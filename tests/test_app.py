@@ -993,6 +993,19 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert 'js/blog.js?v=20261211-01' in html
 
 
+def test_seo_privacy_quick_wins(client):
+    home = client.get('/').data.decode()
+    assert 'name="theme-color"' in home
+    assert 'name="referrer" content="strict-origin-when-cross-origin"' in home
+    assert 'rel="manifest"' in home
+    post = client.get('/blog/interesting-links/').data.decode()
+    assert '"@type": "BlogPosting"' in post
+    assert client.get('/site.webmanifest').status_code == 200
+    sec = client.get('/.well-known/security.txt')
+    assert sec.status_code == 200
+    assert b'Contact:' in sec.data
+
+
 def test_blog_board_index_lists_every_post(client):
     resp = client.get('/blog/')
     assert resp.status_code == 200

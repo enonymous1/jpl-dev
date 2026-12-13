@@ -1,0 +1,4 @@
+Contact: mailto:justinplyons@gmail.com
+Expires: 2027-12-13T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://justinlyons.dev/.well-known/security.txt
