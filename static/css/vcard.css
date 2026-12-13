@@ -3134,3 +3134,17 @@ html {
     align-items: center;
     height: 100%;
 }
+
+@media (max-width: 800px) {
+    .vcard-topbar {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 800px) {
+    .vcard-topbar {
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+    }
+}
