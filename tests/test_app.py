@@ -1729,7 +1729,7 @@ def test_vcard_section_titles_repeat_the_active_tab(client):
     assert b'class="vcard-section-title">Contact</h2>' in resp.data
     assert b'Featured Projects' not in resp.data
     # Poppins, the demo's font, loaded only on the homepage.
-    assert b'family=Poppins' in resp.data
+    assert b'vendor/poppins/poppins.css' in resp.data  # vendored, no Google Fonts CDN
 
     css = client.get('/static/css/vcard.css').data.decode()
     assert '--vcard-radius: 20px' in css
