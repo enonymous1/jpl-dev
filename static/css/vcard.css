@@ -2577,3 +2577,98 @@ body.vcard-page {
         overflow-y: visible;
     }
 }
+
+/* AdminLTE fixed-complete shell, properly (2026-12-13): full-height
+   flush sidebar holding the contact card + socials, header spanning
+   the remaining width with nav/theme anchored right, content offset
+   by the sidebar width. Collapse = 64px icon rail (avatar + socials),
+   driven by the existing .sidebar-collapsed class via :has(). */
+@media (min-width: 801px) {
+    body.vcard-page {
+        padding-top: 0;
+    }
+
+    .vcard-layout {
+        display: block;
+    }
+
+    .vcard-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 300px;
+        max-height: none;
+        border: none;
+        border-right: 1px solid var(--border-color);
+        border-radius: 0;
+        z-index: 60;
+        transition: width 0.2s ease;
+    }
+
+    .vcard-topbar {
+        left: 300px;
+        transition: left 0.2s ease;
+    }
+
+    .vcard-main {
+        margin-left: 300px;
+        margin-top: 64px;
+        transition: margin-left 0.2s ease;
+    }
+
+    /* Collapsed: icon rail. Contact card condenses to avatar + socials. */
+    .vcard-layout.sidebar-collapsed .vcard-sidebar {
+        display: block;
+        width: 64px;
+        padding: 16px 8px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-topbar {
+        left: 64px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-main {
+        margin-left: 64px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-profile h2,
+    .vcard-layout.sidebar-collapsed .vcard-badges,
+    .vcard-layout.sidebar-collapsed .vcard-divider,
+    .vcard-layout.sidebar-collapsed .vcard-contact,
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-actions,
+    .vcard-layout.sidebar-collapsed .vcard-bubble-wrap {
+        display: none;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-avatar {
+        width: 44px;
+        height: 44px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-social {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-expand {
+        display: none;
+    }
+}
+
+@media (min-width: 801px) {
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-collapse {
+        position: static;
+        display: flex;
+        margin: 0 auto 12px;
+        transform: rotate(180deg);
+    }
+}
+
+@media (min-width: 801px) {
+    .vcard-main {
+        margin-right: 20px;
+    }
+}
