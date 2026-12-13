@@ -2916,3 +2916,28 @@ html {
     background: var(--primary-color);
     color: #fff;
 }
+
+/* Themed scrollbars everywhere (Chromium/Safari + Firefox): thin,
+   border-colored thumb, transparent track — sidebar included. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
