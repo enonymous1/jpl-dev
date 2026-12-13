@@ -4,13 +4,9 @@
                 <i class="bi bi-chevron-left" aria-hidden="true"></i>
             </button>
             <div class="vcard-profile">
-                <button type="button" class="vcard-avatar-btn" id="avatar-easter-egg">
-                    <img src="{{ url_for('static', filename=about.profile_image) }}"
+                <img src="{{ url_for('static', filename=about.profile_image) }}"
                          alt="Profile photo of Justin P. Lyons"
                          class="vcard-avatar">
-                </button>
-                <div class="vcard-bubble-wrap"><p class="vcard-bubble" id="avatar-quip" role="status"></p></div>
-                <h2>{{ about.name }}</h2>
                 <div class="vcard-badges">
                     {% for badge in about.badges %}
                     <button type="button" class="badge-theme glossary-pill {% if loop.first %}badge-primary{% endif %}" data-glossary-term="{{ badge }}" aria-haspopup="dialog">{{ badge }}</button>
