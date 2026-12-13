@@ -2941,3 +2941,8 @@ html {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--text-secondary);
 }
+
+/* Tighter main padding, AdminLTE density. */
+.vcard-main {
+    padding: 20px 24px 24px;
+}
