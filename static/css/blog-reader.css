@@ -11,7 +11,8 @@
     --reader-accent: #b3541e;
     --reader-card-bg: #fdf6e3;
     --reader-card-border: #d8c9a3;
-    --reader-tape: rgba(240, 220, 160, 0.75);
+    --reader-pin: #c0392b;
+    --reader-pin-dark: #7b241c;
     --reader-shadow: rgba(0, 0, 0, 0.12);
 }
 
@@ -24,7 +25,8 @@
     --reader-accent: #e08a4c;
     --reader-card-bg: #2a251d;
     --reader-card-border: #4a4033;
-    --reader-tape: rgba(120, 95, 50, 0.55);
+    --reader-pin: #e74c3c;
+    --reader-pin-dark: #922b21;
     --reader-shadow: rgba(0, 0, 0, 0.5);
 }
 
@@ -88,14 +90,16 @@ html[data-theme-mode='auto'] .reader-nav .theme-icon-auto { display: inline; }
     position: relative;
 }
 .reader-note::before {
-    content: '';
-    /* Tape sits fully inside the note: with CSS columns, a pseudo
+    /* Push-pin, fully inside the note: with CSS columns, a pseudo
        overflowing the top edge gets painted at the previous column's
        bottom fragment (orphan tapes at the page foot). */
-    position: absolute; top: 6px; left: 50%;
-    transform: translateX(-50%) rotate(-2deg);
-    width: 90px; height: 22px;
-    background: var(--reader-tape);
+    content: '';
+    position: absolute; top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff88, transparent 45%),
+                radial-gradient(circle at 50% 50%, var(--reader-pin), var(--reader-pin-dark));
+    box-shadow: 1px 2px 3px var(--reader-shadow), inset 0 -2px 3px rgba(0, 0, 0, 0.35);
 }
 
 .reader-meta { color: var(--reader-accent); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
