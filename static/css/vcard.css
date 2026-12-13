@@ -2728,3 +2728,16 @@ body.vcard-page {
         font-size: 13px;
     }
 }
+
+/* Theme toggle is a bare colorized icon on the navbar — no button
+   chrome, divider, or shadow (2026-12-13). */
+.vcard-theme-toggle {
+    border: none;
+    border-left: none;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    width: auto;
+    height: auto;
+    padding: 6px;
+}
