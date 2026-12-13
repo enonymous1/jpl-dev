@@ -49,3 +49,5 @@ node_modules/
 # Finder / Explorer metadata files, created by browsing the folder.
 .DS_Store
 Thumbs.db
+# Local visual-comparison captures
+screenshots/compare/
