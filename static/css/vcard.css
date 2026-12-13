@@ -3070,3 +3070,9 @@ html {
         font-size: 17px;
     }
 }
+
+@media (max-width: 800px) {
+    .vcard-brand {
+        display: none;
+    }
+}
