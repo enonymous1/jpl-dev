@@ -2854,3 +2854,22 @@ body.vcard-page {
         min-width: 0;
     }
 }
+
+/* Skills in the sidebar (2026-12-13): fills the rail below the
+   contact card; hidden when collapsed. */
+.vcard-skills {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.vcard-skills-title {
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+@media (min-width: 801px) {
+    .vcard-layout.sidebar-collapsed .vcard-skills {
+        display: none;
+    }
+}

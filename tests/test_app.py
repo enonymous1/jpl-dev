@@ -809,7 +809,7 @@ def test_about_build_cards_and_tool_labels(client):
     assert b'I build tools that automate repetitive work.' in resp.data
     assert b'What I Build' in resp.data
     # The tool inventory is headed "Skills", not "Tools & Tech".
-    assert b'<h2>Skills</h2>' in resp.data
+    assert b'vcard-skills-title' in resp.data  # Skills lives in the sidebar since 2026-12-13
     assert b'Tools &amp; Tech' not in resp.data
     # Four What I Build cards plus the Contributions and site cards below them.
     # (Scoped to the About section: the Services tab carries six more.)
@@ -1015,7 +1015,7 @@ def test_interesting_links_accordion_first_section_open(client):
     assert html.count('class="links-accordion"') == 7
     assert html.count('class="links-accordion" open') == 1
     assert 'Development Tools &amp; References' in html
-    assert 'vcard.css?v=20261213-08' in html
+    assert 'vcard.css?v=20261213-09' in html
 
 
 def test_blog_tag_pills_are_links_on_homepage_and_post_pages(client):
