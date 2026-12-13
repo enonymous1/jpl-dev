@@ -2836,3 +2836,21 @@ body.vcard-page {
         left: 64px;
     }
 }
+
+/* Rail/top-gap/animation fixes (2026-12-13): main top padding was
+   64px for the old corner pill, stacking with the fixed-header
+   margin; sidebar children keep their expanded width during the
+   collapse transition so text clips instead of reflowing/flying. */
+.vcard-main {
+    padding-top: 28px;
+}
+
+@media (min-width: 801px) {
+    .vcard-sidebar > * {
+        min-width: 260px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-sidebar > * {
+        min-width: 0;
+    }
+}
