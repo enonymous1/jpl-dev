@@ -30,18 +30,6 @@ This is not a sponsored post and there are no affiliate links here. The steps be
 - **The compensation:** a **$10 discount code**, promised within 1–3 business days. On a future order under Bambu's $59 free-shipping threshold, $6.99 shipping eats most of it.
 - **The escalation that works on paper:** a General Ticket, not another chat. The exact clicks are below, including the form asking for a tracking number on an order that has not shipped.
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(170px, 45%), 1fr)); gap:10px; margin:0 0 14px;">
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">1 · Sat Nov 28</div><div style="margin-top:4px;">Order confirmed — 0.4mm + 0.6mm hotends, $66.30. Processing two hours later.</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">2 · Nov 30 – Dec 7</div><div style="margin-top:4px;">6 business days in Processing. No email of any kind.</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">3 · Mon Dec 7</div><div style="margin-top:4px;">Live chat: item(s) out of stock. Which item? Ship date? Unknown.</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">4 · Mon Dec 7</div><div style="margin-top:4px;">$10 code offered. No swap, no $20–25.</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">5 · Mon Dec 7</div><div style="margin-top:4px;">General Ticket filed: which item, what date, split-ship or partial cancel?</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">6 · Wed Dec 9</div><div style="margin-top:4px;">$10 coupon in account, no minimum, valid to Mar 9, 2027.</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">7 · Wed Dec 9</div><div style="margin-top:4px;">Shipment email — USPS label created 7:45 AM.</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">8 · Wed Dec 9 evening</div><div style="margin-top:4px;">Order page still says Processing.</div></div>
-  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">9 · Sat Dec 12</div><div style="margin-top:4px;">Delivered — 14 days after ordering, two days ahead of the USPS estimate.</div></div>
-</div>
-
 ## The timeline
 
 | Date | What the order page showed | What I was actually told |
