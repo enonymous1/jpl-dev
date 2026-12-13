@@ -2946,3 +2946,17 @@ html {
 .vcard-main {
     padding: 20px 24px 24px;
 }
+
+/* Wrapper carried py-8/px padding from the card era, stacking with
+   main padding — AdminLTE content sits flush under the header. */
+@media (min-width: 801px) {
+    body.vcard-page > div {
+        padding: 0;
+        max-width: none;
+    }
+
+    .vcard-main {
+        padding: 16px 20px 20px;
+        margin-right: 0;
+    }
+}
