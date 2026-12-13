@@ -6,7 +6,7 @@
    theme_picker_btn_style / theme_picker_tooltip. #}
 <span class="theme-picker{% if theme_picker_tooltip %} vcard-tooltip-wrap{% endif %}">
     <button id="theme-toggle" type="button" class="{{ theme_picker_btn_class }}"{% if theme_picker_btn_style %} style="{{ theme_picker_btn_style }}"{% endif %} aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto"{% if theme_picker_tooltip %} aria-describedby="theme-tooltip"{% endif %}>
-        <i class="bi bi-sun theme-icon-light"></i><i class="bi bi-moon theme-icon-dark"></i><i class="bi bi-circle-half theme-icon-auto"></i>
+        <svg class="theme-icon-light" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5a623"/><g stroke="#f5a623" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/><line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/></g></svg><svg class="theme-icon-dark" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#7aa2f7"/></svg><svg class="theme-icon-auto" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#f5a623" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#7aa2f7"/></svg>
     </button>
     {% if theme_picker_tooltip %}<span class="vcard-tooltip vcard-tooltip--right" id="theme-tooltip" role="tooltip">Theme: Light / Dark / Auto</span>{% endif %}
     <span class="theme-menu" role="menu" aria-label="Theme" hidden>
