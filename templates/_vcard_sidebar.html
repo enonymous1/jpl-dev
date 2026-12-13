@@ -1,8 +1,5 @@
         <aside class="vcard-sidebar" id="vcard-sidebar">
             <div class="vcard-brand"><span class="vcard-brand-mark">JPL<span>/DEV</span></span><span class="vcard-brand-name">Justin P. Lyons</span></div>
-            <button type="button" id="sidebar-collapse" class="vcard-sidebar-collapse" aria-expanded="true" aria-controls="vcard-sidebar" aria-label="Collapse contact card" title="Collapse contact card">
-                <i class="bi bi-chevron-left" aria-hidden="true"></i>
-            </button>
             <div class="vcard-profile">
                 <img src="{{ url_for('static', filename=about.profile_image) }}"
                          alt="Profile photo of Justin P. Lyons"
@@ -24,8 +21,8 @@
                 <button type="button" id="vcard-modal-open" class="repo-btn" aria-haspopup="dialog" aria-controls="vcard-modal">
                     <i class="bi bi-person-vcard"></i> Save contact
                 </button>
-                <a href="/#cv" id="sidebar-cv" class="repo-btn">
-                    <i class="bi bi-file-earmark-text"></i> View CV
+                <a href="/#cv" id="sidebar-cv" class="repo-btn" title="View CV" aria-label="View CV">
+                    <i class="bi bi-file-earmark-text"></i><span class="vcard-action-label">View CV</span>
                 </a>
             </div>
             <div class="vcard-social" aria-label="Social links">

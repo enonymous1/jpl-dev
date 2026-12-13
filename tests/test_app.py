@@ -1015,7 +1015,7 @@ def test_interesting_links_accordion_first_section_open(client):
     assert html.count('class="links-accordion"') == 7
     assert html.count('class="links-accordion" open') == 1
     assert 'Development Tools &amp; References' in html
-    assert 'vcard.css?v=20261213-05' in html
+    assert 'vcard.css?v=20261213-06' in html
 
 
 def test_blog_tag_pills_are_links_on_homepage_and_post_pages(client):
@@ -1379,7 +1379,7 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert b'class="vcard-layout"' in home.data
     assert b'class="vcard-layout sidebar-collapsed"' not in home.data
     assert b'<aside class="vcard-sidebar" id="vcard-sidebar">' in home.data
-    assert b'id="sidebar-collapse"' in home.data
+    assert b'id="sidebar-hamburger"' in home.data
     assert b'id="sidebar-expand"' in home.data
     assert b'id="sidebar-cv"' in home.data
     assert b'aria-controls="vcard-sidebar"' in home.data
@@ -1387,11 +1387,11 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert b'js/sidebar.js' in home.data
     # The same shared sidebar (and toggle) renders on post and tag pages.
     post = client.get('/blog/interesting-links/')
-    assert b'id="sidebar-collapse"' in post.data
+    assert b'id="sidebar-hamburger"' in post.data
     assert b'id="sidebar-expand"' in post.data
     assert b'js/sidebar.js' in post.data
     tag = client.get('/blog/tag/gig-work/')
-    assert b'id="sidebar-collapse"' in tag.data
+    assert b'id="sidebar-hamburger"' in tag.data
     assert b'id="sidebar-expand"' in tag.data
     sidebar_js = client.get('/static/js/sidebar.js').data.decode()
     assert 'sidebar-collapsed' in sidebar_js

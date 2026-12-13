@@ -2753,3 +2753,37 @@ body.vcard-page {
     justify-content: center;
     text-align: center;
 }
+
+/* Main content is the page, not a card (2026-12-13). */
+.vcard-main {
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Collapsed rail keeps Save contact / View CV as icon buttons with
+   native title tooltips on hover. */
+@media (min-width: 801px) {
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-action-label {
+        display: none;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-sidebar-actions .repo-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+}
