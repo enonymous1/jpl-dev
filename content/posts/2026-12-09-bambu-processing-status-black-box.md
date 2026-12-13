@@ -13,6 +13,8 @@ Nine days later, on December 7, it still said "Processing." No shipping email, n
 
 The delay itself is not the story. Black Friday stockouts happen. The story is that "Processing" is a black box: one word that hides whether your order is being packed, waiting on a warehouse, or sitting on an item that does not exist in stock — and nobody tells you which.
 
+> **Final update, December 12, 2026:** The package arrived today, Saturday December 12 — two days ahead of USPS's Monday estimate, and 14 days after I ordered. The closing sequence: label created December 9, in USPS hands by December 11 (through Jersey City that morning, Richmond, Virginia that afternoon), delivered December 12. Once the carrier actually had it, delivery took about a day; the other 11 days were the black box. Which hotend was out of stock, and whether the in-stock one could have shipped separately, were never answered.
+>
 > **Update, December 12, 2026:** The ticket finally got a human reply late on December 11 — four days after I filed it, against Bambu's stated 24-hour response time. It confirmed the package is in transit (while calling the ship date "November 9th," three weeks before I ordered; the label was created December 9) and said $10 is the maximum discount they can provide. It never answered which hotend was out of stock, or whether the in-stock item could have shipped separately. Those two questions are still open, and at this point they are staying that way.
 >
 > **Update, December 9, 2026:** A shipment email arrived on December 9 — both hotends, one USPS tracking number, 11 days after I placed the order and two days after the chat and ticket. The $10 coupon also landed in my account that morning: no minimum purchase, valid through March 9, 2027. Nobody ever told me which hotend had been out of stock. And that evening, the order page still said "Processing" — see the end of the timeline.
@@ -37,6 +39,7 @@ This is not a sponsored post and there are no affiliate links here. The steps be
   <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">6 · Wed Dec 9</div><div style="margin-top:4px;">$10 coupon in account, no minimum, valid to Mar 9, 2027.</div></div>
   <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">7 · Wed Dec 9</div><div style="margin-top:4px;">Shipment email — USPS label created 7:45 AM.</div></div>
   <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">8 · Wed Dec 9 evening</div><div style="margin-top:4px;">Order page still says Processing.</div></div>
+  <div style="border:1px solid var(--border-color); border-radius:8px; padding:10px 12px; background:var(--bg-secondary);"><div style="font-size:12px; color:var(--text-secondary);">9 · Sat Dec 12</div><div style="margin-top:4px;">Delivered — 14 days after ordering, two days ahead of the USPS estimate.</div></div>
 </div>
 
 ## The timeline
@@ -53,6 +56,8 @@ This is not a sponsored post and there are no affiliate links here. The steps be
 | Wed Dec 9, late morning | Processing | Shipment email: both hotends, one USPS tracking number. Eleven days after ordering, eight business days in "Processing." |
 | Wed Dec 9, evening | Processing | The order page still says "Processing," with the Shipped step unchecked. Checking USPS manually: label created that morning in Bordentown, NJ, "USPS Awaiting Item" — the carrier did not have the package yet. |
 | Fri Dec 11, late evening | — | First human ticket reply, four days after filing (24 hours was the stated response time): package in transit, ship date given as "November 9th," $10 is the maximum discount. Which item was out of stock, and the split-ship question: still unanswered. |
+| Fri Dec 11 | — | USPS tracking, checked manually: departed Jersey City, NJ that morning, arrived at the Richmond, VA distribution center that afternoon. Expected delivery Monday Dec 14. |
+| Sat Dec 12 | — | Delivered, two days ahead of the USPS estimate. Fourteen days from order to door; about one of them was actual transit. |
 
 Read the middle rows again. For a full working week, the only information available to me was one word — "Processing" — and it was indistinguishable from an order that was about to ship. If I had not gone and asked, I would still not know there was a stock problem at all.
 
