@@ -3107,3 +3107,20 @@ html {
         align-items: center;
     }
 }
+
+/* Theme icon matched to hamburger size/baseline in header. */
+.vcard-topbar .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    line-height: 1;
+}
+
+.vcard-topbar .theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
