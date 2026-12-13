@@ -2527,3 +2527,53 @@ html[data-theme="dark"] .location-map iframe {
         display: block;
     }
 }
+
+/* AdminLTE-style fixed shell (2026-12-13, his pick): fixed header bar
+   with nav + theme anchored right, contact card in the collapsible
+   fixed sidebar (social links stay with the card), content scrolls
+   beneath. Shell only — same tabs, sections, and freeze. */
+body.vcard-page {
+    padding-top: 64px;
+}
+
+.vcard-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 50;
+    justify-content: flex-end;
+    align-items: center;
+    background: var(--bg-secondary);
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    padding: 0 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.vcard-sidebar,
+.vcard-sidebar-expand {
+    top: 84px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+@media (max-width: 800px) {
+    .vcard-topbar {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 0 12px;
+    }
+
+    .vcard-tabs {
+        flex-wrap: nowrap;
+    }
+
+    .vcard-sidebar {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
