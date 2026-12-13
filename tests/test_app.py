@@ -1015,7 +1015,7 @@ def test_interesting_links_accordion_first_section_open(client):
     assert html.count('class="links-accordion"') == 7
     assert html.count('class="links-accordion" open') == 1
     assert 'Development Tools &amp; References' in html
-    assert 'vcard.css?v=20261213-13' in html
+    assert 'vcard.css?v=20261213-14' in html
 
 
 def test_blog_tag_pills_are_links_on_homepage_and_post_pages(client):
