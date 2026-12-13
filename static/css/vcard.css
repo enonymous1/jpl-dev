@@ -2885,3 +2885,10 @@ body.vcard-page {
         cursor: pointer;
     }
 }
+
+/* No reserved scrollbar gutter on the page itself — it left a dead
+   strip on the right when no scrollbar was present. Inner scroll
+   containers keep their stable gutter. */
+html {
+    scrollbar-gutter: auto;
+}
