@@ -2741,3 +2741,15 @@ body.vcard-page {
     height: auto;
     padding: 6px;
 }
+
+/* Save contact / View CV: near-full-width stacked buttons. */
+.vcard-sidebar-actions {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.vcard-sidebar-actions .repo-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}

@@ -571,17 +571,6 @@ def test_blog_post_uses_vcard_shell_and_shared_sidebar(client):
     assert _sidebar_block(home.data) == _sidebar_block(post.data)
 
 
-def test_avatar_quips_script_is_external_and_shared(client):
-    script = client.get('/static/avatar-easter-egg.js')
-    assert script.status_code == 200
-    assert b'is-spinning' in script.data
-    home = client.get('/')
-    assert b'avatar-easter-egg.js' in home.data
-    # The quip lines live in the JS file now, not inline in the page.
-    assert b'Okay, you found the clicky photo.' not in home.data
-    post = client.get('/blog/interesting-links/')
-    assert b'avatar-easter-egg.js' in post.data
-
 
 def test_cv_tab_renders_profile_data(client):
     resp = client.get('/')
@@ -1027,7 +1016,7 @@ def test_interesting_links_accordion_first_section_open(client):
     assert html.count('class="links-accordion"') == 7
     assert html.count('class="links-accordion" open') == 1
     assert 'Development Tools &amp; References' in html
-    assert 'vcard.css?v=20261213-04' in html
+    assert 'vcard.css?v=20261213-05' in html
 
 
 def test_blog_tag_pills_are_links_on_homepage_and_post_pages(client):
@@ -1281,35 +1270,6 @@ def test_role_definition_modals_use_approved_wording(client):
         assert b'Directs an organization' in resp.data
 
 
-def test_avatar_easter_egg_quips_homepage_only(client):
-    resp = client.get('/')
-    assert b'id="avatar-easter-egg"' in resp.data
-    assert b'id="avatar-quip"' in resp.data
-    assert b'role="status"' in resp.data
-    # The quip lines live in the shared JS file, not inline in the page.
-    script = client.get('/static/avatar-easter-egg.js')
-    for line in (
-        b"Hey. That's me.",
-        b'Yep, still me.',
-        b'The projects are in the next tab over.',
-        b'Okay, you found the clicky photo.',
-        b'Alright, you win. Go poke a repo instead.',
-    ):
-        assert line in script.data
-    css = client.get('/static/css/vcard.css').data.decode()
-    assert '@keyframes avatar-spin' in css
-    assert '.vcard-bubble' in css
-    assert '.vcard-quip' not in css
-    assert 'prefers-reduced-motion' in css
-    # Hovering (or focusing) the photo greets; clicking still cycles.
-    assert b'Hello, World!' in script.data
-    assert b'mouseenter' in script.data
-    assert b'vcard-bubble-wrap' in resp.data
-    # Retro keeps its plain photo: the easter egg is shared by the
-    # homepage and the blog post pages only.
-    retro = client.get('/retro/')
-    assert b'avatar-easter-egg' not in retro.data
-
 
 def test_face_stretch_play_modal_is_gone(client):
     # The ten-rapid-clicks face-stretch egg and its play modal were
@@ -1322,12 +1282,7 @@ def test_face_stretch_play_modal_is_gone(client):
         assert b'avatar-play-modal' not in resp.data
         assert b'avatar-play-photo' not in resp.data
         assert b'Drag the photo to stretch it' not in resp.data
-        assert b'id="avatar-easter-egg"' in resp.data
-        assert b'id="avatar-quip"' in resp.data
-    script = client.get('/static/avatar-easter-egg.js').data
-    assert b'computeStretch' not in script
-    assert b'avatar-play-modal' not in script
-    assert b'RAPID_CLICKS' not in script
+        assert b'id="avatar-easter-egg"' not in resp.data
     css = client.get('/static/css/vcard.css').data.decode()
     assert '.avatar-play-photo' not in css
     assert '.avatar-play-card' not in css
