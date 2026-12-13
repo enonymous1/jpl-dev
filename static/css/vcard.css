@@ -2672,3 +2672,59 @@ body.vcard-page {
         margin-right: 20px;
     }
 }
+
+/* Brand row + hamburger (AdminLTE fixed-complete anatomy). */
+.vcard-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 4px 0 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vcard-brand-mark {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+}
+
+.vcard-brand-mark span {
+    color: var(--primary-color);
+}
+
+.vcard-brand-name {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.vcard-hamburger {
+    margin-right: auto;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+.vcard-hamburger:hover {
+    color: var(--text-color);
+    background: var(--accent-color-alpha);
+}
+
+@media (min-width: 801px) {
+    .vcard-layout.sidebar-collapsed .vcard-brand-name {
+        display: none;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-brand {
+        justify-content: center;
+        padding-bottom: 12px;
+    }
+
+    .vcard-layout.sidebar-collapsed .vcard-brand-mark {
+        font-size: 13px;
+    }
+}
