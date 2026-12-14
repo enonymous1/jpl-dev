@@ -64,6 +64,12 @@ the dev server is for iteration only). For debug mode:
 FLASK_ENV=development python app.py
 ```
 
+On Windows, `scripts/dev.ps1` does the venv + install + dev server in
+one step (`-Lan` also binds the LAN for phone preview, debugger off),
+VS Code F5 runs the same server via `.vscode/launch.json`, and
+`scripts/capture.ps1` saves dated desktop + mobile screenshots under
+`screenshots/compare/` for visual comparison over time.
+
 ### Refresh GitHub repo data
 
 ```bash
@@ -214,9 +220,9 @@ does not deploy.
   card, the tab bar wraps, and the modals fill the viewport. The
   desktop homepage above and the phone views below are the same page.
 
-| Mobile homepage — sidebar stacked above the card | Mobile vCard modal — toggles, preview, and download fill the screen |
+| Mobile homepage — top-nav header, contact content first | Mobile vCard modal — toggles, preview, and download fill the screen |
 | --- | --- |
-| ![Mobile homepage — sidebar stacked above the About card](screenshots/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, and Download vCard](screenshots/mobile-vcard.png) |
+| ![Mobile homepage — top-nav header, contact content first](screenshots/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, and Download vCard](screenshots/mobile-vcard.png) |
 - **Glossary and role definitions** — Every Tools & Tech pill and every
   role pill under the name opens a modal with a short definition; terms
   with an official source link out to it.
