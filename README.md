@@ -101,18 +101,11 @@ of publishing half-rendered. Each post freezes to `/blog/<slug>/`,
 appears in `sitemap.xml`, and is included in the RSS feed at `/feed.xml`.
 The Blog tab only renders when at least one post exists.
 
-### Build Tailwind CSS
+### Utility CSS
 
-CI rebuilds the Tailwind bundle before freezing, so the committed CSS is
-only a local-dev convenience. Rebuild it after changing template classes:
-
-```bash
-npx --yes tailwindcss@3.4.19 \
-  -c tailwind.config.js \
-  -i static/css/tailwind.input.css \
-  -o static/css/tailwind.css \
-  --minify
-```
+`static/css/utilities.css` is the former Tailwind output, now a
+committed static file (no build step). Add new utility classes by
+hand or use `vcard.css`.
 
 ### Generate the static site
 
@@ -322,7 +315,6 @@ in full: triggers, jobs, permissions, and every action they use.
 │   └── vendor/            # Vendored mermaid (lazy-loaded; see its README)
 ├── tests/                 # pytest smoke + unit tests
 ├── tests/js/              # node --test cases for the JS modules' pure helpers
-├── tailwind.config.js     # Tailwind content + theme configuration
 ├── pyproject.toml         # ruff + pytest configuration (no installable package)
 ├── requirements.txt       # Runtime dependencies (pinned)
 ├── requirements-dev.txt   # Dev dependencies (pytest, ruff)

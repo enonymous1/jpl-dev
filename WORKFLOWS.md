@@ -34,10 +34,7 @@ by every local freeze run.
      tests (`node --test tests/js/test_modules.test.js` on
      Node 24). Nothing builds or deploys unless this passes.
   2. `build` — Python 3.12, runtime requirements only (pytest and
-     ruff never enter the build). Regenerates the purged,
-     minified Tailwind CSS with the pinned CLI
-     (`tailwindcss@3.4.19`, the version that produced the
-     committed CSS), snapshots repo metadata to
+     ruff never enter the build). Snapshots repo metadata to
      `static/data/repos.json` via `scripts/fetch_repos.py`
      (on an API failure the script keeps the cached file and
      warns instead of failing the deploy), freezes the site into
