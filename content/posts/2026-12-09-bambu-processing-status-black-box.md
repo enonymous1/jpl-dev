@@ -19,6 +19,10 @@ The delay itself is not the story. Black Friday stockouts happen. The story is t
 >
 > **Update, December 9, 2026:** A shipment email arrived on December 9 — both hotends, one USPS tracking number, 11 days after I placed the order and two days after the chat and ticket. The $10 coupon also landed in my account that morning: no minimum purchase, valid through March 9, 2027. Nobody ever told me which hotend had been out of stock. And that evening, the order page still said "Processing" — see the end of the timeline.
 
+![The two delivered hotend boxes side by side: complete hotend assembly with hardened steel nozzle, 0.4mm (model FAH001-P) on the left and 0.6mm (model FAH005-P) on the right](/static/images/bambu-hotends/hotends-delivered.jpg)
+
+*Both hotends, correct sizes — 0.4mm (FAH001-P) and 0.6mm (FAH005-P), 14 days after ordering.*
+
 This is not a sponsored post and there are no affiliate links here. The steps below are the ones I used on December 7, 2026, for an order from Bambu Lab's US store. My order number, ticket number, email, and address are removed — the process is the story, not the account.
 
 ## TL;DR
