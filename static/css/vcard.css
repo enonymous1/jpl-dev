@@ -8,9 +8,7 @@
    content height changes (About is long, Contact is short), and without
    this the centered layout shifted sideways as the scrollbar appeared
    and disappeared, which read as the sidebar moving. */
-html {
-    scrollbar-gutter: stable;
-}
+html {}
 
 /* The real Contact-shift fix. base.css makes <body> a flex column app
    shell (height: 100vh, overflow: hidden, scrolling inside <main>).
@@ -221,14 +219,8 @@ body.vcard-page {
 }
 
 .vcard-main {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--vcard-radius);
-    padding: 64px 28px 28px;
     min-width: 0;
-    width: 100%;
     position: relative;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
     /* Keep the card from collapsing to a sliver on short tabs like
        Contact: height may still grow for About, but it never drops
        below this, so switching tabs does not yank the page around. */
@@ -488,18 +480,10 @@ body.vcard-page {
    pill styling lives on the wrapper; the nav inside is just the flex
    row of tabs. */
 .vcard-topbar {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 1;
     display: flex;
-    align-items: stretch;
     gap: 8px;
-    background: var(--bg-color);
-    border: 1px solid var(--border-color);
     border-top: none;
     border-right: none;
-    border-radius: 0 var(--vcard-radius) 0 var(--vcard-radius);
     /* Right padding insets the theme toggle from the card border:
        flush against it, the button's focus outline landed exactly
        on the border line. */
@@ -532,17 +516,10 @@ body.vcard-page {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 36px;
-    padding: 0;
-    background: none;
-    border: none;
-    border-left: 1px solid var(--border-color);
     color: var(--text-secondary);
     font-size: 15px;
     margin-left: 4px;
     cursor: pointer;
-    border-radius: 10px;
 }
 
 .vcard-theme-toggle:hover {
