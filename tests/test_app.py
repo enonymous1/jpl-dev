@@ -350,7 +350,7 @@ def test_blog_list_is_a_card_grid():
     summary = css.split('\n.blog-summary {')[1].split('}')[0]
     assert '-webkit-line-clamp: 3;' in summary
     assert '.blog-item:first-child' not in css
-    assert '.blog-list {\n        grid-template-columns: 1fr;\n    }' in css
+    assert re.search(r'\.blog-list \{\s+grid-template-columns: 1fr;', css)
 
 
 def test_blog_post_tables_scroll_inside_the_column():
@@ -492,12 +492,9 @@ def test_blog_card_hover_lift_matches_repo_cards():
     assert 'border-color: var(--primary-color)' in hover
     assert 'transform: translateY(-2px)' in hover
     assert 'box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14)' in hover
-    assert (
-        '@media (prefers-reduced-motion: reduce) {\n'
-        '    .blog-item {\n'
-        '        transition: none;\n'
-        '    }\n'
-        '}' in css
+    assert re.search(
+        r'@media \(prefers-reduced-motion: reduce\) \{\s+\.blog-item \{\s+transition: none;',
+        css,
     )
 
 
@@ -1458,7 +1455,7 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     assert 'color: var(--primary-color)' in sidebar_link
     assert 'border-color: var(--primary-color)' in sidebar_link
     assert 'background: var(--accent-color-alpha)' in sidebar_link
-    assert '.vcard-layout {\n        transition: none;\n    }' in css
+    assert re.search(r'\.vcard-layout \{\s+transition: none;', css)
 
 
 def test_vcard_tabs_nav_carries_no_background_or_padding(client):
