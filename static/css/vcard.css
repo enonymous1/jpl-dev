@@ -1,14 +1,4 @@
-/* vCard-style homepage layout, written for this site — not a copy of the
-   codewithsadee template. Sidebar + tabbed main card, using the site's
-   existing --bg-*, --text-*, and --border-* variables, so the clean site's
-   light/dark toggle themes this layout automatically with no second
-   palette to maintain. */
 
-/* Reserve scrollbar space always on this page: when switching tabs the
-   content height changes (About is long, Contact is short), and without
-   this the centered layout shifted sideways as the scrollbar appeared
-   and disappeared, which read as the sidebar moving. */
-html {}
 
 /* The real Contact-shift fix. base.css makes <body> a flex column app
    shell (height: 100vh, overflow: hidden, scrolling inside <main>).
@@ -43,9 +33,7 @@ body.vcard-page {
     gap: 20px;
     align-items: start;
     width: 100%;
-    /* Collapse/expand eases the column width (0.2s, the same beat as
-       the modal entrance) instead of snapping it. The collapsed
-       column is a fixed 58px so the two values interpolate; `auto`
+    `auto`
        would make the transition jump. */
     transition: grid-template-columns 0.2s ease;
 }
@@ -93,7 +81,9 @@ body.vcard-page {
 
 /* The expand rail: hidden (attribute) until the layout collapses.
    The [hidden] rule is explicit because Tailwind's preflight
-   [hidden]{display:none} loses to any vcard.css display rule. */
+   [hidden]{
+    display:none;
+} loses to any vcard.css display rule. */
 .vcard-sidebar-expand {
     flex-direction: column;
     align-items: center;
@@ -157,21 +147,21 @@ body.vcard-page {
 
 @keyframes avatar-spin {
     from {
-        transform: rotate(0deg);
-    }
+    transform: rotate(0deg);
+}
     to {
-        transform: rotate(360deg);
-    }
+    transform: rotate(360deg);
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
     .vcard-avatar-btn.is-spinning .vcard-avatar {
-        animation: none;
-    }
+    animation: none;
+}
 
     .vcard-bubble {
-        transition: none;
-    }
+    transition: none;
+}
 }
 
 /* Avatar play modal: the large photo stretches under a pointer drag
@@ -323,8 +313,8 @@ body.vcard-page {
 
 @media (prefers-reduced-motion: reduce) {
     .blog-tags-more .bi-chevron-down {
-        transition: none;
-    }
+    transition: none;
+}
 }
 
 .lang-dot {
@@ -495,7 +485,7 @@ body.vcard-page {
     flex-wrap: wrap;
     gap: 4px;
     margin: 0;
-    /* The pill's background and padding live on .vcard-topbar; the nav
+    the nav
        inside carries none of its own, so a page-level nav rule can
        never paint it again (base.css leaked --header-bg here before
        its rules were scoped to #main-navbar). */
@@ -556,13 +546,13 @@ body.vcard-page {
    8px. JS re-triggers the animation on every switch. */
 @keyframes vcard-section-in {
     from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
+    opacity: 0;
+    transform: translateY(8px);
+}
     to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    opacity: 1;
+    transform: translateY(0);
+}
 }
 
 .vcard-section-enter {
@@ -573,49 +563,49 @@ body.vcard-page {
    so the reduced-motion override must sit below it to take effect. */
 @media (prefers-reduced-motion: reduce) {
     .vcard-section-enter {
-        animation: none;
-    }
+    animation: none;
+}
 
     .vcard-layout {
-        transition: none;
-    }
+    transition: none;
+}
 }
 
 @media (max-width: 800px) {
     .vcard-layout {
-        grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1fr;
+}
 
     .vcard-sidebar {
-        /* Relative, not static: it keeps normal flow exactly like
+    /* Relative, not static: it keeps normal flow exactly like
            static, and it anchors the absolute collapse button — under
            static the button would fly to the page's top-right.
            top: auto (2026-12-03): the desktop rule's top: 20px is
            the sticky threshold, but under relative it is a real
            20px downward offset that ate the 20px grid gap exactly. */
         position: relative;
-        top: auto;
-    }
+    top: auto;
+}
 
     /* Collapsed on a phone, the rail becomes a full-width bar above
        the content instead of a narrow column beside it. The collapsed
        desktop rule is two classes, so this must repeat the selector
        (same specificity, later in the file) to win back one column. */
     .vcard-layout.sidebar-collapsed {
-        grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1fr;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-sidebar-expand {
-        flex-direction: row;
-        justify-content: flex-start;
-        width: 100%;
-        padding: 10px 14px;
-        position: static;
-    }
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 10px 14px;
+    position: static;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-sidebar-expand-label {
-        display: inline;
-    }
+    display: inline;
+}
 
     /* On mobile the card collapses upward, not leftward, so the
        chevrons rotate to match: collapse points up, expand points
@@ -623,12 +613,12 @@ body.vcard-page {
        the collapse button's top-right spot in the open card. */
     .vcard-sidebar-collapse .bi-chevron-left,
     .vcard-sidebar-expand .bi-chevron-right {
-        transform: rotate(90deg);
-    }
+    transform: rotate(90deg);
+}
 
     .vcard-layout.sidebar-collapsed .vcard-sidebar-expand .bi-chevron-right {
-        margin-left: auto;
-    }
+    margin-left: auto;
+}
 
     /* On narrow screens the anchored topbar would overlap content, so
        it becomes a normal bar above the sections instead. The nav
@@ -636,27 +626,27 @@ body.vcard-page {
        the whole row and stranding the toggle alone on a third row);
        the toggle stays top-right, its own height. */
     .vcard-topbar {
-        border: 1px solid var(--border-color);
-        border-radius: var(--vcard-radius);
-        margin-bottom: 20px;
-    }
+    border: 1px solid var(--border-color);
+    border-radius: var(--vcard-radius);
+    margin-bottom: 20px;
+}
 
     .vcard-tabs {
-        /* Basis 0 (not auto): with basis auto the nav's hypothetical
+    /* Basis 0 (not auto): with basis auto the nav's hypothetical
            size is its ~490px one-row width, so it takes a whole flex
            line alone and the toggle wraps to its own row. Basis 0 lets
            both share line 1, the nav growing to fill what is left. */
         flex: 1 1 0;
-        min-width: 0;
-    }
+    min-width: 0;
+}
 
     .vcard-topbar .vcard-tooltip-wrap {
-        align-self: flex-start;
-    }
+    align-self: flex-start;
+}
 
     .vcard-main {
-        min-height: 0;
-    }
+    min-height: 0;
+}
 }
 
 /* ── Project preview modal ───────────────────────────────────────────── */
@@ -731,13 +721,13 @@ body.repo-modal-open {
    attribute is removed, so it replays on every open. */
 @keyframes modal-in {
     from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.98);
-    }
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+}
     to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
 }
 
 .repo-modal-card {
@@ -764,8 +754,8 @@ body.repo-modal-open {
    so the reduced-motion override must sit below it to take effect. */
 @media (prefers-reduced-motion: reduce) {
     .repo-modal-card {
-        animation: none;
-    }
+    animation: none;
+}
 }
 
 /* The repo preview is the only modal that renders README tables, so
@@ -1062,8 +1052,8 @@ body.repo-modal-open {
    switched off with the rest of the motion. */
 @media (prefers-reduced-motion: reduce) {
     .blog-item {
-        transition: none;
-    }
+    transition: none;
+}
 }
 
 /* Blog cards collapse to one column on narrow screens. This block
@@ -1071,8 +1061,8 @@ body.repo-modal-open {
    later rule wins when the query matches. */
 @media (max-width: 800px) {
     .blog-list {
-        grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1fr;
+}
 }
 
 .blog-item-title {
@@ -1404,25 +1394,60 @@ body.repo-modal-open {
     overflow-wrap: anywhere;
 }
 
-.repo-modal-readme h3 { font-size: 20px; margin: 20px 0 8px; }
-.repo-modal-readme h4 { font-size: 17px; margin: 18px 0 6px; }
-.repo-modal-readme h5 { font-size: 15px; margin: 16px 0 6px; }
-.repo-modal-readme p { margin: 0 0 10px; }
+.repo-modal-readme h3 {
+    font-size: 20px;
+    margin: 20px 0 8px;
+}
+.repo-modal-readme h4 {
+    font-size: 17px;
+    margin: 18px 0 6px;
+}
+.repo-modal-readme h5 {
+    font-size: 15px;
+    margin: 16px 0 6px;
+}
+.repo-modal-readme p {
+    margin: 0 0 10px;
+}
 .repo-modal-readme ul,
-.repo-modal-readme ol { margin: 0 0 12px; padding-left: 22px; }
-.repo-modal-readme li { margin-bottom: 4px; }
-.repo-modal-readme a { color: var(--primary-color); }
+.repo-modal-readme ol {
+    margin: 0 0 12px;
+    padding-left: 22px;
+}
+.repo-modal-readme li {
+    margin-bottom: 4px;
+}
+.repo-modal-readme a {
+    color: var(--primary-color);
+}
 /* Inline-block, not the preflight's block: badge rows in a README are
    one paragraph of images and must flow side by side like GitHub.
    A wide screenshot still takes its paragraph's full width. */
-.repo-modal-readme img { display: inline-block; max-width: 100%; height: auto; border-radius: 8px; }
+.repo-modal-readme img {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
 /* Mermaid diagram placeholder: the source <pre> shows until the
    vendored library swaps in the SVG (repo-modal.js), and stays as the
    fallback if that fails. */
-.repo-modal-mermaid { margin: 0 0 14px; overflow-x: auto; }
-.repo-modal-mermaid pre { margin: 0; }
-.repo-modal-mermaid svg { max-width: 100%; height: auto; }
-.repo-modal-readme hr { border: none; border-top: 1px solid var(--border-color); margin: 18px 0; }
+.repo-modal-mermaid {
+    margin: 0 0 14px;
+    overflow-x: auto;
+}
+.repo-modal-mermaid pre {
+    margin: 0;
+}
+.repo-modal-mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+.repo-modal-readme hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 18px 0;
+}
 .repo-modal-readme blockquote {
     border-left: 3px solid var(--primary-color);
     padding-left: 12px;
@@ -1448,28 +1473,45 @@ body.repo-modal-open {
     padding: 0;
     font-size: 13px;
 }
-.repo-modal-table { overflow-x: auto; margin: 0 0 14px; }
-.repo-modal-readme table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.repo-modal-table {
+    overflow-x: auto;
+    margin: 0 0 14px;
+}
+.repo-modal-readme table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
 /* Cells break a word only when the token cannot fit on its own line:
    the container's `overflow-wrap: anywhere` split ordinary words
    mid-word ("Backend" -> "Backe nd") once a table was squeezed. */
 .repo-modal-readme td,
-.repo-modal-readme th { overflow-wrap: break-word; }
+.repo-modal-readme th {
+    overflow-wrap: break-word;
+}
 .repo-modal-readme th,
-.repo-modal-readme td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
-.repo-modal-readme th { font-weight: 700; }
+.repo-modal-readme td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+.repo-modal-readme th {
+    font-weight: 700;
+}
 .repo-modal-loading,
-.repo-modal-empty { color: var(--text-secondary); }
+.repo-modal-empty {
+    color: var(--text-secondary);
+}
 
 @media (max-width: 640px) {
     .repo-modal-card {
-        padding: 20px;
-        max-height: calc(100dvh - 24px);
-    }
+    padding: 20px;
+    max-height: calc(100dvh - 24px);
+}
 
     .repo-modal {
-        padding: 12px;
-    }
+    padding: 12px;
+}
 }
 
 /* ── Sidebar: 'My' Space tooltip + social icon row ────────────────────── */
@@ -1747,8 +1789,8 @@ html[data-theme="dark"] .location-map iframe {
 
 @media (prefers-reduced-motion: reduce) {
     .location-track {
-        transition: none;
-    }
+    transition: none;
+}
 }
 
 .contact-form-heading {
@@ -1869,8 +1911,8 @@ html[data-theme="dark"] .location-map iframe {
 
 @media (max-width: 640px) {
     .contact-form-row {
-        grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1fr;
+}
 }
 
 /* Resume tab: plain, readable, print-friendly. */
@@ -1930,30 +1972,30 @@ html[data-theme="dark"] .location-map iframe {
     .vcard-topbar,
     .blog-subnav,
     .resume-print-btn {
-        display: none !important;
-    }
+    display: none !important;
+}
 
     body.vcard-page {
-        background: #ffffff;
-    }
+    background: #ffffff;
+}
 
     .vcard-layout {
-        display: block;
-    }
+    display: block;
+}
 
     .vcard-main {
-        background: #ffffff;
-        color: #111111;
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        min-height: 0;
-    }
+    background: #ffffff;
+    color: #111111;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    min-height: 0;
+}
 
     .vcard-main a {
-        color: #111111;
-        text-decoration: none;
-    }
+    color: #111111;
+    text-decoration: none;
+}
 }
 
 /* What I Build cards: the four list items as a 2x2 grid of cards,
@@ -2017,8 +2059,8 @@ html[data-theme="dark"] .location-map iframe {
 
 @media (max-width: 640px) {
     .build-cards {
-        grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1fr;
+}
 }
 
 /* Services cards: the action button anchors to the bottom-right
@@ -2060,12 +2102,12 @@ html[data-theme="dark"] .location-map iframe {
 
 @media (prefers-reduced-motion: reduce) {
     #vcard-services .build-card[data-service-card] {
-        transition: none;
-    }
+    transition: none;
+}
 
     #vcard-services .build-card[data-service-card]:hover {
-        transform: none;
-    }
+    transform: none;
+}
 }
 
 .service-modal-kicker {
@@ -2152,12 +2194,12 @@ html[data-theme="dark"] .location-map iframe {
 
 @media (max-width: 640px) {
     .service-demo {
-        flex-direction: column;
-    }
+    flex-direction: column;
+}
 
     .service-demo-thumb {
-        width: 100%;
-    }
+    width: 100%;
+}
 }
 
 /* Search + sort controls, above the filter chips. The Blog tab reuses
@@ -2243,7 +2285,6 @@ html[data-theme="dark"] .location-map iframe {
 .latin-quip {
     display: block;
     width: 100%;
-    min-height: 42px;
     min-height: 2lh;
     padding: 0;
     border: none;
@@ -2264,14 +2305,18 @@ html[data-theme="dark"] .location-map iframe {
 }
 
 @keyframes latin-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+    opacity: 0;
+}
+    to {
+    opacity: 1;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
     .latin-quip.latin-in {
-        animation: none;
-    }
+    animation: none;
+}
 }
 
 /* Project card thumbnails: full-bleed at the top of the card, 16:9,
@@ -2369,14 +2414,14 @@ html[data-theme="dark"] .location-map iframe {
 
 @media (prefers-reduced-motion: reduce) {
     .blog-post-body .links-accordion summary::after {
-        transition: none;
-    }
+    transition: none;
+}
 }
 
 @media print {
     .blog-post-body .links-accordion:not([open]) > *:not(summary) {
-        display: block;
-    }
+    display: block;
+}
 }
 
 /* AdminLTE-style fixed shell (2026-12-13, his pick): fixed header bar
@@ -2414,17 +2459,17 @@ body.vcard-page {
 
 @media (max-width: 800px) {
     .vcard-topbar {
-        overflow-x: auto;
-    }
+    overflow-x: auto;
+}
 
     .vcard-tabs {
-        flex-wrap: nowrap;
-    }
+    flex-wrap: nowrap;
+}
 
     .vcard-sidebar {
-        max-height: none;
-        overflow-y: visible;
-    }
+    max-height: none;
+    overflow-y: visible;
+}
 }
 
 /* AdminLTE fixed-complete shell, properly (2026-12-13): full-height
@@ -2434,52 +2479,52 @@ body.vcard-page {
    driven by the existing .sidebar-collapsed class via :has(). */
 @media (min-width: 801px) {
     body.vcard-page {
-        padding-top: 0;
-    }
+    padding-top: 0;
+}
 
     .vcard-layout {
-        display: block;
-    }
+    display: block;
+}
 
     .vcard-sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 300px;
-        max-height: none;
-        border: none;
-        border-right: 1px solid var(--border-color);
-        border-radius: 0;
-        z-index: 60;
-        transition: width 0.2s ease;
-    }
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    max-height: none;
+    border: none;
+    border-right: 1px solid var(--border-color);
+    border-radius: 0;
+    z-index: 60;
+    transition: width 0.2s ease;
+}
 
     .vcard-topbar {
-        left: 300px;
-        transition: left 0.2s ease;
-    }
+    left: 300px;
+    transition: left 0.2s ease;
+}
 
     .vcard-main {
-        margin-left: 300px;
-        margin-top: 64px;
-        transition: margin-left 0.2s ease;
-    }
+    margin-left: 300px;
+    margin-top: 64px;
+    transition: margin-left 0.2s ease;
+}
 
     /* Collapsed: icon rail. Contact card condenses to avatar + socials. */
     .vcard-layout.sidebar-collapsed .vcard-sidebar {
-        display: block;
-        width: 64px;
-        padding: 16px 8px;
-    }
+    display: block;
+    width: 64px;
+    padding: 16px 8px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-topbar {
-        left: 64px;
-    }
+    left: 64px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-main {
-        margin-left: 64px;
-    }
+    margin-left: 64px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-profile h2,
     .vcard-layout.sidebar-collapsed .vcard-badges,
@@ -2487,37 +2532,36 @@ body.vcard-page {
     .vcard-layout.sidebar-collapsed .vcard-contact,
     .vcard-layout.sidebar-collapsed .vcard-sidebar-actions,
     .vcard-layout.sidebar-collapsed .vcard-bubble-wrap {
-        display: none;
-    }
+    display: none;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-avatar {
-        width: 44px;
-        height: 44px;
-    }
+    width: 44px;
+    height: 44px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-social {
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        margin-top: 16px;
-    }
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-sidebar-expand {
-        display: none;
-    }
+    display: none;
+}
 }
 
 @media (min-width: 801px) {
     .vcard-layout.sidebar-collapsed .vcard-sidebar-collapse {
-        position: static;
-        display: flex;
-        margin: 0 auto 12px;
-        transform: rotate(180deg);
-    }
+    position: static;
+    display: flex;
+    margin: 0 auto 12px;
+    transform: rotate(180deg);
+}
 }
 
 @media (min-width: 801px) {
-    .vcard-main {}
 }
 
 /* Brand row + hamburger (AdminLTE fixed-complete anatomy). */
@@ -2563,17 +2607,17 @@ body.vcard-page {
 
 @media (min-width: 801px) {
     .vcard-layout.sidebar-collapsed .vcard-brand-name {
-        display: none;
-    }
+    display: none;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-brand {
-        justify-content: center;
-        padding-bottom: 12px;
-    }
+    justify-content: center;
+    padding-bottom: 12px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-brand-mark {
-        font-size: 13px;
-    }
+    font-size: 13px;
+}
 }
 
 /* Theme toggle is a bare colorized icon on the navbar — no button
@@ -2613,26 +2657,26 @@ body.vcard-page {
    native title tooltips on hover. */
 @media (min-width: 801px) {
     .vcard-layout.sidebar-collapsed .vcard-sidebar-actions {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        margin-top: 16px;
-    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-action-label {
-        display: none;
-    }
+    display: none;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-sidebar-actions .repo-btn {
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-    }
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
 }
 
 /* Fixed footer bar (AdminLTE fixed-complete): frozen bottom, offset
@@ -2676,12 +2720,12 @@ body.vcard-page {
 
 @media (min-width: 801px) {
     .vcard-footer {
-        left: 300px;
-    }
+    left: 300px;
+}
 
     body:has(.vcard-layout.sidebar-collapsed) .vcard-footer {
-        left: 64px;
-    }
+    left: 64px;
+}
 }
 
 /* Rail/top-gap/animation fixes (2026-12-13): main top padding was
@@ -2694,12 +2738,12 @@ body.vcard-page {
 
 @media (min-width: 801px) {
     .vcard-sidebar > * {
-        min-width: 260px;
-    }
+    min-width: 260px;
+}
 
     .vcard-layout.sidebar-collapsed .vcard-sidebar > * {
-        min-width: 0;
-    }
+    min-width: 0;
+}
 }
 
 /* Skills in the sidebar (2026-12-13): fills the rail below the
@@ -2717,8 +2761,8 @@ body.vcard-page {
 
 @media (min-width: 801px) {
     .vcard-layout.sidebar-collapsed .vcard-skills {
-        display: none;
-    }
+    display: none;
+}
 }
 
 /* Right-edge clipping fix: main was width:100% plus a 300px left
@@ -2729,8 +2773,8 @@ body.vcard-page {
 
 @media (min-width: 801px) {
     .vcard-layout.sidebar-collapsed .vcard-avatar {
-        cursor: pointer;
-    }
+    cursor: pointer;
+}
 }
 
 /* No reserved scrollbar gutter on the page itself — it left a dead
@@ -2798,50 +2842,48 @@ html {
    main padding — AdminLTE content sits flush under the header. */
 @media (min-width: 801px) {
     body.vcard-page > div {
-        padding: 0;
-        max-width: none;
-    }
+    padding: 0;
+    max-width: none;
+}
 
     .vcard-main {
-        padding: 16px 20px 20px;
-        margin-right: 0;
-    }
+    padding: 16px 20px 20px;
+    margin-right: 0;
+}
 }
 
 /* Mobile shell fix: header wraps above stacked sidebar, no overlap,
    footer flows at page end instead of covering content. */
 @media (max-width: 800px) {
     body.vcard-page {
-        padding-bottom: 0;
-    }
+    padding-bottom: 0;
+}
 
     .vcard-topbar {
-        min-height: 52px;
-        row-gap: 0;
-    }
+    min-height: 52px;
+    row-gap: 0;
+}
 
     .vcard-sidebar {
-        position: static;
-        width: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-    }
+    position: static;
+    width: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+}
 
     .vcard-main {
-        margin-left: 0;
-        margin-top: 0;
-        padding: 16px;
-    }
+    margin-left: 0;
+    margin-top: 0;
+    padding: 16px;
+}
 
     .vcard-footer {
-        position: static;
-        left: 0;
-        height: auto;
-        padding: 12px 16px;
-        flex-wrap: wrap;
-    }
-
-    .vcard-hamburger {}
+    position: static;
+    left: 0;
+    height: auto;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+}
 }
 
 /* Mobile top-nav (AdminLTE): brand top-left, hamburger right opens
@@ -2852,98 +2894,98 @@ html {
 
 @media (max-width: 800px) {
     .vcard-topbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 56px;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-        padding: 0 16px;
-    }
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 56px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 0 16px;
+}
 
     body.vcard-page {
-        padding-top: 56px;
-    }
+    padding-top: 56px;
+}
 
     .vcard-mobile-brand {
-        display: inline;
-        font-weight: 700;
-        color: var(--text-color);
-        text-decoration: none;
-        margin-right: auto;
-    }
+    display: inline;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    margin-right: auto;
+}
 
     .vcard-mobile-brand span {
-        color: var(--primary-color);
-    }
+    color: var(--primary-color);
+}
 
     .vcard-hamburger {
-        display: inline-flex;
-        margin-right: 0;
-        order: 3;
-    }
+    display: inline-flex;
+    margin-right: 0;
+    order: 3;
+}
 
     .vcard-tabs {
-        display: none;
-        position: fixed;
-        top: 56px;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        background: var(--bg-secondary);
-        border-bottom: 1px solid var(--border-color);
-        padding: 8px 16px 16px;
-        z-index: 49;
-    }
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 16px 16px;
+    z-index: 49;
+}
 
     .vcard-layout.mobile-nav-open .vcard-tabs {
-        display: flex;
-    }
+    display: flex;
+}
 
     .vcard-tabs button,
     .vcard-tabs a {
-        text-align: left;
-        padding: 12px 8px;
-        font-size: 17px;
-    }
+    text-align: left;
+    padding: 12px 8px;
+    font-size: 17px;
+}
 }
 
 @media (max-width: 800px) {
     .vcard-brand {
-        display: none;
-    }
+    display: none;
+}
 }
 
 /* Mobile flush: no card — content fills the viewport like desktop. */
 @media (max-width: 800px) {
     body.vcard-page > div {
-        padding: 0;
-        max-width: none;
-    }
+    padding: 0;
+    max-width: none;
+}
 
     .vcard-layout {
-        margin: 0;
-    }
+    margin: 0;
+}
 
     .vcard-sidebar {
-        background: transparent;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-        padding: 16px;
-    }
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 16px;
+}
 
     .vcard-topbar {
-        overflow: visible;
-        align-items: center;
-    }
+    overflow: visible;
+    align-items: center;
+}
 
     .vcard-topbar .theme-picker {
-        margin-left: auto;
-        display: flex;
-        align-items: center;
-    }
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
 }
 
 /* Theme icon matched to hamburger size/baseline in header. */
@@ -2975,27 +3017,27 @@ html {
 
 @media (max-width: 800px) {
     .vcard-topbar {
-        margin-left: 0;
-    }
+    margin-left: 0;
+}
 }
 
 @media (max-width: 800px) {
     .vcard-topbar {
-        background: var(--bg-secondary);
-        border-bottom: 1px solid var(--border-color);
-    }
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
 }
 
 @media (max-width: 800px) {
     html,
     body {
-        scrollbar-gutter: auto;
-    }
+    scrollbar-gutter: auto;
+}
 
     .vcard-topbar {
-        right: 0;
-        width: 100vw;
-    }
+    right: 0;
+    width: 100vw;
+}
 }
 
 /* Skills collapsible: summary looks like the old heading; on mobile
