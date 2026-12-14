@@ -93,35 +93,6 @@ body.vcard-page {
     display: none;
 }
 
-.vcard-sidebar-collapse {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    background: none;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    color: var(--text-secondary);
-    cursor: pointer;
-}
-
-.vcard-sidebar-collapse:hover {
-    color: var(--primary-color);
-    border-color: var(--border-color);
-    background: var(--accent-color-alpha);
-}
-
-.vcard-sidebar-collapse:focus-visible,
-.vcard-sidebar-expand:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-}
-
 /* The expand rail: hidden (attribute) until the layout collapses.
    The [hidden] rule is explicit because Tailwind's preflight
    [hidden]{display:none} loses to any vcard.css display rule. */
@@ -186,29 +157,6 @@ body.vcard-page {
     font-size: 20px;
 }
 
-/* Avatar easter egg: the photo is a button, so the quips work from a
-   keyboard too (Enter/Space). The spin is skipped under
-   prefers-reduced-motion; the quip line still shows. */
-.vcard-avatar-btn {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 6px;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    border-radius: var(--vcard-radius);
-}
-
-.vcard-avatar-btn:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 3px;
-}
-
-.vcard-avatar-btn .vcard-avatar {
-    margin: 0;
-}
-
 @keyframes avatar-spin {
     from {
         transform: rotate(0deg);
@@ -216,65 +164,6 @@ body.vcard-page {
     to {
         transform: rotate(360deg);
     }
-}
-
-.vcard-avatar-btn.is-spinning .vcard-avatar {
-    animation: avatar-spin 0.6s ease;
-}
-
-/* Avatar easter egg bubble: the quip appears in a speech bubble
-   below the photo, tail pointing up at it, instead of a plain
-   caption line. The wrapper reserves the slot, so the bubble
-   appearing never shifts the name, badges, or anything below it.
-   The bubble itself is the live region (role="status" in the
-   markup), so screen readers announce each quip. */
-.vcard-bubble-wrap {
-    min-height: 64px;
-    margin: 0 0 6px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    text-align: center;
-}
-
-.vcard-bubble {
-    position: relative;
-    display: inline-block;
-    max-width: 240px;
-    margin: 9px 0 0;
-    padding: 8px 12px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    font-size: 13px;
-    line-height: 1.4;
-    color: var(--text-color);
-    opacity: 0;
-    transition: opacity 0.15s ease;
-}
-
-/* Tail pointing up at the photo: outer triangle in the border
-   color, inner triangle in the bubble color, 1px lower. */
-.vcard-bubble::before,
-.vcard-bubble::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 8px solid transparent;
-    border-bottom-color: var(--border-color);
-    bottom: 100%;
-}
-
-.vcard-bubble::after {
-    border-width: 7px;
-    border-bottom-color: var(--card-bg);
-    bottom: calc(100% - 1px);
-}
-
-.vcard-bubble.is-visible {
-    opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1061,19 +950,6 @@ body.repo-modal-open {
 .repo-modal-action:hover {
     border-color: var(--text-secondary);
 }
-
-/* Glossary modal "See it in use" row: label over the tab buttons
-   (Projects/Websites/Videos/Services with live counts). The buttons
-   reuse .repo-modal-action; the last actions row needs no bottom
-   margin inside the modal card. */
-.glossary-related-label {
-    margin: 4px 0 8px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-}
 #glossary-related .repo-modal-actions {
     margin-bottom: 4px;
 }
@@ -1849,10 +1725,6 @@ html[data-theme="dark"] .location-map iframe {
     transition: transform 0.3s ease;
 }
 
-.location-track.no-transition {
-    transition: none;
-}
-
 .location-slide {
     flex: 0 0 100%;
     min-width: 0;
@@ -2406,10 +2278,6 @@ html[data-theme="dark"] .location-map iframe {
 .latin-quip:focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
-}
-
-.latin-quip.latin-in {
-    animation: latin-in 0.15s ease;
 }
 
 @keyframes latin-in {
