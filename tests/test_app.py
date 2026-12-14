@@ -353,6 +353,23 @@ def test_blog_list_is_a_card_grid():
     assert '.blog-list {\n        grid-template-columns: 1fr;\n    }' in css
 
 
+def test_blog_post_tables_scroll_inside_the_column():
+    """Wide post tables scroll in place instead of widening the page.
+
+    Measured 2026-12-14 on a Pixel 7 viewport: the client-side-claim
+    post's scanner table pushed the page 77px sideways and the
+    GoatCounter pricing table 254px, because .blog-post-body table
+    had no overflow rule.
+    """
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text(
+        encoding='utf-8'
+    )
+    table = css.split('\n.blog-post-body table {')[1].split('}')[0]
+    assert 'display: block;' in table
+    assert 'overflow-x: auto;' in table
+    assert 'max-width: 100%;' in table
+
+
 def test_blog_rss_feed_opens_in_new_tab(client):
     """The RSS link opens in a new tab: the feed renders as a bare
     XML tree with no site navigation, so it is a no-path-back link."""
@@ -965,7 +982,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">23</span>' in html
+    assert '>All <span class="lang-count">24</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Single-post tags start hidden behind the More tags toggle;
@@ -999,7 +1016,7 @@ def test_blog_board_index_lists_every_post(client):
     resp = client.get('/blog/')
     assert resp.status_code == 200
     html = resp.data.decode()
-    assert html.count('class="reader-note"') == 23
+    assert html.count('class="reader-note"') == 24
     assert 'The Blog' in html
     assert '113 links' in html  # card snippet renders
     home = client.get('/').data.decode()

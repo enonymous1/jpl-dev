@@ -1398,6 +1398,15 @@ body.repo-modal-open {
 .blog-post-body table {
     border-collapse: collapse;
     margin: 0 0 14px;
+    /* Wide tables scroll inside the post column instead of widening
+       the page on mobile (measured 2026-12-14: the scanner table
+       pushed a Pixel 7 viewport 77px sideways, the GoatCounter
+       pricing table 254px). */
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
 }
 
 .blog-post-body th,
