@@ -164,6 +164,25 @@ def _vcard_lines():
     ]
 
 
+_ASSET_HASHES = {}
+
+
+def asset_url(filename):
+    """Static URL with a content-hash cache-bust (?v=<sha256[:8]>).
+
+    Replaces hand-bumped version strings: the URL changes exactly when
+    the file does, so a missed manual bump can no longer ship stale
+    CSS/JS to returning visitors.
+    """
+    import hashlib
+    from pathlib import Path
+
+    if filename not in _ASSET_HASHES:
+        path = Path(__file__).parent / 'static' / filename
+        _ASSET_HASHES[filename] = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+    return f'/static/{filename}?v={_ASSET_HASHES[filename]}'
+
+
 def _site_context():
     """Site identity values every template renders from (see config/site.py)."""
     return {
@@ -185,6 +204,7 @@ def create_app():
     import-time global state.
     """
     application = Flask(__name__)
+    application.jinja_env.globals['asset_url'] = asset_url
 
     # Configure Flask-Frozen for static site generation
     application.config['FREEZER_DESTINATION'] = 'docs'

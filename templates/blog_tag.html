@@ -26,9 +26,9 @@
     <link href="{{ url_for('static', filename='vendor/poppins/poppins.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=20261128-02">
+    <link rel="stylesheet" href="{{ asset_url('css/base.css') }}">
     <link rel="alternate" type="application/rss+xml" title="Justin P. Lyons — Blog" href="{{ url_for('feed') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/vcard.css') }}?v=20261213-27">
+    <link rel="stylesheet" href="{{ asset_url('css/vcard.css') }}">
     <script>
         (function() {
             try {
@@ -94,16 +94,16 @@
     </div>
 </div>
 <script src="{{ url_for('static', filename='global-theme.js') }}"></script>
-<script src="{{ url_for('static', filename='js/sidebar.js') }}?v=20261213-02"></script>
-<script src="{{ url_for('static', filename='js/exit-dialog.js') }}?v=20261213-01"></script>
+<script src="{{ asset_url('js/sidebar.js') }}"></script>
+<script src="{{ asset_url('js/exit-dialog.js') }}"></script>
 <script>
 window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_definitions | tojson }}, services: {{ service_demos | tojson }}};
 </script>
 <script src="{{ url_for('static', filename='glossary-modal.js') }}"></script>
-<script src="{{ url_for('static', filename='location-modal.js') }}?v=20261101-01"></script>
-<script src="{{ url_for('static', filename='pokemon-modal.js') }}?v=20261121-01"></script>
-<script src="{{ url_for('static', filename='vcard-modal.js') }}?v=20261128-01"></script>
-<script src="{{ url_for('static', filename='myspace-modal.js') }}?v=20261128-01"></script>
+<script src="{{ asset_url('location-modal.js') }}"></script>
+<script src="{{ asset_url('pokemon-modal.js') }}"></script>
+<script src="{{ asset_url('vcard-modal.js') }}"></script>
+<script src="{{ asset_url('myspace-modal.js') }}"></script>
 {% include "_analytics.html" %}
 {% include "_vcard_footer.html" %}
 </body>

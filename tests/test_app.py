@@ -1,5 +1,6 @@
 """Smoke tests for the portfolio app: every route renders, 404s are handled."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -978,7 +979,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert 'data-blog-date="2026-11-25"' in html
     assert 'data-blog-pinned="true"' in html
     assert 'id="blog-no-results"' in html
-    assert 'js/blog.js?v=20261211-01' in html
+    assert re.search(r'js/blog\.js\?v=[0-9a-f]{8}', html)  # content-hash bust
 
 
 def test_seo_privacy_quick_wins(client):
@@ -1015,7 +1016,7 @@ def test_interesting_links_accordion_first_section_open(client):
     assert html.count('class="links-accordion"') == 7
     assert html.count('class="links-accordion" open') == 1
     assert 'Development Tools &amp; References' in html
-    assert 'vcard.css?v=20261213-27' in html
+    assert re.search(r'vcard\.css\?v=[0-9a-f]{8}', html)  # content-hash bust
 
 
 def test_blog_tag_pills_are_links_on_homepage_and_post_pages(client):

@@ -3160,3 +3160,13 @@ html {
         width: 100vw;
     }
 }
+
+/* Skills collapsible: summary looks like the old heading; on mobile
+   JS closes it by default so About is not two screens down. */
+.vcard-skills > summary {
+    cursor: pointer;
+    list-style: none;
+}
+.vcard-skills > summary::-webkit-details-marker {
+    display: none;
+}

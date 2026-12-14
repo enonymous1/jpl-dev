@@ -85,6 +85,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
             setSidebarCollapsed(false);
         }
     });
+    // Mobile: Skills start collapsed.
+    if (!isDesktop()) document.querySelector('.vcard-skills')?.removeAttribute('open');
     // Mobile: choosing a section closes the nav menu.
     document.querySelectorAll('[data-vcard-tab]').forEach((tab) => {
         tab.addEventListener('click', () => {

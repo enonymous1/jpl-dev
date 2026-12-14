@@ -59,6 +59,11 @@ if (typeof document !== 'undefined') {
         const hash = (window.location.hash || '').replace('#', '');
         if (VCARD_TABS.includes(hash)) activateVcardTab(hash);
     })();
+    // Back/forward and manual hash edits switch tabs too.
+    window.addEventListener('hashchange', () => {
+        const hash = (window.location.hash || '').replace('#', '');
+        if (VCARD_TABS.includes(hash)) activateVcardTab(hash);
+    });
 }
 
 if (typeof module !== 'undefined' && module.exports) {
