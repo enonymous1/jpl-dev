@@ -843,7 +843,7 @@ def test_about_build_cards_and_tool_labels(client):
     # 2026-10-30 against the live repos), not the category.
     assert b'repetitive data work' in resp.data
     assert b'photo-scan stitching wizard' in resp.data
-    assert b'voxel world you walk through' in resp.data
+    assert b'carrier-bill analyzer' in resp.data
     assert b'recorded to Parquet' in resp.data
     assert b'deduped, queryable datasets' in resp.data
     assert b'client-side billing analyzer' in resp.data
