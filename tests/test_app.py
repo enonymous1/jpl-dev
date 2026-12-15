@@ -846,7 +846,7 @@ def test_about_build_cards_and_tool_labels(client):
     assert b'carrier-bill analyzer' in resp.data
     assert b'recorded to Parquet' in resp.data
     assert b'deduped, queryable datasets' in resp.data
-    assert b'client-side billing analyzer' in resp.data
+    assert b'EXIF scrubber' in resp.data
     # Tool-group labels are larger and full-strength text color.
     assert b'font-size:0.85rem;color:var(--text-color)' in resp.data
 
