@@ -340,23 +340,23 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'https://developer.apple.com/swift/',
     ),
     'Compose': GlossaryEntry(
-        'Jetpack Compose, Google\'s declarative UI toolkit for building '
+        "Jetpack Compose, Google's declarative UI toolkit for building "
         'native Android interfaces in Kotlin.',
         'https://developer.android.com/compose',
     ),
     'SwiftUI': GlossaryEntry(
-        'Apple\'s declarative UI framework for building interfaces across '
+        "Apple's declarative UI framework for building interfaces across "
         'iOS, macOS, and other Apple platforms in Swift.',
         'https://developer.apple.com/xcode/swiftui/',
     ),
     'Windows': GlossaryEntry(
-        'Microsoft\'s desktop operating system, the standard environment '
+        "Microsoft's desktop operating system, the standard environment "
         'for office IT, Active Directory administration, and PowerShell '
         'automation.',
         'https://www.microsoft.com/windows',
     ),
     'macOS': GlossaryEntry(
-        'Apple\'s desktop operating system, Unix-based underneath, common '
+        "Apple's desktop operating system, Unix-based underneath, common "
         'in development and creative work.',
         'https://www.apple.com/macos/',
     ),
