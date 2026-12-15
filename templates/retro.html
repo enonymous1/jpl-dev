@@ -22,8 +22,8 @@
     <meta property="og:image:alt" content="JPL-DEV — Justin P. Lyons">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ site_url }}/static/images/og-card.png">
-    <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/retro.css') }}">
+    <link href="{{ asset_url('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset_url('css/retro.css') }}">
     <!-- Apply the saved retro theme before first paint, like the clean
          site does, so the toggle never flashes light on a dark visit. -->
     <script>
@@ -131,9 +131,9 @@ window.JPL_CONFIG = {
     retroShowcase: {{ retro_showcase | tojson }}
 };
 </script>
-<script src="{{ url_for('static', filename='js/repo-loader.js') }}"></script>
-<script src="{{ url_for('static', filename='js/retro-top8.js') }}"></script>
-<script src="{{ url_for('static', filename='js/retro-theme.js') }}"></script>
+<script src="{{ asset_url('js/repo-loader.js') }}"></script>
+<script src="{{ asset_url('js/retro-top8.js') }}"></script>
+<script src="{{ asset_url('js/retro-theme.js') }}"></script>
 {% include "_analytics.html" %}
 </body>
 </html>

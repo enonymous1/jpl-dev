@@ -23,12 +23,12 @@
     <meta name="twitter:image" content="{{ site_url }}/static/images/og-card.png">
 
     <!-- Bootstrap Icons (icon font only; Bootstrap CSS itself was removed) -->
-    <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset_url('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/utilities.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('css/utilities.css') }}">
 
     <!-- Custom CSS (theme variables, typography, project-specific) -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('css/variables.css') }}">
     <link rel="stylesheet" href="{{ asset_url('css/base.css') }}">
 
     <!-- Flash the correct theme before first paint to prevent flicker -->
@@ -116,7 +116,7 @@
     {% block footer %}{% endblock %}
 
     <!-- Global scripts -->
-    <script src="{{ url_for('static', filename='global-theme.js') }}"></script>
+    <script src="{{ asset_url('global-theme.js') }}"></script>
     {% block scripts %}{% endblock %}
 
     <!-- Mobile nav toggle (vanilla JS, no framework required) -->
