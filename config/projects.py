@@ -467,8 +467,10 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         icon='firebase',
     ),
     'Team Building': GlossaryEntry(
-        'The practice of helping a group of people work well together, '
-        'through shared goals, trust, and clear roles.'
+        'Developing psychological safety, shared operational habits, and '
+        'cross-functional trust across technical specialists, so they '
+        'collaborate effectively under routine delivery and high-pressure '
+        'incident response.',
     ),
     'Agile': GlossaryEntry(
         'An iterative approach to software work prioritizing short feedback '
@@ -477,13 +479,15 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'https://agilemanifesto.org/',
     ),
     'Project Management': GlossaryEntry(
-        'The planning, coordination, and tracking of work to deliver a '
-        'defined outcome on time and within scope.',
+        'Planning, executing, and closing technology initiatives within '
+        'defined scope, time, budget, and risk — delivering a finite '
+        'technical outcome without disrupting production services.',
         'https://www.pmi.org/',
     ),
     'Mentorship': GlossaryEntry(
-        'Guiding a less experienced person by sharing knowledge, feedback, '
-        'and perspective as they develop their skills.'
+        'Guiding a less experienced technologist to accelerate technical '
+        'mastery and production judgment — bridging knowing how a tool '
+        'works and knowing how to apply it safely in a live environment.',
     ),
     'Git': GlossaryEntry(
         'A distributed version-control system for tracking changes to files '
