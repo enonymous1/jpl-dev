@@ -2119,3 +2119,23 @@ def test_homepage_and_retro_load_js_modules_with_config(client):
     assert b'retroShowcase' in retro.data
     assert b'js/projects.js' not in retro.data
     assert b'js/repo-modal.js' not in retro.data
+
+
+def test_every_rendered_js_css_ref_is_hash_busted(client):
+    # Regression guard for the 2026-12-15 glossary-modal cache miss:
+    # templates that loaded JS/CSS via url_for('static', ...) served
+    # stale cached scripts, hiding new features on returning browsers.
+    routes = [
+        '/',
+        '/blog/',
+        '/blog/interesting-links/',
+        '/blog/tag/gig-work/',
+        '/retro/',
+        '/no-such-page/',
+    ]
+    for route in routes:
+        html = client.get(route).data.decode()
+        refs = re.findall(r'(?:src|href)="(/static/[^"]+\.(?:js|css)[^"]*)"', html)
+        assert refs, route
+        un_busted = [url for url in refs if not re.search(r'\?v=[0-9a-f]{8}$', url)]
+        assert not un_busted, f'{route}: un-busted assets {un_busted}'
