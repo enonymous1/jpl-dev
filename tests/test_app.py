@@ -1176,7 +1176,7 @@ def test_glossary_modal_rendered_on_homepage_and_post_pages(client):
     assert b'id="glossary-modal"' in resp.data
     assert b'data-glossary-term="Swift"' in resp.data
     assert b'data-glossary-term="Team Building"' in resp.data
-    assert b'https://developer.apple.com/swift/' in resp.data
+    assert b'https://www.swift.org/' in resp.data
     # tojson escapes the apostrophe as \u0027; match the unescaped part.
     assert b'programming language for iOS' in resp.data
     assert b'glossary-hint' in resp.data

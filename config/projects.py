@@ -319,11 +319,11 @@ GLOSSARY: dict[str, GlossaryEntry] = {
     'JavaScript': GlossaryEntry(
         'The programming language of the web browser, used to make web '
         'pages interactive and, with Node.js, to write server-side code.',
-        'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+        'https://tc39.es/ecma262/',
     ),
     'TypeScript': GlossaryEntry(
-        'A typed superset of JavaScript that adds static type checking and '
-        'compiles down to plain JavaScript.',
+        'A statically typed superset of JavaScript that catches bugs at '
+        'compile time and compiles down to plain JavaScript.',
         'https://www.typescriptlang.org/',
     ),
     'Java': GlossaryEntry(
@@ -333,15 +333,14 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'https://dev.java/',
     ),
     'Kotlin': GlossaryEntry(
-        "A modern language for the Java Virtual Machine, and Google's "
-        'preferred language for Android development, designed to be more '
-        'concise and safer than Java.',
+        'A concise, null-safe language for the Java Virtual Machine, '
+        "and Google's preferred language for Android development.",
         'https://kotlinlang.org/',
     ),
     'Swift': GlossaryEntry(
         "Apple's programming language for iOS, macOS, and other Apple "
         'platforms, designed as a safer, faster successor to Objective-C.',
-        'https://developer.apple.com/swift/',
+        'https://www.swift.org/',
     ),
     'Compose': GlossaryEntry(
         "Jetpack Compose, Google's declarative UI toolkit for building "
@@ -388,8 +387,8 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'https://github.com/features/actions',
     ),
     'Playwright': GlossaryEntry(
-        'A library for automating web browsers, used for end-to-end testing '
-        'and for driving pages in a real browser.',
+        'A cross-browser automation library for end-to-end testing, '
+        'driving Chromium, Firefox, and WebKit with reliable auto-waiting.',
         'https://playwright.dev/',
     ),
     'Pandas': GlossaryEntry(
@@ -398,13 +397,13 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'https://pandas.pydata.org/',
     ),
     'SQLite': GlossaryEntry(
-        'A small, self-contained SQL database engine that stores an entire '
-        'database in a single file, with no separate server process.',
+        'A self-contained, serverless, zero-configuration SQL database '
+        'engine that stores an entire database in a single cross-platform file.',
         'https://www.sqlite.org/',
     ),
     'Parquet': GlossaryEntry(
-        'A columnar file format for efficiently storing large datasets, '
-        'widely used in data pipelines and analytics.',
+        'An open-source, column-oriented binary file format optimized for '
+        'high-compression storage and fast analytical queries over large datasets.',
         'https://parquet.apache.org/',
     ),
     'Android': GlossaryEntry(
@@ -452,9 +451,9 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'through shared goals, trust, and clear roles.'
     ),
     'Agile': GlossaryEntry(
-        'An approach to software work built on short iterations, working '
-        'software, and responding to change, as set out in the Agile '
-        'Manifesto.',
+        'An iterative approach to software work prioritizing short feedback '
+        'loops and continuous adaptation over rigid upfront plans, as set '
+        'out in the Agile Manifesto.',
         'https://agilemanifesto.org/',
     ),
     'Project Management': GlossaryEntry(
