@@ -49,7 +49,7 @@ ABOUT_ME = AboutMe(
             'bi-gear',
             ['Flask', 'GitHub Actions', 'Playwright', 'Pandas', 'SQLite', 'Parquet'],
         ),
-        ToolGroup('Mobile', 'bi-phone', ['Android', 'iOS', 'Flutter', 'React Native']),
+        ToolGroup('Mobile', 'bi-phone', ['Flutter', 'React Native', 'Compose', 'SwiftUI']),
         ToolGroup(
             'Infrastructure',
             'bi-hdd-stack',
@@ -338,6 +338,16 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         "Apple's programming language for iOS, macOS, and other Apple "
         'platforms, designed as a safer, faster successor to Objective-C.',
         'https://developer.apple.com/swift/',
+    ),
+    'Compose': GlossaryEntry(
+        'Jetpack Compose, Google\'s declarative UI toolkit for building '
+        'native Android interfaces in Kotlin.',
+        'https://developer.android.com/compose',
+    ),
+    'SwiftUI': GlossaryEntry(
+        'Apple\'s declarative UI framework for building interfaces across '
+        'iOS, macOS, and other Apple platforms in Swift.',
+        'https://developer.apple.com/xcode/swiftui/',
     ),
     'Windows': GlossaryEntry(
         'Microsoft\'s desktop operating system, the standard environment '
