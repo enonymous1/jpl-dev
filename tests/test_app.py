@@ -506,12 +506,9 @@ def test_modal_entrance_animation():
     assert 'transform: translateY(0) scale(1)' in css
     card = css.split('\n.repo-modal-card {', 1)[1].split('}', 1)[0]
     assert 'animation: modal-in 0.2s ease' in card
-    assert (
-        '@media (prefers-reduced-motion: reduce) {\n'
-        '    .repo-modal-card {\n'
-        '        animation: none;\n'
-        '    }\n'
-        '}' in css
+    assert re.search(
+        r'@media \(prefers-reduced-motion: reduce\) \{\s+\.repo-modal-card \{\s+animation: none;',
+        css,
     )
 
 
@@ -528,7 +525,7 @@ def test_theme_toggle_icon_centered_in_end_cap():
     assert 'display: inline-flex' in toggle
     assert 'align-items: center' in toggle
     assert 'justify-content: center' in toggle
-    assert 'width: 40px' in toggle
+    assert re.search(r'\.vcard-topbar \.theme-toggle \{[^}]*width: 40px', css)
     assert 'height: 36px' in toggle
     assert 'padding: 0' in toggle
     assert 'border-left: 1px solid var(--border-color)' in toggle

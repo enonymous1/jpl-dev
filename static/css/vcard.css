@@ -3065,3 +3065,8 @@ html {
 .vcard-skills[open] > summary::after {
     transform: rotate(45deg);
 }
+
+a.vcard-brand {
+    text-decoration: none;
+    color: inherit;
+}
