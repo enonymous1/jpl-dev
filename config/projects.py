@@ -37,7 +37,8 @@ ABOUT_ME = AboutMe(
         'Ships tested, documented tools with CI — not just demos',
         'Runs a homelab stack (Unraid, Docker) for media, backups, and automation',
         'Background in mobile development (Android, iOS) and full-stack web',
-        "Builds client-side-only tools where 'your data never leaves your browser' is enforced by policy, not promised",
+        'Builds client-side-only tools where "your data never leaves your '
+        'browser" is enforced by policy, not promised',
     ],
     tool_groups=[
         ToolGroup(
