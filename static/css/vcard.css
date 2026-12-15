@@ -3049,3 +3049,19 @@ html {
 .vcard-skills > summary::-webkit-details-marker {
     display: none;
 }
+
+/* Skills expander affordance: chevron rotates when open. */
+.vcard-skills > summary::after {
+    content: "";
+    float: right;
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+}
+.vcard-skills[open] > summary::after {
+    transform: rotate(45deg);
+}

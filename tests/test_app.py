@@ -1179,7 +1179,7 @@ def test_glossary_covers_every_tool_pill():
     from config.projects import ABOUT_ME, GLOSSARY
 
     pills = [tool for group in ABOUT_ME.tool_groups for tool in group.tools]
-    assert len(pills) == 27
+    assert len(pills) == 33
     assert set(GLOSSARY) == set(pills)
     for term, entry in GLOSSARY.items():
         assert entry.definition.strip(), term

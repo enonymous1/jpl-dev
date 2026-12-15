@@ -56,6 +56,11 @@ ABOUT_ME = AboutMe(
             ['Docker', 'Unraid', 'AWS', 'Firebase'],
         ),
         ToolGroup(
+            'Operating Systems',
+            'bi-display',
+            ['Windows', 'macOS', 'Linux', 'Unix', 'Android', 'iOS'],
+        ),
+        ToolGroup(
             'Leadership',
             'bi-people',
             ['Team Building', 'Agile', 'Project Management', 'Mentorship'],
@@ -333,6 +338,28 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         "Apple's programming language for iOS, macOS, and other Apple "
         'platforms, designed as a safer, faster successor to Objective-C.',
         'https://developer.apple.com/swift/',
+    ),
+    'Windows': GlossaryEntry(
+        'Microsoft\'s desktop operating system, the standard environment '
+        'for office IT, Active Directory administration, and PowerShell '
+        'automation.',
+        'https://www.microsoft.com/windows',
+    ),
+    'macOS': GlossaryEntry(
+        'Apple\'s desktop operating system, Unix-based underneath, common '
+        'in development and creative work.',
+        'https://www.apple.com/macos/',
+    ),
+    'Linux': GlossaryEntry(
+        'The open-source Unix-like operating system kernel and family of '
+        'distributions that runs most servers, containers, and homelabs.',
+        'https://www.linux.org/',
+    ),
+    'Unix': GlossaryEntry(
+        'The family of multitasking operating systems originating at Bell '
+        'Labs; its shell, permissions, and process model underpin Linux '
+        'and macOS.',
+        'https://www.opengroup.org/unix',
     ),
     'Flask': GlossaryEntry(
         'A lightweight Python web framework for building web applications '
