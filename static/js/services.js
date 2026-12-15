@@ -55,15 +55,33 @@ function serviceModalHtml(service) {
 }
 
 function askAboutService(name) {
-    if (typeof activateVcardTab === 'function') activateVcardTab('contact');
+    // Open the contact form in a modal instead of jumping tabs. The
+    // real form node moves into the modal (typed text and wiring
+    // preserved) and returns to the Contact tab on close.
+    const form = document.getElementById('contact-form');
+    const slot = document.getElementById('contact-modal-slot');
+    const modal = document.getElementById('contact-modal');
+    if (!form || !slot || !modal) return;
+    slot.appendChild(form);
     const message = document.getElementById('contact-message');
     if (message && !message.value.trim()) message.value = serviceAskText(name);
+    modal.removeAttribute('hidden');
     document.getElementById('contact-name')?.focus();
+}
+
+function closeContactModal() {
+    const form = document.getElementById('contact-form');
+    const home = document.querySelector('.contact-form-heading');
+    if (form && home) home.after(form);
+    document.getElementById('contact-modal')?.setAttribute('hidden', '');
 }
 
 // Wiring: only on pages that carry the service cards (the homepage).
 // The document guard keeps this file requireable under Node for tests.
 if (typeof document !== 'undefined') {
+    document.querySelectorAll('[data-contact-close]').forEach((el) => {
+        el.addEventListener('click', closeContactModal);
+    });
     document.querySelectorAll('[data-service]').forEach((b) => {
         b.addEventListener('click', () => askAboutService(b.getAttribute('data-service')));
     });
