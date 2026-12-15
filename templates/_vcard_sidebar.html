@@ -76,3 +76,18 @@
                 </div>
             </div>
         </div>
+
+        <div id="photo-modal" class="repo-modal" hidden>
+            <div class="repo-modal-backdrop" data-photo-close></div>
+            <div class="repo-modal-card" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+                <button type="button" class="repo-modal-close" data-photo-close aria-label="Close">&times;</button>
+                <h3 id="photo-modal-title">Thanks for stopping by</h3>
+                <p>Since you clicked the photo: here is what its metadata says, read the way my <strong>exif-scrub</strong> tool reads it.</p>
+                <ul class="photo-exif-list">
+                    <li>Format: JPEG, 920 &times; 920</li>
+                    <li>EXIF block: <strong>none</strong> — no camera, timestamp, or GPS tags</li>
+                    <li>That is deliberate: the photo was scrubbed before publishing, so it carries no location or device history.</li>
+                </ul>
+                <p>exif-scrub views and strips photo metadata entirely in your browser — nothing is uploaded. <a href="https://github.com/{{ github_user }}/exif-scrub" target="_blank" rel="noopener noreferrer">See the project &rarr;</a></p>
+            </div>
+        </div>

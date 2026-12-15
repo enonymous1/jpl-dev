@@ -3088,3 +3088,6 @@ a.vcard-brand {
     .hamburger-desktop { display: none; }
     .hamburger-mobile { display: inline; }
 }
+
+.vcard-avatar { cursor: pointer; }
+.photo-exif-list { text-align: left; }

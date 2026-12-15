@@ -83,7 +83,14 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
         const layout = document.querySelector('.vcard-layout');
         if (layout?.classList.contains(SIDEBAR_COLLAPSED_CLASS)) {
             setSidebarCollapsed(false);
+        } else {
+            document.getElementById('photo-modal')?.removeAttribute('hidden');
         }
+    });
+    document.querySelectorAll('[data-photo-close]').forEach((el) => {
+        el.addEventListener('click', () => {
+            document.getElementById('photo-modal')?.setAttribute('hidden', '');
+        });
     });
     // Skills start collapsed on mobile, and on desktop when expanding
     // them would make the sidebar scroll.
