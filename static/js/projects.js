@@ -132,6 +132,12 @@ function renderProjects() {
             ? 'No repositories found.'
             : `No ${escHtml(selectedLanguage)} repositories. Try a different language.`;
     gridEl.innerHTML = shown.length ? shown.map(r => renderRepoCard(r, projectSearchQuery, selectedLanguage)).join('') : noRepos(empty);
+    const countEl = document.getElementById('projects-count');
+    if (countEl) {
+        countEl.textContent = filtered.length === allRepos.length
+            ? `${allRepos.length} public repositories`
+            : `${filtered.length} of ${allRepos.length} public repositories`;
+    }
     if (filtered.length > PROJECTS_INITIAL_COUNT) {
         expandBtn.hidden = false;
         expandBtn.setAttribute('aria-expanded', String(projectsExpanded));
