@@ -315,16 +315,19 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'and a large ecosystem, widely used for automation, data work, and '
         'web backends.',
         'https://www.python.org/',
+        icon='python',
     ),
     'JavaScript': GlossaryEntry(
         'The programming language of the web browser, used to make web '
         'pages interactive and, with Node.js, to write server-side code.',
         'https://tc39.es/ecma262/',
+        icon='javascript',
     ),
     'TypeScript': GlossaryEntry(
         'A statically typed superset of JavaScript that catches bugs at '
         'compile time and compiles down to plain JavaScript.',
         'https://www.typescriptlang.org/',
+        icon='typescript',
     ),
     'Java': GlossaryEntry(
         'A general-purpose, object-oriented language designed to run on many '
@@ -336,16 +339,19 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'A concise, null-safe language for the Java Virtual Machine, '
         "and Google's preferred language for Android development.",
         'https://kotlinlang.org/',
+        icon='kotlin',
     ),
     'Swift': GlossaryEntry(
         "Apple's programming language for iOS, macOS, and other Apple "
         'platforms, designed as a safer, faster successor to Objective-C.',
         'https://www.swift.org/',
+        icon='swift',
     ),
     'Compose': GlossaryEntry(
         "Jetpack Compose, Google's declarative UI toolkit for building "
         'native Android interfaces in Kotlin.',
         'https://developer.android.com/compose',
+        icon='jetpackcompose',
     ),
     'SwiftUI': GlossaryEntry(
         "Apple's declarative UI framework for building interfaces across "
@@ -362,11 +368,13 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         "Apple's desktop operating system, Unix-based underneath, common "
         'in development and creative work.',
         'https://www.apple.com/macos/',
+        icon='macos',
     ),
     'Linux': GlossaryEntry(
         'The open-source Unix-like operating system kernel and family of '
         'distributions that runs most servers, containers, and homelabs.',
         'https://www.linux.org/',
+        icon='linux',
     ),
     'Unix': GlossaryEntry(
         'The family of multitasking operating systems originating at Bell '
@@ -379,12 +387,14 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'and APIs, providing the core tools and leaving the rest to '
         'extensions.',
         'https://flask.palletsprojects.com/',
+        icon='flask',
     ),
     'GitHub Actions': GlossaryEntry(
         "GitHub's built-in automation service for running tests, builds, "
         'and deployments in response to events like pushes and pull '
         'requests.',
         'https://github.com/features/actions',
+        icon='githubactions',
     ),
     'Playwright': GlossaryEntry(
         'A cross-browser automation library for end-to-end testing, '
@@ -395,46 +405,55 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'A Python library for working with tabular data: loading, cleaning, '
         'analyzing, and reshaping datasets.',
         'https://pandas.pydata.org/',
+        icon='pandas',
     ),
     'SQLite': GlossaryEntry(
         'A self-contained, serverless, zero-configuration SQL database '
         'engine that stores an entire database in a single cross-platform file.',
         'https://www.sqlite.org/',
+        icon='sqlite',
     ),
     'Parquet': GlossaryEntry(
         'An open-source, column-oriented binary file format optimized for '
         'high-compression storage and fast analytical queries over large datasets.',
         'https://parquet.apache.org/',
+        icon='apacheparquet',
     ),
     'Android': GlossaryEntry(
         "Google's operating system for phones and tablets, with apps "
         'typically built in Kotlin or Java using Android Studio.',
         'https://developer.android.com/',
+        icon='android',
     ),
     'iOS': GlossaryEntry(
         "Apple's operating system for iPhone and iPad, with apps typically "
         'built in Swift using Xcode.',
         'https://developer.apple.com/ios/',
+        icon='ios',
     ),
     'Flutter': GlossaryEntry(
         "Google's UI toolkit for building apps for mobile, web, and desktop "
         'from a single Dart codebase.',
         'https://flutter.dev/',
+        icon='flutter',
     ),
     'React Native': GlossaryEntry(
         "Meta's framework for building native mobile apps with JavaScript "
         'and React, sharing code between iOS and Android.',
         'https://reactnative.dev/',
+        icon='react',
     ),
     'Docker': GlossaryEntry(
         'A platform for packaging software and its dependencies into '
         'isolated containers that run consistently across machines.',
         'https://www.docker.com/',
+        icon='docker',
     ),
     'Unraid': GlossaryEntry(
         'An operating system for home servers and network-attached storage, '
         'built around flexible drive pooling, Docker, and virtual machines.',
         'https://unraid.net/',
+        icon='unraid',
     ),
     'AWS': GlossaryEntry(
         "Amazon's cloud platform, providing on-demand computing, storage, "
@@ -445,6 +464,7 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         "Google's platform for building web and mobile apps, providing "
         'hosting, databases, authentication, and other backend services.',
         'https://firebase.google.com/',
+        icon='firebase',
     ),
     'Team Building': GlossaryEntry(
         'The practice of helping a group of people work well together, '
@@ -469,16 +489,19 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'A distributed version-control system for tracking changes to files '
         'and coordinating work across people and machines.',
         'https://git-scm.com/',
+        icon='git',
     ),
     'GitHub': GlossaryEntry(
         'A hosting platform for Git repositories, adding collaboration '
         'tools such as pull requests, issues, and Actions automation.',
         'https://github.com/',
+        icon='github',
     ),
     'Jira': GlossaryEntry(
         "Atlassian's issue- and project-tracking tool, commonly used to "
         'plan sprints, track work, and manage software delivery.',
         'https://www.atlassian.com/software/jira',
+        icon='jira',
     ),
 }
 

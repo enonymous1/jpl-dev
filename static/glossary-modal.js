@@ -134,7 +134,10 @@ if (typeof document !== 'undefined') {
         const link = entry.url
             ? `<div class="repo-modal-actions"><a class="repo-modal-action repo-modal-action--primary" href="${glossaryEscHtml(entry.url)}" target="_blank" rel="noopener noreferrer">Official site <i class="bi bi-box-arrow-up-right"></i></a></div>`
             : '';
-        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${glossaryEscHtml(term)}</h3><p class="repo-modal-desc">${glossaryEscHtml(entry.definition)}</p>${link}<div id="glossary-related"></div>`;
+        const icon = entry.icon
+            ? `<img class="glossary-modal-icon" src="${glossaryEscHtml(entry.icon)}" alt="" aria-hidden="true" width="24" height="24">`
+            : '';
+        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${icon}${glossaryEscHtml(term)}</h3><p class="repo-modal-desc">${glossaryEscHtml(entry.definition)}</p>${link}<div id="glossary-related"></div>`;
         glossaryCurrentTerm = term;
         glossaryModalReturnFocus = document.activeElement;
         modal.hidden = false;

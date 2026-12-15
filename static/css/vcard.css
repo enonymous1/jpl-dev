@@ -858,6 +858,18 @@ body.repo-modal-open {
     margin: 0 44px 6px 0;
 }
 
+.glossary-modal-icon {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    margin-right: 10px;
+    vertical-align: -7px;
+    background: #fff;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
 .repo-modal-title {
     font-size: 26px;
     font-weight: 700;

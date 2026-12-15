@@ -26,6 +26,7 @@ class GlossaryEntry:
 
     definition: str
     url: str | None = None  # Official source; None when there is none.
+    icon: str | None = None  # Simple Icons slug in static/vendor/simple-icons/.
 
 
 @dataclass

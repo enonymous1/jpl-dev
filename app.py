@@ -61,7 +61,13 @@ def _glossary_context():
     """
     return {
         'glossary_data': {
-            term: {'definition': entry.definition, 'url': entry.url}
+            term: {
+                'definition': entry.definition,
+                'url': entry.url,
+                'icon': (
+                    asset_url(f'vendor/simple-icons/{entry.icon}.svg') if entry.icon else None
+                ),
+            }
             for term, entry in GLOSSARY.items()
         },
         'role_definitions': {

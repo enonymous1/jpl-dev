@@ -1171,6 +1171,24 @@ def test_glossary_covers_every_tool_pill():
     assert GLOSSARY['Mentorship'].url is None
 
 
+def test_glossary_icons_are_vendored_files(client):
+    from config.projects import GLOSSARY
+
+    icons_dir = Path(__file__).parent.parent / 'static' / 'vendor' / 'simple-icons'
+    referenced = {entry.icon for entry in GLOSSARY.values() if entry.icon}
+    assert len(referenced) == 23
+    for slug in referenced:
+        assert (icons_dir / f'{slug}.svg').is_file(), slug
+    # No orphan vendored icons, and no external icon URLs in the data.
+    assert {p.stem for p in icons_dir.glob('*.svg')} == referenced
+    resp = client.get('/')
+    assert b'/static/vendor/simple-icons/git.svg?v=' in resp.data
+    assert b'cdn.simpleicons.org' not in resp.data
+    # Terms with no Simple Icons brand mark stay text-only.
+    for term in ('Team Building', 'Mentorship', 'Agile', 'Project Management', 'Unix'):
+        assert GLOSSARY[term].icon is None, term
+
+
 def test_glossary_modal_rendered_on_homepage_and_post_pages(client):
     resp = client.get('/')
     assert b'id="glossary-modal"' in resp.data
