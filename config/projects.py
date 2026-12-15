@@ -420,8 +420,9 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         icon='apacheparquet',
     ),
     'Android': GlossaryEntry(
-        "Google's operating system for phones and tablets, with apps "
-        'typically built in Kotlin or Java using Android Studio.',
+        "Google's Linux-based operating system for phones and tablets; "
+        'as a skill, designing, building, and deploying native apps in '
+        'Kotlin and Jetpack Compose with Android Studio through Google Play.',
         'https://developer.android.com/',
         icon='android',
     ),
