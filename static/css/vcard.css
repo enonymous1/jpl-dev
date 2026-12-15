@@ -929,6 +929,12 @@ body.repo-modal-open {
 #glossary-related .repo-modal-actions {
     margin-bottom: 4px;
 }
+.glossary-related-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+}
+.glossary-related-list li { margin: 2px 0; }
 
 /* vCard modal body: the explainer is prose; the fieldset is a bordered
    checkbox list (one line per field, label + muted value); the note

@@ -117,8 +117,23 @@ if (typeof document !== 'undefined') {
             buttons.push(relatedButton('services', `Services (${services.length})`));
         }
         if (buttons.length === 0) return;
+        // Individual matched projects, linked, capped so a language
+        // with dozens of repos does not flood the modal.
+        let matched = [];
+        if (projects) {
+            matched = projects.mode === 'language'
+                ? repos.filter((r) => r.language === term)
+                : repos.filter((r) => repoSearchMatches(r, projects.value));
+        }
+        const shown = matched.slice(0, 8);
+        const list = shown.length
+            ? `<ul class="glossary-related-list">${shown.map((r) =>
+                `<li><a href="https://github.com/${glossaryEscHtml(window.JPL_CONFIG.githubUser)}/${glossaryEscHtml(r.name)}" target="_blank" rel="noopener noreferrer">${glossaryEscHtml(r.name)}</a></li>`).join('')}`
+                + (matched.length > shown.length ? `<li>and ${matched.length - shown.length} more</li>` : '')
+                + '</ul>'
+            : '';
         holder.innerHTML = `<p class="glossary-related-label">See it in use</p>`
-            + `<div class="repo-modal-actions">${buttons.join('')}</div>`;
+            + `<div class="repo-modal-actions">${buttons.join('')}</div>${list}`;
     }
 
     function openGlossaryModal(term) {
