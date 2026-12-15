@@ -238,6 +238,11 @@ function renderWebsites() {
             ? 'No live websites found.'
             : `No ${escHtml(selectedWebsiteLanguage)} websites. Try a different language.`;
     gridEl.innerHTML = sites.length ? sites.map(r => renderRepoCard(r, websiteSearchQuery, selectedWebsiteLanguage)).join('') : noSites(empty);
+    const countEl = document.getElementById('websites-count');
+    if (countEl) {
+        const total = allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser)).length;
+        countEl.textContent = sites.length === total ? `${total} live websites` : `${sites.length} of ${total} live websites`;
+    }
 }
 
 // ── Card pills as filters ────────────────────────────────────────────────
