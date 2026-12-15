@@ -184,6 +184,7 @@ PROJECT_THUMBNAILS = {
     'virginia-opportunities-map': 'images/project-thumbs/virginia-opportunities-map.png',
     'planisphere': 'images/project-thumbs/planisphere.png',
     'carrier-bill-dashboard': 'images/project-thumbs/carrier-bill-dashboard.png',
+    'exif-scrub': 'images/project-thumbs/exif-scrub.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -237,6 +238,7 @@ WIDE_THUMBNAILS = frozenset(
         'virginia-opportunities-map',
         'planisphere',
         'carrier-bill-dashboard',
+        'exif-scrub',
         'hhihc-hiring-parser',
         'intranet-dashboard',
         'json-insight',

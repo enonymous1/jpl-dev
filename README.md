@@ -169,7 +169,7 @@ does not deploy.
   lazy-loaded only when a modal README actually contains one, in the
   site's current theme, with the diagram source as the fallback. Fifty-two repos carry thumbnail images — real screenshots
   from their READMEs or Pages landing pages, never placeholders. The
-  Websites tab's 49 cards use dual-shot composites: a desktop capture
+  Websites tab's 50 cards use dual-shot composites: a desktop capture
   beside a mobile one, so the thumbnail shows both layouts at once.
 
 ![Projects tab — search, sort, language chips, and thumbnail cards](screenshots/projects.png)
