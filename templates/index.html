@@ -165,7 +165,7 @@
                         <div class="build-card-icon"><i class="bi bi-code-slash" aria-hidden="true"></i></div>
                         <h3 class="build-card-title">jpl-dev</h3>
                     </div>
-                    <p class="build-card-blurb">Flask + Jinja2, frozen to static files with Frozen-Flask, styled with Tailwind CSS, and deployed to GitHub Pages via GitHub Actions. <a href="https://github.com/{{ github_user }}/jpl-dev" target="_blank" rel="noopener noreferrer">Source on GitHub &rarr;</a></p>
+                    <p class="build-card-blurb">Flask + Jinja2, frozen to static files with Frozen-Flask and deployed to GitHub Pages via GitHub Actions. Fonts, icons, and scripts are vendored in the repo, so the page makes zero third-party requests; asset URLs carry a content hash, so a changed file busts its own cache. <a href="https://github.com/{{ github_user }}/jpl-dev" target="_blank" rel="noopener noreferrer">Source on GitHub &rarr;</a></p>
                     <p class="build-card-stats">{{ "{:,}".format(site_stats.posts) }} blog posts &middot; {{ "{:,}".format(site_stats.videos) }} videos &middot; {{ "{:,}".format(site_stats.repos) }} public repos tracked &middot; {{ "{:,}".format(site_stats.sites) }} live sites &mdash; running since January 2024.</p>
                     <p class="build-card-stats">The code behind it: {{ "{:,}".format(site_stats.files) }} files, {{ "{:,}".format(site_stats.lines) }} lines, {{ "{:,}".format(site_stats.py_functions) }} Python functions, {{ "{:,}".format(site_stats.py_classes) }} Python classes.</p>
                 </article>

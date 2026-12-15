@@ -25,8 +25,7 @@ and an optional MySpace-style retro mode at `/retro/`.
 
 - Python 3.11 or higher (the code uses PEP 585 built-in generics, e.g. `list[str]`)
 - pip
-- Node.js 24 — only needed when Tailwind template classes change, so the
-  CSS bundle can be rebuilt (CI rebuilds it on every deploy regardless)
+- Node.js 24 — only needed to run the JavaScript module tests
 - Git, for cloning and pushing
 
 ## Installation
@@ -251,8 +250,7 @@ modal, search) with no live Python runtime.
 ```mermaid
 flowchart LR
     push["Push to main"] --> test["CI: ruff + pytest\n(Python 3.11, 3.12)"]
-    test --> tw["Build Tailwind CSS\n(CLI, pinned 3.4.19)"]
-    tw --> fetch["scripts/fetch_repos.py\nGitHub API → static/data/repos.json"]
+    test --> fetch["scripts/fetch_repos.py\nGitHub API → static/data/repos.json"]
     fetch --> freeze["scripts/freeze.py\nFlask-Frozen → docs/"]
     freeze --> cname["Inject CNAME"]
     cname --> pages["GitHub Pages artifact"]
@@ -271,11 +269,10 @@ GitHub Actions. The workflow:
 1. Runs lint (`ruff check`, `ruff format --check`) and tests (`pytest`
    plus the node module tests) on Python 3.11 and 3.12 — deploys only
    if they pass
-2. Builds the Tailwind CSS bundle
-3. Refreshes GitHub repo metadata with `scripts/fetch_repos.py`
-4. Runs Flask-Frozen to compile routes into flat static files in
+2. Refreshes GitHub repo metadata with `scripts/fetch_repos.py`
+3. Runs Flask-Frozen to compile routes into flat static files in
    `docs/`, plus `404.html`, `robots.txt`, and `sitemap.xml`
-5. Injects the `CNAME` for `justinlyons.dev` and deploys the artifact
+4. Injects the `CNAME` for `justinlyons.dev` and deploys the artifact
    to GitHub Pages
 
 Pull requests run the same lint/test/build steps without deploying, and
@@ -304,15 +301,15 @@ in full: triggers, jobs, permissions, and every action they use.
 │                          # (unfinished posts go in content/drafts/,
 │                          # created when needed; the loader never reads it)
 ├── templates/             # Jinja2 templates (vCard homepage, retro skin, 404)
-├── screenshots/                # README screenshots + avatar GIF (not shipped to Pages)
+├── screenshots/                # README screenshots (not shipped to Pages)
 ├── static/
-│   ├── css/               # Tailwind bundle + hand-written styles
+│   ├── css/               # Hand-written styles + committed utilities.css
 │   ├── js/                # Projects grid, preview modal, tabs, contact,
 │   │                      # retro grid/theme (classic scripts, no bundler)
 │   ├── *.js               # Theme, modals, Latin easter egg
 │   ├── data/repos.json    # Repo snapshot (refreshed in CI)
 │   ├── images/            # Profile photo + project thumbnails
-│   └── vendor/            # Vendored mermaid (lazy-loaded; see its README)
+│   └── vendor/            # Vendored mermaid, Bootstrap Icons, Poppins (see its README)
 ├── tests/                 # pytest smoke + unit tests
 ├── tests/js/              # node --test cases for the JS modules' pure helpers
 ├── pyproject.toml         # ruff + pytest configuration (no installable package)

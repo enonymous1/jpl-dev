@@ -507,7 +507,7 @@ ROLE_DEFINITIONS: dict[str, GlossaryEntry] = {
     'Full-Stack Developer': GlossaryEntry(
         'Works across the whole of a web application: the user-facing '
         'interface, the server logic behind it, and the data it stores. '
-        'His stack here is Flask and Jinja2 on the server with Tailwind '
+        'His stack here is Flask and Jinja2 on the server with hand-written CSS and JavaScript '
         'on the front end, plus Android and iOS apps in Kotlin, Java, '
         'and Swift.'
     ),
