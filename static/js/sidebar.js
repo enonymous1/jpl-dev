@@ -85,8 +85,15 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
             setSidebarCollapsed(false);
         }
     });
-    // Mobile: Skills start collapsed.
-    if (!isDesktop()) document.querySelector('.vcard-skills')?.removeAttribute('open');
+    // Skills start collapsed on mobile, and on desktop when expanding
+    // them would make the sidebar scroll.
+    const skills = document.querySelector('.vcard-skills');
+    if (skills) {
+        const sidebar = document.querySelector('.vcard-sidebar');
+        if (!isDesktop() || (sidebar && sidebar.scrollHeight > sidebar.clientHeight)) {
+            skills.removeAttribute('open');
+        }
+    }
     // Mobile: choosing a section closes the nav menu.
     document.querySelectorAll('[data-vcard-tab]').forEach((tab) => {
         tab.addEventListener('click', () => {
