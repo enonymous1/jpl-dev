@@ -426,8 +426,9 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         icon='android',
     ),
     'iOS': GlossaryEntry(
-        "Apple's operating system for iPhone and iPad, with apps typically "
-        'built in Swift using Xcode.',
+        "Apple's operating system for iPhone and iPad; as a skill, "
+        'designing, building, and deploying native apps in Swift and '
+        'SwiftUI with Xcode through the App Store lifecycle.',
         'https://developer.apple.com/ios/',
         icon='ios',
     ),
