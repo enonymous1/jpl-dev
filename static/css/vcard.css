@@ -3070,3 +3070,15 @@ a.vcard-brand {
     text-decoration: none;
     color: inherit;
 }
+
+.build-card-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+.build-card-footer .build-card-stats {
+    margin: 0 0 4px;
+}
+.build-card-footer .build-card-stats:last-child {
+    margin-bottom: 0;
+}
