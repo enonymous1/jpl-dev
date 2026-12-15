@@ -3082,3 +3082,9 @@ a.vcard-brand {
 .build-card-footer .build-card-stats:last-child {
     margin-bottom: 0;
 }
+
+.hamburger-mobile { display: none; }
+@media (max-width: 800px) {
+    .hamburger-desktop { display: none; }
+    .hamburger-mobile { display: inline; }
+}
