@@ -144,10 +144,11 @@ does not deploy.
   via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`,
   `#services`, `#contact`. The View CV button opens the CV tab, which
   has no nav button of its own.
-- **Services** — Five freelance services, each demonstrated by work already
-  on the site, with an "Ask about this" button that opens the Contact tab
-  and pre-fills the message. Drone shows and event production link out to
-  whenwhere.biz instead — a separate venture, not a service.
+- **Services** — Six freelance services, each demonstrated by work already
+  on the site, with an "Ask about this" button that opens the contact form in a
+  modal and pre-fills the message. Drone shows and event production sit
+  in their own Also section and link out to whenwhere.biz — a separate
+  venture, not a service.
 - **Save contact (vCard)** — The sidebar's Save contact button opens a
   dialog explaining what a vCard is, with toggles for the six fields
   (job title, email, website, GitHub, LinkedIn, location — all on by
