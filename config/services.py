@@ -34,13 +34,21 @@ SERVICES = [
     {
         'name': 'Dashboards & internal tools',
         'icon': 'bi-bar-chart',
-        'blurb': ('Staff, inventory, and operations dashboards for small businesses.'),
+        'blurb': (
+            'Staff, inventory, and operations dashboards for small '
+            'businesses — plus private, in-browser analyzers for '
+            'sensitive documents.'
+        ),
         'demos': [
             {
                 'label': 'workspace-monitor',
                 'url': 'https://github.com/enonymous1/workspace-monitor',
             },
             {'label': '208 Variety Store dashboard'},
+            {
+                'label': 'carrier-bill-dashboard',
+                'url': 'https://enonymous1.github.io/carrier-bill-dashboard/',
+            },
         ],
     },
     {
@@ -70,13 +78,35 @@ SERVICES = [
     {
         'name': 'Custom websites & web apps',
         'icon': 'bi-code-slash',
-        'blurb': 'Flask and static sites, from portfolio to tools.',
+        'blurb': (
+            'Flask and static sites, including client-side-only tools '
+            'where your data never leaves the browser.'
+        ),
         'demos': [
             {
                 'label': 'vcard-workbench',
                 'url': 'https://enonymous1.github.io/vcard-workbench/',
             },
+            {'label': 'exif-scrub', 'url': 'https://enonymous1.github.io/exif-scrub/'},
+            {'label': 'planisphere', 'url': 'https://enonymous1.github.io/planisphere/'},
             {'label': 'this site'},
+        ],
+    },
+    {
+        'name': 'Private, client-side tools',
+        'icon': 'bi-shield-lock',
+        'blurb': (
+            'Tools that run entirely in the browser, with a '
+            'content-security policy that makes "nothing is uploaded" '
+            'verifiable, not just claimed.'
+        ),
+        'demos': [
+            {
+                'label': 'carrier-bill-dashboard',
+                'url': 'https://enonymous1.github.io/carrier-bill-dashboard/',
+            },
+            {'label': 'exif-scrub', 'url': 'https://enonymous1.github.io/exif-scrub/'},
+            {'label': 'planisphere', 'url': 'https://enonymous1.github.io/planisphere/'},
         ],
     },
 ]

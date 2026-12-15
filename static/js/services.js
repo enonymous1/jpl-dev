@@ -1,6 +1,7 @@
 // ── Services tab: ask about a service, and demo modal ─────────────────────
-// Each service card has an "Ask about this" button. It switches to the
-// Contact tab and pre-fills the message with the service name, so the
+// Each service card has an "Ask about this" button. It opens the
+// contact form in a modal and pre-fills the message with the service
+// name, so the
 // visitor only has to add their details. The prefill never overwrites
 // a message the visitor already typed. serviceAskText is kept separate
 // so the prefill is testable without a browser.
@@ -54,7 +55,10 @@ function serviceModalHtml(service) {
         + `</div>`;
 }
 
+let contactOpener = null;
+
 function askAboutService(name) {
+    contactOpener = document.activeElement;
     // Open the contact form in a modal instead of jumping tabs. The
     // real form node moves into the modal (typed text and wiring
     // preserved) and returns to the Contact tab on close.
@@ -74,6 +78,7 @@ function closeContactModal() {
     const home = document.querySelector('.contact-form-heading');
     if (form && home) home.after(form);
     document.getElementById('contact-modal')?.setAttribute('hidden', '');
+    contactOpener?.focus?.();
 }
 
 // Wiring: only on pages that carry the service cards (the homepage).
@@ -129,7 +134,7 @@ if (typeof document !== 'undefined') {
         el.addEventListener('click', closeServiceModal);
     });
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeServiceModal();
+        if (event.key === 'Escape') { closeServiceModal(); closeContactModal(); }
     });
 }
 

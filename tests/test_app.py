@@ -1534,7 +1534,7 @@ def test_homepage_projects_come_from_github_not_a_catalog(client):
     assert b'schedule-maker' not in resp.data
 
 
-def test_services_tab_renders_five_services_with_ask_buttons(client):
+def test_services_tab_renders_six_services_with_ask_buttons(client):
     resp = client.get('/')
     assert b'data-vcard-tab="services"' in resp.data
     assert b'data-vcard-section="services"' in resp.data
@@ -1545,9 +1545,10 @@ def test_services_tab_renders_five_services_with_ask_buttons(client):
         b'Video library optimization',
         b'Google Sheets &amp; Apps Script tools',
         b'Custom websites &amp; web apps',
+        b'Private, client-side tools',
     ):
         assert name in resp.data
-    assert resp.data.count(b'data-service="') == 5
+    assert resp.data.count(b'data-service="') == 6
     # Demo links point at the real repos and live site.
     assert b'https://github.com/enonymous1/gsa-vendor-toolkit' in resp.data
     assert b'https://github.com/enonymous1/workspace-monitor' in resp.data
@@ -1563,7 +1564,7 @@ def test_services_tab_renders_five_services_with_ask_buttons(client):
     # Cards are selectable and open the demo modal; the WhenWhere
     # link-out card is not. Modal data is enriched server-side from
     # the repo snapshot and thumbnail map.
-    assert resp.data.count(b'data-service-card="') == 5
+    assert resp.data.count(b'data-service-card="') == 6
     assert b'data-service-card="Drone light shows' not in resp.data
     assert b'id="service-modal"' in resp.data
     assert b'window.SERVICES_DATA' in resp.data
@@ -1571,6 +1572,9 @@ def test_services_tab_renders_five_services_with_ask_buttons(client):
     assert b'js/services.js' in resp.data
     services_js = client.get('/static/js/services.js').data
     assert b'serviceAskText' in services_js
+    assert b'id="contact-modal"' in resp.data
+    assert b'closeContactModal' in services_js
+    assert b"event.key === 'Escape'" in services_js
     # The blog post pages share the sidebar, not the Services tab.
     post = client.get('/blog/interesting-links/')
     assert b'data-vcard-section="services"' not in post.data
