@@ -930,11 +930,23 @@ body.repo-modal-open {
     margin-bottom: 4px;
 }
 .glossary-related-list {
-    margin: 8px 0 0;
-    padding-left: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
     font-size: 13px;
 }
-.glossary-related-list li { margin: 2px 0; }
+.glossary-related-list a {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    text-decoration: none;
+}
+.glossary-related-list a:hover { border-color: var(--text-secondary); }
+.glossary-related-more { padding: 3px 4px; color: var(--text-secondary); }
 
 /* vCard modal body: the explainer is prose; the fieldset is a bordered
    checkbox list (one line per field, label + muted value); the note

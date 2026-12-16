@@ -125,11 +125,11 @@ if (typeof document !== 'undefined') {
                 ? repos.filter((r) => r.language === term)
                 : repos.filter((r) => repoSearchMatches(r, projects.value));
         }
-        const shown = matched.slice(0, 8);
+        const shown = matched.slice(0, 12);
         const list = shown.length
             ? `<ul class="glossary-related-list">${shown.map((r) =>
                 `<li><a href="https://github.com/${glossaryEscHtml(window.JPL_CONFIG.githubUser)}/${glossaryEscHtml(r.name)}" target="_blank" rel="noopener noreferrer">${glossaryEscHtml(r.name)}</a></li>`).join('')}`
-                + (matched.length > shown.length ? `<li>and ${matched.length - shown.length} more</li>` : '')
+                + (matched.length > shown.length ? `<li class="glossary-related-more">and ${matched.length - shown.length} more</li>` : '')
                 + '</ul>'
             : '';
         holder.innerHTML = `<p class="glossary-related-label">See it in use</p>`

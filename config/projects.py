@@ -414,8 +414,10 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         icon='sqlite',
     ),
     'Parquet': GlossaryEntry(
-        'An open-source, column-oriented binary file format optimized for '
-        'high-compression storage and fast analytical queries over large datasets.',
+        'An open-source, column-oriented binary file format for analytical '
+        'datasets; as a skill, designing pipelines that use column pruning, '
+        'predicate pushdown, and compression to cut storage and accelerate '
+        'queries.',
         'https://parquet.apache.org/',
         icon='apacheparquet',
     ),
