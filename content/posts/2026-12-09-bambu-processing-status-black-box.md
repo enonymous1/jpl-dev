@@ -152,3 +152,5 @@ My order number, ticket number, email address, shipping address, and phone numbe
 - [ ] Save the ticket number from My Service Portal; the confirmation page doesn't show it.
 - [ ] No real answer in ~24 hours? Call 1-833-443-0005 (Mon–Fri, 10 AM–3 PM Eastern) with the ticket number.
 - [ ] Cancelling is an option while the order is unfulfilled — but check what sale pricing you'd lose before you click it.
+
+*Epilogue, December 15, 2026: Bambu invited me to review the order on Trustpilot. I gave it two stars — the products are fine; six business days of silence and support that could not name the delayed item are not.*
