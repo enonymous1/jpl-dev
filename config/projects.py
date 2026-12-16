@@ -311,9 +311,10 @@ POKEMON_GO = {'trainer': 'enonymous1', 'friend_code': '8456 7104 2978'}
 # the term is used in any project.
 GLOSSARY: dict[str, GlossaryEntry] = {
     'Python': GlossaryEntry(
-        'A general-purpose programming language known for readable syntax '
-        'and a large ecosystem, widely used for automation, data work, and '
-        'web backends.',
+        'A high-level, readable programming language; as a skill, '
+        'designing, testing, and maintaining automation, data pipelines, '
+        'and backend services — the glue language across systems, web, '
+        'and data work.',
         'https://www.python.org/',
         icon='python',
     ),
