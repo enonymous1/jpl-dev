@@ -21,6 +21,23 @@ function skillTopic(term) {
     return term.toLowerCase().replace(/\s+/g, '-');
 }
 
+// Exact-topic aliases where repos use a fuller topic name than the
+// skill pill (Compose repos are tagged jetpack-compose), and topic
+// families where variants split the count (windows*).
+const SKILL_TOPIC_ALIASES = { Compose: ['jetpack-compose'] };
+const SKILL_TOPIC_FAMILIES = { Windows: 'windows' };
+
+function skillTopics(term) {
+    return SKILL_TOPIC_ALIASES[term] || [skillTopic(term)];
+}
+
+function repoMatchesSkillTopics(repo, term) {
+    const topics = repo.topics || [];
+    const family = SKILL_TOPIC_FAMILIES[term];
+    if (family) return topics.some((x) => x === family || x.startsWith(family + '-'));
+    return skillTopics(term).some((x) => topics.includes(x));
+}
+
 function repoSearchMatches(repo, query) {
     const haystack = [repo.name, repo.description, ...(repo.topics || [])]
         .filter(Boolean).join(' ').toLowerCase();
@@ -35,9 +52,12 @@ function repoSearchMatches(repo, query) {
 function skillFilter(term, repos) {
     const langCount = repos.filter((r) => r.language === term).length;
     if (langCount > 0) return { mode: 'language', value: term, count: langCount };
-    const topic = skillTopic(term);
-    const topicCount = repos.filter((r) => (r.topics || []).includes(topic)).length;
+    const topic = skillTopics(term)[0];
+    const topicCount = repos.filter((r) => repoMatchesSkillTopics(r, term)).length;
     if (topicCount === 0) return null;
+    if (SKILL_TOPIC_ALIASES[term] || SKILL_TOPIC_FAMILIES[term]) {
+        return { mode: 'search', value: topic, count: topicCount };
+    }
     const searchCount = repos.filter((r) => repoSearchMatches(r, topic)).length;
     // Precision guard: when most search hits are substring accidents
     // (GitHub: 1 exact topic, 38 substring hits), the link would
@@ -53,7 +73,7 @@ function relatedServices(term, services, repos) {
     const byName = new Map(repos.map((r) => [r.name, r]));
     return services.filter((service) => (service.demos || []).some((label) => {
         const repo = byName.get(label);
-        return repo && (repo.language === term || (repo.topics || []).includes(topic));
+        return repo && (repo.language === term || repoMatchesSkillTopics(repo, term));
     })).map((service) => service.name);
 }
 
@@ -123,7 +143,7 @@ if (typeof document !== 'undefined') {
         if (projects) {
             matched = projects.mode === 'language'
                 ? repos.filter((r) => r.language === term)
-                : repos.filter((r) => repoSearchMatches(r, projects.value));
+                : (SKILL_TOPIC_ALIASES[term] || SKILL_TOPIC_FAMILIES[term]) ? repos.filter((r) => repoMatchesSkillTopics(r, term)) : repos.filter((r) => repoSearchMatches(r, projects.value));
         }
         const shown = matched.slice(0, 12);
         const list = shown.length
