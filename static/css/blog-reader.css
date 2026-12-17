@@ -109,6 +109,10 @@ html[data-theme-mode='auto'] .reader-nav .theme-icon-auto { display: inline; }
 .reader-note h2 { font-size: 20px; font-weight: 400; line-height: 1.3; margin: 8px 0; }
 .reader-note h2 a { color: var(--reader-text); text-decoration: none; }
 .reader-note h2 a:hover { color: var(--reader-accent); text-decoration: underline; }
+/* Whole card opens the post (stretched title link); tag buttons stay
+   clickable above it. */
+.reader-note h2 a::after { content: ''; position: absolute; inset: 0; }
+.reader-tags { position: relative; z-index: 1; }
 .reader-card {
     background: var(--reader-card-bg);
     border: 1px dashed var(--reader-card-border);
