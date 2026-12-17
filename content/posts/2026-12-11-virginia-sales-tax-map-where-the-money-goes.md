@@ -4,6 +4,7 @@ slug: virginia-sales-tax-map-where-the-money-goes
 date: 2026-12-11
 summary: "A receipt shows one tax number. In Virginia that number is a stack — state, local, regional — and each layer goes somewhere different. I built an interactive map of all 133 localities that follows the money."
 tags: [virginia, sales-tax, data-visualization, open-data]
+image: /static/images/project-thumbs/virginia-sales-tax-map.png
 card: 133 localities · 4 rates · 5.3%–7.0%
 pinned: false
 ---

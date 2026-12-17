@@ -383,7 +383,10 @@ def test_og_image_and_favicon_on_every_page(client):
 
     Facebook's scraper found no og:image, so it picked the sidebar
     avatar for the preview. The explicit card replaces that guess on
-    every surface, including the 404 page.
+    every surface, including the 404 page. A blog post with image:
+    front matter overrides it with its own image; that case is
+    covered by test_blog_post_image_front_matter_renders_everywhere,
+    so the post sampled here is one without an image.
     """
     import struct
     import xml.etree.ElementTree as ET
@@ -404,7 +407,7 @@ def test_og_image_and_favicon_on_every_page(client):
     )
     for path, status in (
         ('/', 200),
-        ('/blog/vcard-explained-by-building-one/', 200),
+        ('/blog/choosing-a-password-manager/', 200),
         ('/blog/tag/vcard/', 200),
         ('/retro/', 200),
         ('/no-such-page/', 404),
@@ -1004,6 +1007,55 @@ def test_blog_board_index_lists_every_post(client):
     assert 'id="reader-search"' in html
     assert 'data-tag="virginia"' in html
     assert '/blog/tag/' not in html  # tags filter in place, no view jump
+
+
+def test_blog_post_image_front_matter_renders_everywhere(client, tmp_path):
+    """image: drives board thumbnail, post hero, and og override.
+
+    Posts without it keep the generic og-card and render no hero or
+    thumbnail; a missing file or non-/static/ path fails the loader.
+    """
+    from config.blog import SITE_URL, load_posts
+
+    posts = load_posts()
+    with_image = [post for post in posts if post.image]
+    without = [post for post in posts if not post.image]
+    assert with_image and without
+    for post in with_image:
+        assert post.image.startswith('/static/')
+        assert Path(post.image.lstrip('/')).is_file()
+
+    board = client.get('/blog/').data.decode()
+    assert board.count('class="reader-thumb"') == len(with_image)
+    for post in with_image:
+        assert f'<img src="{post.image}"' in board
+
+    hero_post = with_image[0]
+    page = client.get(hero_post.url_path).data.decode()
+    assert f'class="blog-post-hero" src="{hero_post.image}"' in page
+    assert f'property="og:image" content="{SITE_URL}{hero_post.image}"' in page
+    assert f'name="twitter:image" content="{SITE_URL}{hero_post.image}"' in page
+    assert 'og-card.png' not in page
+
+    plain = client.get(without[0].url_path).data.decode()
+    assert 'blog-post-hero' not in plain
+    assert f'property="og:image" content="{SITE_URL}/static/images/og-card.png"' in plain
+
+    bad = tmp_path / 'bad.md'
+    bad.write_text(
+        '---\ntitle: Bad\nslug: bad\ndate: 2026-01-01\nsummary: B.\n'
+        'image: /static/images/no-such-file.png\n---\n\nBody.\n',
+        encoding='utf-8',
+    )
+    with pytest.raises(ValueError, match='image file does not exist'):
+        load_posts(tmp_path)
+    bad.write_text(
+        '---\ntitle: Bad\nslug: bad\ndate: 2026-01-01\nsummary: B.\n'
+        'image: https://example.com/x.png\n---\n\nBody.\n',
+        encoding='utf-8',
+    )
+    with pytest.raises(ValueError, match='image must be a /static/ path'):
+        load_posts(tmp_path)
 
 
 def test_interesting_links_accordion_first_section_open(client):

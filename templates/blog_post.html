@@ -27,12 +27,19 @@
         "mainEntityOfPage": "{{ site_url }}{{ post.url_path }}"
     }
     </script>
+    {% if post.image %}
+    <meta property="og:image" content="{{ site_url }}{{ post.image }}">
+    <meta property="og:image:alt" content="{{ post.title }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ site_url }}{{ post.image }}">
+    {% else %}
     <meta property="og:image" content="{{ site_url }}/static/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="JPL-DEV — Justin P. Lyons">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ site_url }}/static/images/og-card.png">
+    {% endif %}
     <link href="{{ asset_url('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset_url('vendor/poppins/poppins.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset_url('css/utilities.css') }}">
@@ -117,6 +124,7 @@
             <article class="blog-post">
                 <h1 class="blog-post-title">{{ post.title }}</h1>
                 <p class="blog-post-meta">{{ post.date_label }}{% if post.pinned %} <span class="blog-pinned">Pinned</span>{% endif %}</p>
+                {% if post.image %}<img class="blog-post-hero" src="{{ post.image }}" alt="{{ post.title }}">{% endif %}
                 <div class="blog-post-body">{{ post.html | safe }}</div>
                 {% if post.tags %}
                 <p class="blog-tags">{% for tag in post.tags %}<a class="badge-theme" href="{{ url_for('blog_tag', tag=tag) }}">{{ tag }}</a>{% endfor %}</p>

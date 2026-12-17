@@ -16,8 +16,13 @@ body::
 
     Body in Markdown.
 
-``title``, ``slug``, ``date`` and ``summary`` are required; ``tags`` and
-``pinned`` are optional. ``date`` is ``YYYY-MM-DD``. ``pinned`` posts
+``title``, ``slug``, ``date`` and ``summary`` are required; ``tags``,
+``pinned``, ``card`` and ``image`` are optional. ``image`` is a
+site-absolute path under ``/static/`` (for example
+``/static/images/project-thumbs/example.png``); when set it renders as
+the board card thumbnail and post hero and replaces the generic
+og:image for that post. The file must exist, so a typo breaks the
+build instead of shipping a broken image. ``date`` is ``YYYY-MM-DD``. ``pinned`` posts
 sort first in the list regardless of date. Unknown front-matter keys,
 duplicate slugs, bad dates and empty bodies fail loudly (``ValueError``)
 so a bad post breaks the build instead of publishing half-rendered.
@@ -56,7 +61,7 @@ from config.site import SITE_URL
 BASE_DIR = Path(__file__).resolve().parent.parent
 POSTS_DIR = BASE_DIR / 'content' / 'posts'
 
-FRONT_MATTER_KEYS = {'title', 'slug', 'date', 'summary', 'tags', 'pinned', 'card'}
+FRONT_MATTER_KEYS = {'title', 'slug', 'date', 'summary', 'tags', 'pinned', 'card', 'image'}
 REQUIRED_KEYS = {'title', 'slug', 'date', 'summary'}
 
 _SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -78,6 +83,7 @@ class Post:
     tags: list[str] = field(default_factory=list)
     pinned: bool = False
     card: str = ''
+    image: str = ''
     html: str = ''
 
     @property
@@ -264,6 +270,27 @@ def _mermaid_placeholders(html: str) -> str:
     return _MERMAID_BLOCK_RE.sub(r'<div class="blog-mermaid"><pre>\1</pre></div>', html)
 
 
+_IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
+
+
+def _validate_image(value: str, path: Path) -> str:
+    """Validate an ``image:`` front-matter path, returning it unchanged.
+
+    Site-absolute under ``/static/`` only, raster extensions only (the
+    same file doubles as og:image, where SVG does not render), and the
+    file must exist on disk.
+    """
+    if not value:
+        return ''
+    if not value.startswith('/static/') or '..' in value.split('/'):
+        raise ValueError(f'{path}: image must be a /static/ path, got {value!r}')
+    if Path(value).suffix.lower() not in _IMAGE_EXTENSIONS:
+        raise ValueError(f'{path}: image must be png, jpg, gif or webp, got {value!r}')
+    if not (BASE_DIR / value.lstrip('/')).is_file():
+        raise ValueError(f'{path}: image file does not exist: {value!r}')
+    return value
+
+
 def parse_post(path: Path) -> Post:
     """Parse one post file, validating its front matter and body."""
     text = path.read_text(encoding='utf-8')
@@ -290,6 +317,7 @@ def parse_post(path: Path) -> Post:
         tags=_parse_tags(fields.get('tags', ''), path),
         pinned=_parse_bool(fields.get('pinned', 'false'), path),
         card=fields.get('card', ''),
+        image=_validate_image(fields.get('image', ''), path),
         html=html,
     )
 

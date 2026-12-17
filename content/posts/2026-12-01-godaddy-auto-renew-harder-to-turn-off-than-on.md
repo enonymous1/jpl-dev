@@ -4,6 +4,7 @@ slug: godaddy-auto-renew-harder-to-turn-off-than-on
 date: 2026-12-01
 summary: Turning auto-renew on in GoDaddy is one prominent click. Turning it off took me six clicks, three modals, a forced survey, and a retention offer — with the black primary button always saying the opposite of what I wanted. How to do it anyway, and where to report it.
 tags: [godaddy, subscriptions, auto-renew, dark-patterns, consumer-rights]
+image: /static/images/godaddy-auto-renew/01-turn-on-banner.png
 pinned: false
 ---
 

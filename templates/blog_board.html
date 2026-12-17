@@ -58,6 +58,7 @@
     <main class="reader-board" id="reader-board">
         {% for post in posts %}
         <article class="reader-note" data-tags="{{ post.tags | join(' ') }}" data-search="{{ (post.title ~ ' ' ~ post.summary ~ ' ' ~ post.card) | lower }}">
+            {% if post.image %}<a class="reader-thumb" href="{{ post.url_path }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image }}" alt="" loading="lazy"></a>{% endif %}
             <p class="reader-meta">{{ post.date_label }}{% if post.pinned %} · Pinned{% endif %}</p>
             <h2><a href="{{ post.url_path }}">{{ post.title }}</a></h2>
             {% if post.card %}<p class="reader-card">{{ post.card }}</p>{% endif %}

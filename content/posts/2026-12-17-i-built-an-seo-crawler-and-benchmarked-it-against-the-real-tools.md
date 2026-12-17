@@ -4,6 +4,7 @@ slug: i-built-an-seo-crawler-and-benchmarked-it-against-the-real-tools
 date: 2026-12-17
 summary: "A GitHub Pages site cannot crawl arbitrary websites, so my SEO auditor is a self-hosted crawler with a frozen demo. Rather than claim it is good, I planted 28 known issues in a fixture site and ran it against LibreCrawl, SiteOne, and Lighthouse on the identical target."
 tags: [seo, analytics]
+image: /static/images/seo-site-auditor/demo-audits-dark.png
 card: 28 planted issues · 28 found · 0 false positives · self-graded, caveat inside
 pinned: false
 ---

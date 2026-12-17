@@ -4,6 +4,7 @@ slug: carrier-bill-dashboard-parsing-pdfs-in-the-browser
 date: 2026-12-14
 summary: "I built a tool that imports years of T-Mobile bill PDFs, verifies every total against the bill's own arithmetic, and breaks down where the money went — with no server, because the bills never leave the browser."
 tags: [javascript, pdf, data-visualization]
+image: /static/images/project-thumbs/carrier-bill-dashboard.png
 card: 13 bills · 2 layout eras · 0 failing checks · 0 uploads
 pinned: false
 ---

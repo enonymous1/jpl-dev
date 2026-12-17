@@ -4,6 +4,7 @@ slug: vcard-explained-by-building-one
 date: 2026-11-28
 summary: "A vCard is a plain-text contact file with thirty years of history behind it. I added one to my portfolio and built a workbench to learn the spec properly — here is what the format actually demands, why 3.0 is still the safe pick, and the one field I deliberately left out."
 tags: [vcard, web]
+image: /static/images/project-thumbs/vcard-workbench.png
 ---
 
 ## TL;DR

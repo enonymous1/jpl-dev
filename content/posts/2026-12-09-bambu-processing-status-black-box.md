@@ -4,6 +4,7 @@ slug: bambu-processing-status-black-box
 date: 2026-12-09
 summary: I ordered two P1 Series hotends on November 28. Nine days later the order still said "Processing," and I only learned an item was out of stock by starting a live chat — where the agent could not tell me which item, or when it would ship. What "processing" hides, what support can and cannot do, and how to escalate past the chat script.
 tags: [bambu-lab, shipping, customer-support, consumer-rights]
+image: /static/images/bambu-hotends/hotends-delivered.jpg
 pinned: false
 ---
 

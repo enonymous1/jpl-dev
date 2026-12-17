@@ -4,6 +4,7 @@ slug: openscad-history-and-modern-usage
 date: 2026-12-08
 summary: "OpenSCAD turns text into printable geometry — no mouse sculpting, no STEP files, and until November 2026, no official release in nearly six years. Its history, the CGAL-to-Manifold kernel swap, and why code-CAD still wins for parametric parts."
 tags: [openscad, 3d-printing, cad, parametric]
+image: /static/images/project-thumbs/openscad-toolkit.png
 pinned: false
 ---
 
