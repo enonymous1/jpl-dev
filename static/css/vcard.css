@@ -878,6 +878,10 @@ body.repo-modal-open {
     margin: 0 44px 8px 0;
 }
 
+#glossary-modal .repo-modal-desc {
+    max-width: 62ch;
+}
+
 .repo-modal-desc {
     font-size: 15px;
     line-height: 1.6;
