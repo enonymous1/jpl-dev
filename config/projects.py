@@ -185,6 +185,11 @@ PROJECT_THUMBNAILS = {
     'planisphere': 'images/project-thumbs/planisphere.png',
     'carrier-bill-dashboard': 'images/project-thumbs/carrier-bill-dashboard.png',
     'exif-scrub': 'images/project-thumbs/exif-scrub.png',
+    'dry-ice-break-even-calculator': 'images/project-thumbs/dry-ice-break-even-calculator.png',
+    'flutter-barcode-wizard': 'images/project-thumbs/flutter-barcode-wizard.png',
+    'gmail-forensic-toolkit': 'images/project-thumbs/gmail-forensic-toolkit.png',
+    'gmail-mock-inbox': 'images/project-thumbs/gmail-mock-inbox.png',
+    'thatcrazybeeguy': 'images/project-thumbs/thatcrazybeeguy.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -239,6 +244,11 @@ WIDE_THUMBNAILS = frozenset(
         'planisphere',
         'carrier-bill-dashboard',
         'exif-scrub',
+        'dry-ice-break-even-calculator',
+        'flutter-barcode-wizard',
+        'gmail-forensic-toolkit',
+        'gmail-mock-inbox',
+        'thatcrazybeeguy',
         'hhihc-hiring-parser',
         'intranet-dashboard',
         'json-insight',
