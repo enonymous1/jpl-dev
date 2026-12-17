@@ -148,7 +148,7 @@ if (typeof document !== 'undefined') {
         const shown = matched.slice(0, 12);
         const list = shown.length
             ? `<ul class="glossary-related-list">${shown.map((r) =>
-                `<li><a href="https://github.com/${glossaryEscHtml(window.JPL_CONFIG.githubUser)}/${glossaryEscHtml(r.name)}" target="_blank" rel="noopener noreferrer" title="${glossaryEscHtml(r.description || r.name)}">${glossaryEscHtml(r.name)}</a></li>`).join('')}`
+                `<li><a href="${glossaryEscHtml((typeof repoSiteUrl === 'function' && repoSiteUrl(r, window.JPL_CONFIG.githubUser)) || r.html_url || `https://github.com/${window.JPL_CONFIG.githubUser}/${r.name}`)}" target="_blank" rel="noopener noreferrer" title="${glossaryEscHtml(r.description || r.name)}">${glossaryEscHtml(r.name)}</a></li>`).join('')}`
                 + (matched.length > shown.length ? `<li class="glossary-related-more">and ${matched.length - shown.length} more</li>` : '')
                 + '</ul>'
             : '';
