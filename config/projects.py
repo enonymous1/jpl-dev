@@ -190,6 +190,9 @@ PROJECT_THUMBNAILS = {
     'gmail-forensic-toolkit': 'images/project-thumbs/gmail-forensic-toolkit.png',
     'gmail-mock-inbox': 'images/project-thumbs/gmail-mock-inbox.png',
     'thatcrazybeeguy': 'images/project-thumbs/thatcrazybeeguy.png',
+    # Pre-added 2026-12-17: demo went live before the snapshot bot
+    # picked the repo up, so the guard passes when it does.
+    'seo-site-auditor': 'images/project-thumbs/seo-site-auditor.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -249,6 +252,7 @@ WIDE_THUMBNAILS = frozenset(
         'gmail-forensic-toolkit',
         'gmail-mock-inbox',
         'thatcrazybeeguy',
+        'seo-site-auditor',
         'hhihc-hiring-parser',
         'intranet-dashboard',
         'json-insight',
