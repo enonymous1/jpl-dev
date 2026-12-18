@@ -1067,13 +1067,15 @@ body.repo-modal-open {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    /* Natural card heights: stretched rows left big empty gaps in
-       cards without a thumbnail next to taller image cards. */
-    align-items: start;
+    /* Rows stretch so cards in a row share one height; tags pin to
+       the card bottom (see .blog-tags) so the extra space sits
+       between summary and tags, not below them. */
 }
 
 .blog-item {
     position: relative;
+    display: flex;
+    flex-direction: column;
     padding: 16px;
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -1118,17 +1120,23 @@ body.repo-modal-open {
    image card stays close in height to a text-only card instead of
    growing by a full-width 16:9 block. */
 .blog-item-title::after { content: ''; position: absolute; inset: 0; }
-.blog-tags { position: relative; z-index: 1; clear: both; }
+.blog-tags { position: relative; z-index: 1; margin-top: auto; padding-top: 12px; }
+/* Flex column kills the float, so the thumbnail anchors top-right
+   and the card reserves right padding for it. */
 .blog-item-thumb {
-    float: right; width: 160px; height: 90px;
-    object-fit: cover; border-radius: 8px; margin: 2px 0 8px 14px;
+    position: absolute; top: 16px; right: 16px;
+    width: 160px; height: 90px;
+    object-fit: cover; border-radius: 8px;
 }
+.blog-item:has(.blog-item-thumb) { padding-right: 192px; }
 @media (max-width: 800px) {
     .blog-item-thumb { width: 120px; height: 68px; }
+    .blog-item:has(.blog-item-thumb) { padding-right: 152px; }
 }
 
 .blog-pinned {
     display: inline-block;
+    align-self: flex-start;
     margin-left: 8px;
     padding: 2px 8px;
     border-radius: 999px;
@@ -1159,7 +1167,7 @@ body.repo-modal-open {
 }
 
 .blog-tags {
-    margin: 8px 0 0;
+    margin: auto 0 0;
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
