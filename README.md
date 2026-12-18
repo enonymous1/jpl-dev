@@ -86,7 +86,10 @@ GitHub API when the snapshot is absent or empty.
 
 Posts are Markdown files in `content/posts/`, each starting with a
 front-matter block (`title`, `slug`, `date` as `YYYY-MM-DD`, `summary`
-required; `tags` and `pinned` optional). Pinned posts sort first
+required; `tags`, `pinned`, and `image` optional). An `image:` path
+(a site-absolute `/static/` raster that must exist on disk, or the
+build fails) becomes the card thumbnail on every surface, the hero
+image on the post page, and the post's og:image when shared. Pinned posts sort first
 regardless of date. Scaffold one with:
 
 ```bash
@@ -139,7 +142,9 @@ does not deploy.
   the Light/Dark/Auto theme picker anchored right), fixed footer, and
   a full-height collapsible sidebar carrying the brand, contact card,
   Skills, and social links; collapsing leaves a 64px icon rail with
-  hover tooltips. Sections (About / Websites / Projects / Blog /
+  hover tooltips. On desktop the main column is its own scroll
+  region between the fixed header and footer, so the scrollbar never
+  runs past either. Sections (About / Websites / Projects / Blog /
   Videos / Services / Contact) switch without a reload and deep-link
   via `#about`, `#websites`, `#projects`, `#cv`, `#blog`, `#videos`,
   `#services`, `#contact`. The View CV button opens the CV tab, which
@@ -185,11 +190,18 @@ does not deploy.
   certifications, top skills, and languages, with a Print / Save as PDF
   button. The definition subtitle is clickable: it cycles through a
   short set of Latin quips, then returns to the definition.
-- **Blog** — Markdown posts with strict front matter (`title`, `slug`,
-  `date`, `summary` required; `tags` and `pinned` optional), tag pages,
-  an RSS feed at `/feed.xml`, and search / sort / tag filters in the
-  tab, pinned posts first in every sort. Unfinished posts live in
-  `content/drafts/`, which the loader never reads.
+- **Blog** — 25 Markdown posts with strict front matter (`title`,
+  `slug`, `date`, `summary` required; `tags`, `pinned`, and `image`
+  optional), tag pages, an RSS feed at `/feed.xml`, and search / sort /
+  tag filters in the tab, pinned posts first in every sort. Cards are
+  uniform height per row with tag pills pinned to the bottom, the
+  whole card opens the post (tag pills still filter), and posts with
+  an `image:` show a thumbnail on the homepage tab, the `/blog/` board,
+  tag pages, and Related posts alike, plus a hero image and og:image
+  on the post itself. Unfinished posts live in `content/drafts/`,
+  which the loader never reads.
+
+![Blog tab: uniform cards, thumbnails where a post has an image, tag filters](screenshots/blog.png)
 - **Videos tab** — Hand-curated uploads from two YouTube channels
   (Justin Lyons and Enonymous1 Gaming), cards link out to YouTube
   rather than embedding, thumbnails stored locally and never hotlinked,
@@ -217,8 +229,13 @@ does not deploy.
 | --- | --- |
 | ![Mobile homepage — top-nav header, contact content first](screenshots/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, and Download vCard](screenshots/mobile-vcard.png) |
 - **Glossary and role definitions** — Every Tools & Tech pill and every
-  role pill under the name opens a modal with a short definition; terms
-  with an official source link out to it.
+  role pill under the name opens a modal with a short definition
+  (brand icon where one exists, official source linked where there is
+  one) and a "See it in use" list: counts per section plus project
+  pills that link the live site when one exists and fall back to
+  GitHub, with the repo description as the hover tooltip.
+
+![Skill modal: Python definition, icon, and project pills linking live sites](screenshots/skill-modal.png)
 - **Contact** — A Fredericksburg map plus a form that composes a mailto
   message in the visitor's own email app (a static site has no server
   to receive a form post, and the form does not pretend otherwise).
