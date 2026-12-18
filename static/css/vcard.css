@@ -1067,6 +1067,9 @@ body.repo-modal-open {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+    /* Natural card heights: stretched rows left big empty gaps in
+       cards without a thumbnail next to taller image cards. */
+    align-items: start;
 }
 
 .blog-item {
@@ -1111,18 +1114,17 @@ body.repo-modal-open {
     color: var(--primary-color);
 }
 /* Whole card opens the post (stretched title link); tag links stay
-   clickable above it. Thumbnail mirrors the blog board card. */
+   clickable above it. The thumbnail floats at thumbnail size so an
+   image card stays close in height to a text-only card instead of
+   growing by a full-width 16:9 block. */
 .blog-item-title::after { content: ''; position: absolute; inset: 0; }
-.blog-tags { position: relative; z-index: 1; }
+.blog-tags { position: relative; z-index: 1; clear: both; }
 .blog-item-thumb {
-    display: block; width: 100%; aspect-ratio: 16 / 9;
-    object-fit: cover; border-radius: 8px; margin-bottom: 12px;
+    float: right; width: 160px; height: 90px;
+    object-fit: cover; border-radius: 8px; margin: 2px 0 8px 14px;
 }
-/* Page scrollbar track stops at the fixed header/footer instead of
-   running past them (Chromium/Safari; Firefox has no track margin). */
-::-webkit-scrollbar-track { margin-top: 64px; margin-bottom: 44px; }
 @media (max-width: 800px) {
-    ::-webkit-scrollbar-track { margin-top: 56px; margin-bottom: 0; }
+    .blog-item-thumb { width: 120px; height: 68px; }
 }
 
 .blog-pinned {
@@ -3189,3 +3191,35 @@ a.vcard-brand {
     text-decoration: none;
 }
 .photo-modal-link:hover { filter: brightness(1.12); }
+
+/* Main content is its own scroll region between the fixed header
+   (64px) and footer (44px) on desktop, so the scrollbar stops at
+   both instead of running the full viewport height past them.
+   Track margins on the viewport scroller did not take effect.
+   Mobile keeps normal page scroll (footer flows at page end). */
+@media (min-width: 801px) {
+    body.vcard-page {
+        height: 100dvh;
+        overflow: hidden;
+        padding-bottom: 0;
+    }
+    .vcard-main {
+        height: calc(100dvh - 64px - 44px);
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+    }
+    /* Modal open locks the content scroller too, not just the body. */
+    body.repo-modal-open .vcard-main {
+        overflow-y: hidden;
+    }
+}
+@media print {
+    body.vcard-page {
+        height: auto;
+        overflow: visible;
+    }
+    .vcard-main {
+        height: auto;
+        overflow: visible;
+    }
+}
