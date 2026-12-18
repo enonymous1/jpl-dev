@@ -1070,6 +1070,7 @@ body.repo-modal-open {
 }
 
 .blog-item {
+    position: relative;
     padding: 16px;
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -1108,6 +1109,20 @@ body.repo-modal-open {
 
 .blog-item-title:hover {
     color: var(--primary-color);
+}
+/* Whole card opens the post (stretched title link); tag links stay
+   clickable above it. Thumbnail mirrors the blog board card. */
+.blog-item-title::after { content: ''; position: absolute; inset: 0; }
+.blog-tags { position: relative; z-index: 1; }
+.blog-item-thumb {
+    display: block; width: 100%; aspect-ratio: 16 / 9;
+    object-fit: cover; border-radius: 8px; margin-bottom: 12px;
+}
+/* Page scrollbar track stops at the fixed header/footer instead of
+   running past them (Chromium/Safari; Firefox has no track margin). */
+::-webkit-scrollbar-track { margin-top: 64px; margin-bottom: 44px; }
+@media (max-width: 800px) {
+    ::-webkit-scrollbar-track { margin-top: 56px; margin-bottom: 0; }
 }
 
 .blog-pinned {
