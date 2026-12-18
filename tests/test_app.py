@@ -812,10 +812,10 @@ def test_about_build_cards_and_tool_labels(client):
     # The tool inventory is headed "Skills", not "Tools & Tech".
     assert b'vcard-skills-title' in resp.data  # Skills lives in the sidebar since 2026-12-13
     assert b'Tools &amp; Tech' not in resp.data
-    # Four What I Build cards plus the Contributions and site cards below them.
+    # Four What I Build cards plus two Contributions cards and the site card.
     # (Scoped to the About section: the Services tab carries six more.)
     about = resp.data.split(b'id="vcard-projects"')[0]
-    assert about.count(b'class="build-card"') == 6
+    assert about.count(b'class="build-card"') == 7
     assert b'Automation &amp; data' in resp.data
     assert b'Desktop tools' in resp.data
     assert b'Data pipelines' in resp.data
@@ -823,7 +823,7 @@ def test_about_build_cards_and_tool_labels(client):
     assert b'bi bi-pc-display' in resp.data
     assert b'bi bi-globe' in resp.data
     assert b'bi bi-diagram-3' in resp.data
-    assert about.count(b'class="build-card-header"') == 6
+    assert about.count(b'class="build-card-header"') == 7
     # Contributions sits above the stack block, as one card per project.
     assert b'Contributions' in resp.data
     assert resp.data.index(b'Contributions') < resp.data.index(b'About This Site')
@@ -833,6 +833,10 @@ def test_about_build_cards_and_tool_labels(client):
     assert b'skybrush-io/live/pull/262' in resp.data
     assert b'href="https://github.com/skybrush-io/skybrush-server"' in resp.data
     assert b'href="https://github.com/skybrush-io/live"' in resp.data
+    assert b'CCXT' in resp.data
+    assert b'href="https://github.com/ccxt/ccxt"' in resp.data
+    assert b'ccxt/ccxt/pull/31598' in resp.data
+    assert b'bi bi-currency-bitcoin' in resp.data
     # The stack block is a card too, titled with the repo name.
     assert b'jpl-dev' in resp.data
     assert b'bi bi-code-slash' in resp.data
