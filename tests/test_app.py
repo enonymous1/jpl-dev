@@ -1015,7 +1015,7 @@ def test_blog_post_image_front_matter_renders_everywhere(client, tmp_path):
     Posts without it keep the generic og-card and render no hero or
     thumbnail; a missing file or non-/static/ path fails the loader.
     """
-    from config.blog import SITE_URL, load_posts
+    from config.blog import SITE_URL, load_posts, related_posts
 
     posts = load_posts()
     with_image = [post for post in posts if post.image]
@@ -1029,6 +1029,22 @@ def test_blog_post_image_front_matter_renders_everywhere(client, tmp_path):
     assert board.count('class="reader-thumb"') == len(with_image)
     for post in with_image:
         assert f'<img src="{post.image}"' in board
+
+    home = client.get('/').data.decode()
+    assert home.count('class="blog-item-thumb"') == len(with_image)
+
+    tag = with_image[0].tags[0]
+    tag_page = client.get(f'/blog/tag/{tag}/').data.decode()
+    tagged_imaged = [post for post in with_image if tag in post.tags]
+    assert tag_page.count('class="blog-item-thumb"') == len(tagged_imaged)
+
+    host = next(post for post in posts if any(other.image for other in related_posts(post)))
+    host_page = client.get(host.url_path).data.decode()
+    related_section = host_page.split('blog-related', 1)[1]
+    imaged_related = [other for other in related_posts(host) if other.image]
+    assert related_section.count('class="blog-item-thumb"') == len(imaged_related)
+    for other in imaged_related:
+        assert f'class="blog-item-thumb" src="{other.image}"' in related_section
 
     hero_post = with_image[0]
     page = client.get(hero_post.url_path).data.decode()

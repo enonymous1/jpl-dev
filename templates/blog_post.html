@@ -135,6 +135,7 @@
                     <ul class="blog-list">
                         {% for other in related %}
                         <li class="blog-item">
+                            {% if other.image %}<img class="blog-item-thumb" src="{{ other.image }}" alt="" loading="lazy">{% endif %}
                             <a class="blog-item-title" href="{{ url_for('blog_post', slug=other.slug) }}">{{ other.title }}</a>
                             <span class="blog-date">{{ other.date_label }}</span>
                             <p class="blog-summary">{{ other.summary }}</p>
