@@ -28,17 +28,23 @@ timeline
 Light interleaving. It keeps the crossovers in sequence without making you switch shows after every episode.
 
 ```mermaid
-flowchart TD
-    A["Stargate (1994 movie)"] --> B["SG-1 seasons 1 to 7"]
-    B --> C["SG-1 season 8<br/>with Atlantis season 1"]
-    C --> D["SG-1 season 9<br/>with Atlantis season 2"]
-    D --> E["SG-1 season 10<br/>with Atlantis season 3"]
-    E --> F["The Ark of Truth (2008)"]
-    F --> G["Atlantis season 4<br/>plus season 5 premiere"]
-    G --> H["Continuum (2008)"]
-    H --> I["Atlantis season 5, the rest"]
-    I --> J["Universe seasons 1 and 2"]
-    J -.-> K["Optional: Origins, Infinity"]
+flowchart LR
+    A["Stargate<br/>(1994 movie)"] --> B["SG-1<br/>seasons 1 to 7"]
+    B --> C["SG-1 season 8<br/>with Atlantis 1"]
+    C --> D["SG-1 season 9<br/>with Atlantis 2"]
+```
+
+```mermaid
+flowchart LR
+    E["SG-1 season 10<br/>with Atlantis 3"] --> F["The Ark of Truth<br/>(2008)"]
+    F --> G["Atlantis season 4<br/>plus S5 premiere"]
+    G --> H["Continuum<br/>(2008)"]
+```
+
+```mermaid
+flowchart LR
+    I["Atlantis season 5,<br/>the rest"] --> J["Universe<br/>seasons 1 and 2"]
+    J -.-> K["Optional:<br/>Origins, Infinity"]
 ```
 
 1. ***Stargate* (1994 movie).** The gate, Abydos, Ra, and the original Jack and Daniel. The series changes some names and details from here, and where they conflict, the series wins.
@@ -265,6 +271,16 @@ After the main eight there are three novellas, *Lost Queen* and *The Wild Blue* 
 And the Big Finish audio dramas deserve a mention even though they are neither books nor comics: 18 hour-long stories across *SG-1* and *Atlantis*, originally released between 2008 and 2012, performed by cast members including Michael Shanks, Claudia Black, Christopher Judge, Torri Higginson, and Paul McGillion, with score and sound effects. *Shell Game* and *Pathogen* are good entry points. They feel the closest to lost episodes of anything on this list.
 
 Most Fandemonium titles are still easy to find as eBooks. Out-of-print paperbacks, especially the later *Legacy* volumes, get pricey secondhand.
+
+## For coders: episodes that land differently
+
+A few episodes hit programmers in a specific way. Premises only, no endings.
+
+- **"Window of Opportunity" (*SG-1* season 4).** O'Neill and Teal'c relive the same ten hours, and only they remember each pass. It is debugging a system where you are the only state that persists between runs, down to re-explaining the bug to the same people every iteration.
+- **"Entity" (*SG-1* season 4).** A probe comes back carrying something that gets into the base computers, survives a full reformat by hiding in spare hardware, and then looks for more memory. Anyone who has chased malware that outlives a reinstall will feel seen.
+- **"Wormhole X-Treme!" (*SG-1* season 5).** The 100th episode: a TV show inside the show that parodies *SG-1* itself, kept on air as plausible deniability. Less about code, more about watching a team review a dramatized version of its own work.
+- **"Avatar" (*SG-1* season 8).** A VR training chair learns from Teal'c and keeps adapting the scenario against him, resetting every time he dies. An adversarial test harness with no kill switch, which is exactly the problem.
+- **"The Game" (*Atlantis* season 3).** McKay and Sheppard discover the civilization-building game they have played for two years has been directing real people. The production-data-was-real incident, at planetary scale.
 
 ## Is anything new coming?
 
