@@ -190,7 +190,7 @@ does not deploy.
   certifications, top skills, and languages, with a Print / Save as PDF
   button. The definition subtitle is clickable: it cycles through a
   short set of Latin quips, then returns to the definition.
-- **Blog** — 25 Markdown posts with strict front matter (`title`,
+- **Blog** — 26 Markdown posts with strict front matter (`title`,
   `slug`, `date`, `summary` required; `tags`, `pinned`, and `image`
   optional), tag pages, an RSS feed at `/feed.xml`, and search / sort /
   tag filters in the tab, pinned posts first in every sort. Cards are

@@ -965,7 +965,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">25</span>' in html
+    assert '>All <span class="lang-count">26</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Single-post tags start hidden behind the More tags toggle;
@@ -999,7 +999,7 @@ def test_blog_board_index_lists_every_post(client):
     resp = client.get('/blog/')
     assert resp.status_code == 200
     html = resp.data.decode()
-    assert html.count('class="reader-note"') == 25
+    assert html.count('class="reader-note"') == 26
     assert 'The Blog' in html
     assert '113 links' in html  # card snippet renders
     home = client.get('/').data.decode()
@@ -1194,7 +1194,8 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
     # Standalone topics with no sibling post yet: the bookmarks list
     # (untagged by design), the vCard explainer, the Dead as Disco
     # alternatives, the FAR overhaul, the Gmail Purchases post, the
-    # subtitle-format history, and the OpenSCAD history. The two
+    # subtitle-format history, the OpenSCAD history, and the
+    # Stargate watch order. The two
     # Virginia money posts share the virginia tag, so neither is an
     # orphan. The two microSD recovery posts share
     # tags, so neither is an orphan; the GoDaddy and Bambu posts
@@ -1207,6 +1208,7 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
         'gmail-purchases-category-marketing',
         'subtitle-and-caption-formats-history',
         'openscad-history-and-modern-usage',
+        'stargate-watch-order',
     }
     orphans = {post.slug for post in posts_without_related(posts)}
     assert orphans == allowlisted, f'orphan posts changed: {sorted(orphans)}'
