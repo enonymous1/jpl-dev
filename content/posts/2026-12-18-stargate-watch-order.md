@@ -47,7 +47,7 @@ flowchart LR
     J -.-> K["Optional:<br/>Origins, Infinity"]
 ```
 
-1. ***Stargate* (1994 movie).** The gate, Abydos, Ra, and the original Jack and Daniel. The series changes some names and details from here, and where they conflict, the series wins.
+1. ***Stargate* (1994 movie).** The gate, Abydos, Ra, and the original Jack and Daniel. The series changes some names and details from here, and where they conflict, the series wins. That is deliberate, not sloppiness: *SG-1*'s producers respelled names (O'Neil became O'Neill, Sha'uri became Sha're), moved Abydos from another galaxy to this one, moved the gate from Creek Mountain to Cheyenne Mountain, and reworked Ra from a grey-like alien into a parasitic Goa'uld. GateWorld's rule is that the film is canon but television trumps it on story and spelling.
 2. ***Stargate SG-1*, seasons 1 to 7.** If your copy of the pilot, "Children of the Gods," offers the 2009 Final Cut, take it. It tightens the pacing.
 3. ***SG-1* season 8 with *Atlantis* season 1.** *SG-1*'s two-part premiere, "New Order," leads straight into the *Atlantis* pilot, "Rising." Alternate in blocks of a few episodes, or use the strict table below.
 4. ***SG-1* season 9 with *Atlantis* season 2.**
@@ -60,8 +60,8 @@ flowchart LR
 
 ### Optional, and honestly skippable
 
-- ***Stargate Origins: Catherine* (2018).** Ten webisodes of about ten minutes each, also cut together as a 104-minute feature. It is a 1939 prequel about a young Catherine Langford, so chronologically it is first, but it introduces canon quirks and none of the original producers were involved. Save it for the end as a curiosity, or skip it.
-- ***Stargate Infinity* (2002 to 2003).** One animated season, 26 episodes, set decades later. The live-action producers had no involvement, it steps on established story points, and per executive producer Brad Wright and MGM it is not canon. Skip it unless completionism is the whole point.
+- ***Stargate Origins: Catherine* (2018).** Ten webisodes of about ten minutes each, also cut together as a 104-minute feature. It is a 1939 prequel about a young Catherine Langford, so chronologically it is first, but it introduces canon quirks and none of the original producers were involved. Save it for the end as a curiosity, or skip it. The quirks, concretely: Catherine goes through the gate to Abydos as a young woman, meets a young Kasuf and the Goa'uld Aset, who is running Abydos for Ra with a forbidden Harcesis child. That sits awkwardly against the film and *SG-1*, where Catherine spends her life trying to make the gate work and Daniel's breakthrough is the first success. The series patches this with a memory wipe at the end, plus a subliminal suggestion planted in Catherine that nudges her toward building the program decades later. GateWorld treats it as canon because it is an official MGM live-action production, but calls its status vulnerable, and notes the wipe and the sixty-year gap make the question mostly moot: nothing later depends on it.
+- ***Stargate Infinity* (2002 to 2003).** One animated season, 26 episodes, set decades later. The live-action producers had no involvement, it steps on established story points, and per executive producer Brad Wright and MGM it is not canon. Skip it unless completionism is the whole point. Why it does not fit: it was made by DIC for Saturday-morning TV while *SG-1* was still airing, without the live-action writers or producers, and set about thirty years in the future with a public Stargate program. Because it was written before the live-action shows answered their own questions, its future contradicts them, most visibly around the Ancients: *Infinity* treats who they were as an open mystery built around a winged newborn named Draga, while *SG-1* and *Atlantis* went on to establish the Ancients as the human-like builders of the gate network and Atlantis itself. Wright's position, quoted by GateWorld, was that he had no problem with the show but was not involved, and it should not be regarded as canon.
 
 ### The streamlined version
 
@@ -237,7 +237,7 @@ For three years the two shows aired back to back on the same Friday night, *SG-1
 
 ## After the finales: novels, comics, and audio
 
-First, the canon caveat, because it decides how much weight to give any of this. MGM has no formal cross-media story group for Stargate, and MGM Consumer Products has confirmed to GateWorld that the novels, comics, and other licensed media should not be regarded as official canon. Canon is what happens on screen in live action. The books below are licensed, written to fit, and in a couple of cases the only continuation that exists. They are just not binding on whatever gets made next, and two of them already contradict each other: the *Legacy* novels and the *Back to Pegasus* comics tell different versions of what happened after the *Atlantis* finale.
+First, the canon caveat, because it decides how much weight to give any of this. MGM has no formal cross-media story group for Stargate, and MGM Consumer Products has confirmed to GateWorld that the novels, comics, and other licensed media should not be regarded as official canon. Canon is what happens on screen in live action. The books below are licensed, written to fit, and in a couple of cases the only continuation that exists. They are just not binding on whatever gets made next. The proof is that they already contradict each other, because there is no central story group keeping licensed lines in continuity with one another. What happened after the *Atlantis* finale exists in three incompatible versions: Fandemonium's *Legacy* novels, American Mythology's *Back to Pegasus* comics, and the screenplay for the unproduced *Atlantis* film *Stargate: Extinction*. GateWorld's summary is blunt: asked which of the three is canon, the answer is none of them, and a future live-action production could disregard all three. That is the practical meaning of non-canon here. It is not a quality judgment, it is a statement about what future writers are bound by.
 
 ### Atlantis: the Legacy novels
 
@@ -296,6 +296,8 @@ So the watch order above is complete for everything that exists on screen today.
 
 Episode titles and order checked against GateWorld's episode guides. Canon status per GateWorld's summary of MGM's position. Book order and authors per GateWorld's novel listings. New series status per trade reporting through December 2026.
 
+- [GateWorld: Stargate canon](https://www.gateworld.net/wiki/Stargate_Canon)
+- [GateWorld: Is Stargate Origins canon?](https://www.gateworld.net/news/2018/02/stargate-origins-canon/)
 - [GateWorld SG-1 season 10 episode guide](https://www.gateworld.net/sg1/s10/)
 - [GateWorld Atlantis novels](https://www.gateworld.net/books/atlantis/)
 - [GateWorld SG-1 novels](https://www.gateworld.net/books/sg1/)
