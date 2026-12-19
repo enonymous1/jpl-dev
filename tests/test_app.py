@@ -638,9 +638,16 @@ def test_projects_search_and_sort_controls(client):
     assert b'id="projects-search"' in resp.data
     assert b'Search projects...' in resp.data
     assert b'id="projects-sort"' in resp.data
+    assert b'value="curated" selected' in resp.data
     assert b'value="updated"' in resp.data
     assert b'value="name"' in resp.data
-    assert b'value="stars"' in resp.data
+    # Most-stars sort dropped 2026-12-19: 115 of 117 repos tie at zero.
+    assert b'value="stars"' not in resp.data
+    assert b'id="flagship-strip"' in resp.data
+    assert b'Start here' in resp.data
+    assert b'gmail-forensic-toolkit' in resp.data
+    assert b'id="project-topic-filters"' in resp.data
+    assert b'id="projects-search-clear"' in resp.data
     # Retro renders its own server-side list: no client-side controls.
     retro = client.get('/retro/')
     assert b'id="projects-search"' not in retro.data
@@ -655,8 +662,12 @@ def test_websites_search_sort_and_language_filters(client):
     assert b'id="websites-search"' in resp.data
     assert b'Search websites...' in resp.data
     assert b'id="websites-sort"' in resp.data
+    assert b'value="curated" selected' in resp.data
     assert b'value="web"' in resp.data
     assert b'value="recent"' in resp.data
+    assert b'id="websites-expand-btn"' in resp.data
+    assert b'id="website-topic-filters"' in resp.data
+    assert b'id="websites-search-clear"' in resp.data
     assert b'value="name"' in resp.data
     # The static HTML carries only the "All" pill; the language pills
     # are built by JS from the loaded site repos, like the Projects chips.
@@ -1966,13 +1977,13 @@ def test_retro_contact_lists_pokemon_go(client):
 
 
 def test_websites_tab_sorts_web_languages_first(client):
-    # The Websites tab's default order is web-first (HTML/JavaScript/
-    # TypeScript), then the rest, recently updated inside each group.
-    # The default sort key is 'web', and that branch delegates to the
-    # shared sortWebsites helper in repo-loader.js.
+    # Default order is curated (flagships first, then recency) since
+    # 2026-12-19; web-first remains an option delegating to the shared
+    # sortWebsites helper in repo-loader.js.
     projects_js = client.get('/static/js/projects.js').data
-    assert b"websiteSortKey = 'web'" in projects_js
+    assert b"websiteSortKey = 'curated'" in projects_js
     assert b'return sortWebsites(repos);' in projects_js
+    assert b'WEBSITES_INITIAL_COUNT = 12' in projects_js
     loader_js = client.get('/static/js/repo-loader.js').data
     assert b"WEBSITE_FIRST_LANGUAGES = ['HTML', 'JavaScript', 'TypeScript']" in loader_js
 
@@ -2174,7 +2185,8 @@ def test_project_card_buttons_are_labeled(client):
     # Buttons carry their destination as visible text now; the old
     # ambiguous hover-only "Preview" hint is gone. Button labels live
     # in the grid module's card template.
-    assert b'Pages site' in client.get('/static/js/projects.js').data
+    # "Live site" since 2026-12-19: homepage-field sites are not all Pages.
+    assert b'Live site' in client.get('/static/js/projects.js').data
     assert b'repo-card-hint' not in resp.data
 
 

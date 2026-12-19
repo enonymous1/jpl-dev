@@ -1,34 +1,88 @@
 // ── Homepage Projects grid ─────────────────────────────────────────────────
-// Loads the repo inventory (via repo-loader.js), renders the grid with
-// language filter chips, search, sort, and the expand control, and
-// renders the Websites tab from the same list filtered to repos with
-// a live site. The grid shows one list in API order (sorted by last
-// key is therefore a no-op by design, not a missing feature. Filter,
-// search, and sort combine, and any change collapses the grid back to
-// the first PROJECTS_INITIAL_COUNT. Card thumbnails come from the
-// server-injected window.JPL_CONFIG.projectThumbnails map; only mapped
-// repos get a thumbnail, never a placeholder box.
+// Loads the repo inventory (via repo-loader.js), renders the curated
+// "Start here" flagship strip, the Projects grid, and the Websites tab
+// from the same list. Default order is curated: flagships first (in
+// config order), then most recently pushed. Filter, search, topic, and
+// sort combine, and any change collapses each grid back to its initial
+// count. Card thumbnails come from the server-injected
+// window.JPL_CONFIG.projectThumbnails map; only mapped repos get a
+// thumbnail, never a placeholder box.
 let selectedLanguage = 'All';
+let selectedTopic = '';
 let projectSearchQuery = '';
-let projectSortKey = 'updated';
+let projectSortKey = 'curated';
 let projectsExpanded = false;
-// How many projects show before the expand control appears. The
-// threshold is a count, not a view: it applies to the full list and
-// to any language-filtered list alike.
+// How many cards show before the expand control appears. The threshold
+// is a count, not a view: it applies to the full list and to any
+// filtered list alike.
 const PROJECTS_INITIAL_COUNT = 10;
+const WEBSITES_INITIAL_COUNT = 12;
 let allRepos = [];
 let selectedWebsiteLanguage = 'All';
+let selectedWebsiteTopic = '';
 let websiteSearchQuery = '';
-let websiteSortKey = 'web';
+let websiteSortKey = 'curated';
+let websitesExpanded = false;
 
-function renderRepoCard(repo, activeQuery = '', activeLanguage = 'All') {
+// Topic-axis filter chips: a curated set mirroring how screeners
+// actually filter ("show me the Flask work"). Counts are computed from
+// the loaded repos like the language chips, so they stay truthful; a
+// topic with no repos in the tab gets no chip.
+const CURATED_TOPICS = [
+    { topic: 'flask', label: 'Flask' },
+    { topic: 'cli', label: 'CLI tools' },
+    { topic: 'android', label: 'Android' },
+    { topic: 'github-actions', label: 'GitHub Actions' },
+    { topic: 'sqlite', label: 'SQLite' },
+    { topic: 'privacy', label: 'Privacy' },
+];
+
+function flagshipList() {
+    return (window.JPL_CONFIG && window.JPL_CONFIG.flagships) || [];
+}
+
+// Curated order: flagships first in config order, everything else by
+// last push, name as the stable tiebreak.
+function sortCuratedRepos(repos) {
+    const order = new Map(flagshipList().map((f, i) => [f.name, i]));
+    return [...repos].sort((a, b) => {
+        const ai = order.has(a.name) ? order.get(a.name) : Number.MAX_SAFE_INTEGER;
+        const bi = order.has(b.name) ? order.get(b.name) : Number.MAX_SAFE_INTEGER;
+        if (ai !== bi) return ai - bi;
+        return (b.pushed_at || '').localeCompare(a.pushed_at || '')
+            || a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    });
+}
+
+function formatUpdated(iso) {
+    if (!iso) return '';
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return '';
+    return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+// One matcher for both tabs: language, curated topic, and a search
+// haystack of name, description, language, and topics.
+function repoMatches(repo, language, query, topic) {
+    if (language !== 'All' && (repo.language || 'Other') !== language) return false;
+    if (topic && !(repo.topics || []).includes(topic)) return false;
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    const haystack = [repo.name, repo.description, repo.language, ...(repo.topics || [])]
+        .filter(Boolean).join(' ').toLowerCase();
+    return haystack.includes(q);
+}
+
+function renderRepoCard(repo, activeQuery = '', activeLanguage = 'All', why = '') {
     const githubUser = window.JPL_CONFIG.githubUser;
     const name       = escHtml(repo.name);
     const desc       = escHtml(repo.description || 'No description provided.');
     const lang       = escHtml(repo.language || '');
     const stars      = repo.stargazers_count || 0;
     const forks      = repo.forks_count || 0;
-    const topics     = (repo.topics || []).slice(0, 6).map(escHtml);
+    // Pills capped at four total (language plus top three topics) so
+    // the description keeps the card's attention.
+    const topics     = (repo.topics || []).slice(0, lang ? 3 : 4).map(escHtml);
     const githubUrl  = escHtml(repo.html_url);
 
     const isFeatured  = (repo.topics || []).includes('featured');
@@ -37,10 +91,9 @@ function renderRepoCard(repo, activeQuery = '', activeLanguage = 'All') {
         : (lang ? `<span class="badge-theme" style="flex-shrink:0">${lang}</span>` : '');
 
     // The pills are buttons, not labels: clicking one filters the grid
-    // the card sits in (see the card-pills section below) — a topic
-    // pill sets the tab's search box, the language pill sets its
-    // language filter. The pill matching the active filter carries
-    // the same .active state as the top chips.
+    // the card sits in (see the card-pills section below). The pill
+    // matching the active filter carries the same .active state as the
+    // top chips.
     const langActive = lang !== '' && lang === activeLanguage;
     const langTag = lang
         ? `<button type="button" class="badge-theme repo-tag-btn${langActive ? ' active' : ''}" data-repo-language="${lang}" aria-pressed="${langActive}"><span class="lang-dot" style="background:${langColor(repo.language)}" aria-hidden="true"></span>${lang}</button>`
@@ -48,15 +101,20 @@ function renderRepoCard(repo, activeQuery = '', activeLanguage = 'All') {
     const techTags  = [langTag, ...topics.map(t => {
         const topicActive = activeQuery.trim().toLowerCase() === t.toLowerCase();
         return `<button type="button" class="badge-theme repo-tag-btn${topicActive ? ' active' : ''}" data-repo-topic="${t}" aria-pressed="${topicActive}">${t}</button>`;
-    })].filter(Boolean).slice(0, 7).join('');
+    })].filter(Boolean).slice(0, 4).join('');
     const statsHtml = (stars + forks) > 0
         ? `<small style="color:var(--text-secondary);font-size:0.7rem;margin-left:0.25rem;">${stars > 0 ? `<i class="bi bi-star"></i>&nbsp;${stars}` : ''}${forks > 0 ? `&nbsp;<i class="bi bi-diagram-2"></i>&nbsp;${forks}` : ''}</small>`
         : '';
     const btnGithub   = `<a href="${githubUrl}" class="repo-btn" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} on GitHub"><i class="bi bi-github"></i>GitHub</a>`;
     const siteUrl = repoSiteUrl(repo, githubUser);
     const btnSite = siteUrl
-        ? `<a href="${escHtml(siteUrl)}" class="repo-btn" target="_blank" rel="noopener noreferrer" aria-label="Open Pages site for ${name}"><i class="bi bi-globe"></i>Pages site</a>`
+        ? `<a href="${escHtml(siteUrl)}" class="repo-btn" target="_blank" rel="noopener noreferrer" aria-label="Open live site for ${name}"><i class="bi bi-globe"></i>Live site</a>`
         : '';
+    // The two facts a screener checks first, on every card: is it
+    // live, is it maintained.
+    const updated = formatUpdated(repo.pushed_at);
+    const metaHtml = `<p class="repo-card-meta">${siteUrl ? '<span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live</span>' : ''}${updated ? `<span>Updated ${updated}</span>` : ''}</p>`;
+    const whyHtml = why ? `<p class="repo-card-why">${escHtml(why)}</p>` : '';
     const thumbnails = window.JPL_CONFIG.projectThumbnails || {};
     const wideThumbnails = window.JPL_CONFIG.wideThumbnails || [];
     const thumbClass = wideThumbnails.includes(repo.name)
@@ -66,7 +124,28 @@ function renderRepoCard(repo, activeQuery = '', activeLanguage = 'All') {
         ? `<img class="${thumbClass}" src="/static/${escHtml(thumbnails[repo.name])}" alt="" loading="lazy">`
         : '';
 
-    return `<div class="repo-card" data-repo-name="${name}" tabindex="0" role="button" aria-label="Preview ${name} repository" style="border-top-color:var(--primary-color)">${thumb}<div class="repo-card-body"><div class="repo-card-title"><span class="font-semibold text-sm">${name}${statsHtml}</span>${statusBadge}</div><p class="repo-card-desc">${desc}</p><div class="repo-card-footer"><div class="repo-card-tags flex flex-wrap gap-1">${techTags}</div><div class="repo-card-actions flex gap-1">${btnGithub}${btnSite}</div></div></div></div>`;
+    return `<div class="repo-card" data-repo-name="${name}" tabindex="0" role="button" aria-label="Preview ${name} repository" style="border-top-color:var(--primary-color)">${thumb}<div class="repo-card-body"><div class="repo-card-title"><span class="font-semibold text-sm">${name}${statsHtml}</span>${statusBadge}</div>${whyHtml}<p class="repo-card-desc">${desc}</p>${metaHtml}<div class="repo-card-footer"><div class="repo-card-tags flex flex-wrap gap-1">${techTags}</div><div class="repo-card-actions flex gap-1">${btnGithub}${btnSite}</div></div></div></div>`;
+}
+
+// The "Start here" strip: flagship cards in config order, each with
+// its one-line why. Shown only in the tab's default state; once the
+// visitor searches, filters, or re-sorts, the strip steps aside so
+// the grid they asked for is the whole answer.
+function renderFlagships() {
+    const strip = document.getElementById('flagship-strip');
+    const grid = document.getElementById('flagship-grid');
+    if (!strip || !grid) return;
+    const defaultState = selectedLanguage === 'All' && !selectedTopic
+        && !projectSearchQuery.trim() && projectSortKey === 'curated';
+    const cards = flagshipList()
+        .map(f => ({ repo: allRepos.find(r => r.name === f.name), why: f.why }))
+        .filter(entry => entry.repo);
+    if (!defaultState || !cards.length) {
+        strip.hidden = true;
+        return;
+    }
+    grid.innerHTML = cards.map(entry => renderRepoCard(entry.repo, '', 'All', entry.why)).join('');
+    strip.hidden = false;
 }
 
 function renderLanguageFilters(repos) {
@@ -88,9 +167,7 @@ function renderLanguageFilters(repos) {
     };
     // The All pill leads the row with the total count: the default load
     // shows every project in every language, so the default state
-    // needs a pill that says so. Clicking it clears any language
-    // filter; the toggle logic already makes that a no-op when All is
-    // already selected.
+    // needs a pill that says so.
     container.innerHTML = chip('All', repos.length, false) + langs.map(([lang, count]) => chip(lang, count, true)).join('');
     container.querySelectorAll('[data-language-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -103,35 +180,69 @@ function renderLanguageFilters(repos) {
     });
 }
 
+// Topic chips for one tab. Rebuilt on selection change so the active
+// state and counts always agree; counts come from the tab's repo set.
+function renderTopicFilters(containerId, repos, selected, attr, onPick) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = CURATED_TOPICS.map(({ topic, label }) => {
+        const count = repos.filter(r => (r.topics || []).includes(topic)).length;
+        if (!count) return '';
+        const active = topic === selected;
+        return `<button type="button" class="language-filter-btn${active ? ' active' : ''}" ${attr}="${topic}" aria-pressed="${active}">${label} <span class="lang-count">${count}</span></button>`;
+    }).join('');
+    container.querySelectorAll(`[${attr}]`).forEach(btn => {
+        btn.addEventListener('click', () => onPick(btn.getAttribute(attr)));
+    });
+}
+
+function renderProjectTopicFilters() {
+    renderTopicFilters('project-topic-filters', allRepos, selectedTopic, 'data-project-topic', (topic) => {
+        selectedTopic = selectedTopic === topic ? '' : topic;
+        projectsExpanded = false;
+        renderProjectTopicFilters();
+        renderProjects();
+    });
+}
+
+function renderWebsiteTopicFilters() {
+    const sites = allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser));
+    renderTopicFilters('website-topic-filters', sites, selectedWebsiteTopic, 'data-website-topic', (topic) => {
+        selectedWebsiteTopic = selectedWebsiteTopic === topic ? '' : topic;
+        websitesExpanded = false;
+        renderWebsiteTopicFilters();
+        renderWebsites();
+    });
+}
+
+function syncClearButtons() {
+    const projectsClear = document.getElementById('projects-search-clear');
+    if (projectsClear) projectsClear.hidden = !projectSearchQuery;
+    const websitesClear = document.getElementById('websites-search-clear');
+    if (websitesClear) websitesClear.hidden = !websiteSearchQuery;
+}
+
 function renderProjects() {
     const gridEl = document.getElementById('projects-grid');
     const expandBtn = document.getElementById('projects-expand-btn');
     if (!gridEl || !expandBtn) return;
-    const noRepos = (msg) => `<p class="col-span-full text-center py-4 text-sm" style="color:var(--text-secondary)">${msg}</p>`;
-    let filtered = selectedLanguage === 'All'
-        ? [...allRepos]
-        : allRepos.filter(r => (r.language || 'Other') === selectedLanguage);
-    const query = projectSearchQuery.trim().toLowerCase();
-    if (query) {
-        filtered = filtered.filter(r => {
-            const haystack = [r.name, r.description, ...(r.topics || [])].filter(Boolean).join(' ').toLowerCase();
-            return haystack.includes(query);
-        });
-    }
+    renderFlagships();
+    syncClearButtons();
+    let filtered = allRepos.filter(r => repoMatches(r, selectedLanguage, projectSearchQuery, selectedTopic));
     if (projectSortKey === 'name') {
         filtered.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-    } else if (projectSortKey === 'stars') {
-        // Ties (most repos have 0 stars) fall back to name order so the
-        // result is stable instead of looking shuffled.
-        filtered.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+    } else if (projectSortKey === 'updated') {
+        filtered.sort((a, b) => (b.pushed_at || '').localeCompare(a.pushed_at || '')
+            || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+    } else {
+        filtered = sortCuratedRepos(filtered);
     }
     const shown = projectsExpanded ? filtered : filtered.slice(0, PROJECTS_INITIAL_COUNT);
+    const query = projectSearchQuery.trim();
     const empty = query
-        ? `No projects match &ldquo;${escHtml(projectSearchQuery.trim())}&rdquo;. Try a different search or language.`
-        : selectedLanguage === 'All'
-            ? 'No repositories found.'
-            : `No ${escHtml(selectedLanguage)} repositories. Try a different language.`;
-    gridEl.innerHTML = shown.length ? shown.map(r => renderRepoCard(r, projectSearchQuery, selectedLanguage)).join('') : noRepos(empty);
+        ? `No projects match &ldquo;${escHtml(query)}&rdquo;. Try a different search or filter.`
+        : 'No repositories match those filters. Try clearing one.';
+    gridEl.innerHTML = shown.length ? shown.map(r => renderRepoCard(r, projectSearchQuery, selectedLanguage)).join('') : `<p class="col-span-full text-center py-4 text-sm" style="color:var(--text-secondary)">${empty}</p>`;
     const countEl = document.getElementById('projects-count');
     if (countEl) {
         countEl.textContent = filtered.length === allRepos.length
@@ -159,32 +270,27 @@ async function loadHomepageProjects() {
         if (websitesEl) websitesEl.innerHTML = gridEl.innerHTML;
         return;
     }
-    // One list, in API order (sorted by last push). The 'featured'
-    // topic still earns a card its star badge in renderRepoCard.
     allRepos = filterActiveRepos(repos, window.JPL_CONFIG.githubUser);
     window.JPL.repos = allRepos;
     renderLanguageFilters(allRepos);
+    renderProjectTopicFilters();
     renderWebsiteLanguageFilters(allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser)));
+    renderWebsiteTopicFilters();
     renderProjects();
     renderWebsites();
 }
 
-// ── Websites tab: search, sort, and language pills ──────────────────────
-// A website-grid repo matches when its language is the selected one
-// ('All' matches everything) and the query appears in its name,
-// description, or topics. A repo with no language counts as 'Other'.
-function websiteRepoMatches(repo, language, query) {
-    if (language !== 'All' && (repo.language || 'Other') !== language) return false;
-    const q = query.trim().toLowerCase();
-    if (!q) return true;
-    const haystack = [repo.name, repo.description, ...(repo.topics || [])].filter(Boolean).join(' ').toLowerCase();
-    return haystack.includes(q);
+// ── Websites tab ─────────────────────────────────────────────────────────
+// Same cards, filtered to repos with a live site, capped at
+// WEBSITES_INITIAL_COUNT with an expand control, mirroring Projects.
+function websiteRepoMatches(repo, language, query, topic = '') {
+    return repoMatches(repo, language, query, topic);
 }
 
-// Sort the Websites tab: 'web' keeps the web-first order (HTML,
-// JavaScript, TypeScript first, API order inside each group);
-// 'recent' is last-push first; 'name' is A-Z. Ties fall back to name
-// so the result is stable instead of looking shuffled.
+// Sort the Websites tab: 'curated' is flagships first then recency
+// (the default, so Python flagships are not buried under HTML
+// one-offs); 'web' keeps the old web-first order as an option;
+// 'recent' is last-push first; 'name' is A-Z.
 function sortWebsiteRepos(repos, sortKey) {
     if (sortKey === 'recent') {
         return [...repos].sort((a, b) => (b.pushed_at || '').localeCompare(a.pushed_at || '') || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
@@ -192,15 +298,15 @@ function sortWebsiteRepos(repos, sortKey) {
     if (sortKey === 'name') {
         return [...repos].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
     }
-    return sortWebsites(repos);
+    if (sortKey === 'web') {
+        return sortWebsites(repos);
+    }
+    return sortCuratedRepos(repos);
 }
 
 function renderWebsiteLanguageFilters(sites) {
     const container = document.getElementById('website-language-filters');
     if (!container) return;
-    // Chips are derived from the loaded site repos, never hardcoded:
-    // a new language in a future site gets a chip automatically, and
-    // a language with no sites gets none.
     const counts = new Map();
     sites.forEach(r => {
         const lang = r.language || 'Other';
@@ -217,47 +323,53 @@ function renderWebsiteLanguageFilters(sites) {
         btn.addEventListener('click', () => {
             const lang = btn.getAttribute('data-website-language');
             selectedWebsiteLanguage = (lang === selectedWebsiteLanguage) ? 'All' : lang;
+            websitesExpanded = false;
             syncWebsiteLanguageChips();
             renderWebsites();
         });
     });
 }
 
-// The Websites tab: the same cards, filtered to repos with a live
-// site (homepage field or GitHub Pages) and shown in full — no expand
-// control. Search, sort, and the language pills combine, mirroring
-// the Projects tab. Renders from the same allRepos list the Projects
-// tab uses, so it stays in sync with it for free.
 function renderWebsites() {
     const gridEl = document.getElementById('websites-grid');
+    const expandBtn = document.getElementById('websites-expand-btn');
     if (!gridEl) return;
+    syncClearButtons();
+    const allSites = allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser));
     const sites = sortWebsiteRepos(
-        allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser))
-            .filter(r => websiteRepoMatches(r, selectedWebsiteLanguage, websiteSearchQuery)),
+        allSites.filter(r => websiteRepoMatches(r, selectedWebsiteLanguage, websiteSearchQuery, selectedWebsiteTopic)),
         websiteSortKey,
     );
-    const noSites = (msg) => `<p class="col-span-full text-center py-4 text-sm" style="color:var(--text-secondary)">${msg}</p>`;
+    const shown = websitesExpanded ? sites : sites.slice(0, WEBSITES_INITIAL_COUNT);
     const query = websiteSearchQuery.trim();
     const empty = query
-        ? `No websites match &ldquo;${escHtml(query)}&rdquo;. Try a different search or language.`
-        : selectedWebsiteLanguage === 'All'
-            ? 'No live websites found.'
-            : `No ${escHtml(selectedWebsiteLanguage)} websites. Try a different language.`;
-    gridEl.innerHTML = sites.length ? sites.map(r => renderRepoCard(r, websiteSearchQuery, selectedWebsiteLanguage)).join('') : noSites(empty);
+        ? `No websites match &ldquo;${escHtml(query)}&rdquo;. Try a different search or filter.`
+        : 'No live websites match those filters. Try clearing one.';
+    gridEl.innerHTML = shown.length ? shown.map(r => renderRepoCard(r, websiteSearchQuery, selectedWebsiteLanguage)).join('') : `<p class="col-span-full text-center py-4 text-sm" style="color:var(--text-secondary)">${empty}</p>`;
     const countEl = document.getElementById('websites-count');
     if (countEl) {
-        const total = allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser)).length;
-        countEl.textContent = sites.length === total ? `${total} live websites` : `${sites.length} of ${total} live websites`;
+        countEl.textContent = sites.length === allSites.length
+            ? `${allSites.length} live websites`
+            : `${sites.length} of ${allSites.length} live websites`;
+    }
+    if (expandBtn) {
+        if (sites.length > WEBSITES_INITIAL_COUNT) {
+            expandBtn.hidden = false;
+            expandBtn.setAttribute('aria-expanded', String(websitesExpanded));
+            expandBtn.innerHTML = websitesExpanded
+                ? 'Show fewer <i class="bi bi-chevron-up"></i>'
+                : `Show all ${sites.length} websites <i class="bi bi-chevron-down"></i>`;
+        } else {
+            expandBtn.hidden = true;
+        }
     }
 }
 
 // ── Card pills as filters ────────────────────────────────────────────────
 // A topic pill sets the tab's search box (search already matches
-// topics, so no new matching logic is needed) and a language pill
-// sets the tab's language filter. Clicking the same pill again
-// clears it, like the top chips. The wiring is one delegated
-// listener: the cards are re-rendered on every filter change, so
-// per-card listeners would be lost on the next render.
+// topics) and a language pill sets the tab's language filter. Clicking
+// the same pill again clears it, like the top chips. One delegated
+// listener: cards re-render on every filter change.
 function toggleSearchQuery(currentQuery, topic) {
     return currentQuery.trim().toLowerCase() === topic.toLowerCase() ? '' : topic;
 }
@@ -268,21 +380,25 @@ function toggleLanguageFilter(current, lang) {
 
 // Apply a filter chosen outside the grids (the glossary modal's
 // "See it in use" buttons). Same state the card pills set, but set
-// outright instead of toggled, and the other filter cleared: the
-// modal's count assumes exactly this filter is active, so the grid
-// must show exactly that many.
+// outright instead of toggled, and the other filters cleared: the
+// modal's count assumes exactly this filter is active.
 function applySkillFilter(tab, mode, value) {
     if (tab === 'websites') {
         selectedWebsiteLanguage = mode === 'language' ? value : 'All';
         websiteSearchQuery = mode === 'search' ? value : '';
+        selectedWebsiteTopic = '';
+        websitesExpanded = false;
         syncWebsiteLanguageChips();
+        renderWebsiteTopicFilters();
         const input = document.getElementById('websites-search');
         if (input) input.value = websiteSearchQuery;
         renderWebsites();
     } else {
         selectedLanguage = mode === 'language' ? value : 'All';
         projectSearchQuery = mode === 'search' ? value : '';
+        selectedTopic = '';
         syncLanguageChips();
+        renderProjectTopicFilters();
         const input = document.getElementById('projects-search');
         if (input) input.value = projectSearchQuery;
         projectsExpanded = false;
@@ -290,9 +406,6 @@ function applySkillFilter(tab, mode, value) {
     }
 }
 
-// Refresh the top language chips' active state from the current
-// selection, without re-rendering them. Shared by the chip click
-// handlers and the card-pill handler below.
 function syncLanguageChips() {
     const container = document.getElementById('language-filters');
     if (!container) return;
@@ -320,8 +433,19 @@ if (typeof document !== 'undefined') {
         projectsExpanded = !projectsExpanded;
         renderProjects();
     });
+    document.getElementById('websites-expand-btn')?.addEventListener('click', () => {
+        websitesExpanded = !websitesExpanded;
+        renderWebsites();
+    });
     document.getElementById('projects-search')?.addEventListener('input', (e) => {
         projectSearchQuery = e.target.value;
+        projectsExpanded = false;
+        renderProjects();
+    });
+    document.getElementById('projects-search-clear')?.addEventListener('click', () => {
+        projectSearchQuery = '';
+        const input = document.getElementById('projects-search');
+        if (input) { input.value = ''; input.focus(); }
         projectsExpanded = false;
         renderProjects();
     });
@@ -332,17 +456,32 @@ if (typeof document !== 'undefined') {
     });
     document.getElementById('websites-search')?.addEventListener('input', (e) => {
         websiteSearchQuery = e.target.value;
+        websitesExpanded = false;
+        renderWebsites();
+    });
+    document.getElementById('websites-search-clear')?.addEventListener('click', () => {
+        websiteSearchQuery = '';
+        const input = document.getElementById('websites-search');
+        if (input) { input.value = ''; input.focus(); }
+        websitesExpanded = false;
         renderWebsites();
     });
     document.getElementById('websites-sort')?.addEventListener('change', (e) => {
         websiteSortKey = e.target.value;
+        websitesExpanded = false;
         renderWebsites();
     });
-    // Card pills filter the grid they sit in: a topic pill sets the
-    // tab's search box (and the box's value, so the filter is visible
-    // and clearable), a language pill sets the tab's language filter.
-    // The modal's own delegated click ignores clicks on buttons, so
-    // a pill click never opens the preview.
+    // Mobile filter toggle: chip rows start collapsed behind it on
+    // small screens (CSS scopes the hiding to mobile, so desktop
+    // always shows the chips whatever the class says).
+    document.querySelectorAll('[data-filter-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const wrap = document.getElementById(btn.getAttribute('data-filter-toggle'));
+            if (!wrap) return;
+            const collapsed = wrap.classList.toggle('filters-collapsed');
+            btn.setAttribute('aria-expanded', String(!collapsed));
+        });
+    });
     document.addEventListener('click', (e) => {
         const topicBtn = e.target.closest('[data-repo-topic]');
         const langBtn = topicBtn ? null : e.target.closest('[data-repo-language]');
@@ -355,6 +494,7 @@ if (typeof document !== 'undefined') {
                 websiteSearchQuery = toggleSearchQuery(websiteSearchQuery, topic);
                 const input = document.getElementById('websites-search');
                 if (input) input.value = websiteSearchQuery;
+                websitesExpanded = false;
                 renderWebsites();
             } else {
                 projectSearchQuery = toggleSearchQuery(projectSearchQuery, topic);
@@ -367,12 +507,13 @@ if (typeof document !== 'undefined') {
             const lang = langBtn.getAttribute('data-repo-language');
             if (inWebsites) {
                 selectedWebsiteLanguage = toggleLanguageFilter(selectedWebsiteLanguage, lang);
+                websitesExpanded = false;
                 syncWebsiteLanguageChips();
                 renderWebsites();
             } else {
                 selectedLanguage = toggleLanguageFilter(selectedLanguage, lang);
-                syncLanguageChips();
                 projectsExpanded = false;
+                syncLanguageChips();
                 renderProjects();
             }
         }
@@ -381,5 +522,9 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { websiteRepoMatches, sortWebsiteRepos, toggleSearchQuery, toggleLanguageFilter, renderRepoCard };
+    module.exports = {
+        websiteRepoMatches, sortWebsiteRepos, sortCuratedRepos, repoMatches,
+        formatUpdated, toggleSearchQuery, toggleLanguageFilter, renderRepoCard,
+        CURATED_TOPICS, WEBSITES_INITIAL_COUNT,
+    };
 }

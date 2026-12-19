@@ -377,7 +377,7 @@ global.sortWebsites = loader.sortWebsites;
 global.langColor = loader.langColor;
 global.repoSiteUrl = loader.repoSiteUrl;
 global.window = { JPL_CONFIG: { githubUser: 'enonymous1', projectThumbnails: {}, wideThumbnails: [] } };
-const { websiteRepoMatches, sortWebsiteRepos, toggleSearchQuery, toggleLanguageFilter, renderRepoCard } = require('../../static/js/projects.js');
+const { websiteRepoMatches, sortWebsiteRepos, sortCuratedRepos, repoMatches, formatUpdated, toggleSearchQuery, toggleLanguageFilter, renderRepoCard } = require('../../static/js/projects.js');
 
 test('websiteRepoMatches filters by language and searches name, description, and topics', () => {
     const repo = { name: 'whenwhere-drone-light-shows', description: 'Drone light shows in Charlottesville', language: 'JavaScript', topics: ['drone-light-show', 'canvas'] };
@@ -395,7 +395,7 @@ test('websiteRepoMatches filters by language and searches name, description, and
     assert.equal(websiteRepoMatches(untyped, 'All', ''), true);
 });
 
-test('sortWebsiteRepos keeps web languages first by default, and sorts by recency or name', () => {
+test('sortWebsiteRepos sorts curated, web-first, by recency, or by name', () => {
     const repos = [
         { name: 'py-tool', language: 'Python', pushed_at: '2026-11-25T00:00:00Z' },
         { name: 'js-site', language: 'JavaScript', pushed_at: '2026-11-20T00:00:00Z' },
@@ -405,6 +405,35 @@ test('sortWebsiteRepos keeps web languages first by default, and sorts by recenc
     assert.deepEqual(sortWebsiteRepos(repos, 'web').map((r) => r.name), ['js-site', 'html-site', 'ts-site', 'py-tool']);
     assert.deepEqual(sortWebsiteRepos(repos, 'recent').map((r) => r.name), ['py-tool', 'html-site', 'js-site', 'ts-site']);
     assert.deepEqual(sortWebsiteRepos(repos, 'name').map((r) => r.name), ['html-site', 'js-site', 'py-tool', 'ts-site']);
+    // Curated with no flagships configured is recency order.
+    assert.deepEqual(sortWebsiteRepos(repos, 'curated').map((r) => r.name), ['py-tool', 'html-site', 'js-site', 'ts-site']);
+});
+
+test('sortCuratedRepos puts flagships first in config order, then recency', () => {
+    global.window.JPL_CONFIG.flagships = [{ name: 'old-flagship', why: 'w' }, { name: 'new-flagship', why: 'w' }];
+    try {
+        const repos = [
+            { name: 'fresh', pushed_at: '2026-12-18T00:00:00Z' },
+            { name: 'new-flagship', pushed_at: '2026-12-17T00:00:00Z' },
+            { name: 'old-flagship', pushed_at: '2026-11-01T00:00:00Z' },
+            { name: 'stale', pushed_at: '2026-10-01T00:00:00Z' },
+        ];
+        assert.deepEqual(sortCuratedRepos(repos).map((r) => r.name),
+            ['old-flagship', 'new-flagship', 'fresh', 'stale']);
+    } finally {
+        delete global.window.JPL_CONFIG.flagships;
+    }
+});
+
+test('repoMatches searches language and filters by curated topic', () => {
+    const repo = { name: 'tool', description: 'A tool', language: 'Python', topics: ['flask', 'cli'] };
+    assert.equal(repoMatches(repo, 'All', 'python', ''), true);
+    assert.equal(repoMatches(repo, 'All', '', 'flask'), true);
+    assert.equal(repoMatches(repo, 'All', '', 'android'), false);
+    assert.equal(repoMatches(repo, 'Python', 'flask', 'cli'), true);
+    assert.equal(formatUpdated('2026-12-17T06:41:11Z'), 'Dec 2026');
+    assert.equal(formatUpdated(''), '');
+    assert.equal(formatUpdated('not-a-date'), '');
 });
 
 test('card pill toggles set the topic search or clear it, and the language filter or All', () => {
@@ -438,6 +467,29 @@ test('renderRepoCard renders topic and language pills as filter buttons', () => 
     assert.match(active, /data-repo-topic="qr-code" aria-pressed="true"/);
     assert.match(active, /data-repo-language="TypeScript" aria-pressed="true"/);
     assert.match(active, /data-repo-topic="parser" aria-pressed="false"/);
+    // Live badge on cards with a site.
+    assert.match(html, /live-badge/);
+});
+
+test('renderRepoCard caps pills at four and shows the updated month', () => {
+    const repo = {
+        name: 'many-topics',
+        description: 'Lots of topics',
+        language: 'Python',
+        topics: ['one', 'two', 'three', 'four', 'five'],
+        html_url: 'https://github.com/enonymous1/many-topics',
+        homepage: '',
+        has_pages: false,
+        pushed_at: '2026-12-02T00:00:00Z',
+        stargazers_count: 0,
+        forks_count: 0,
+    };
+    const html = renderRepoCard(repo);
+    assert.equal((html.match(/repo-tag-btn/g) || []).length, 4);
+    assert.match(html, /Updated Dec 2026/);
+    assert.doesNotMatch(html, /live-badge/);
+    const flagship = renderRepoCard(repo, '', 'All', 'Why it matters.');
+    assert.match(flagship, /repo-card-why">Why it matters\.</);
 });
 
 const { VCARD_TABS } = require('../../static/js/tabs.js');

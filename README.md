@@ -163,14 +163,17 @@ does not deploy.
   direct link and a no-JavaScript fallback. No phone number by design:
   it stays unpublished, and a downloadable file publishes it just as
   much as the page would.
-- **GitHub-driven Projects** — The Projects tab shows the full repo
-  inventory with a search box, sort control (recently updated, name,
-  stars), and GitHub-style language filter chips (color dot + count)
-  derived from the loaded repos, never hardcoded. The first 10 projects
-  show, with a Show-all expand control. Clicking a card opens a preview
-  modal with the README rendered in the browser (fetched on open,
-  cached for the session), repo metadata, and labeled GitHub / Pages
-  site buttons. Mermaid fences in READMEs render as diagrams, the way
+- **GitHub-driven Projects** — The Projects tab leads with a curated
+  "Start here" strip of six flagship projects, then the full repo
+  inventory with a search box, sort control (flagships first, recently
+  updated, name), GitHub-style language filter chips (color dot +
+  count) derived from the loaded repos, and a curated topic-chip row
+  (Flask, CLI tools, Android, and similar). The first 10 projects
+  show, with a Show-all expand control. Cards carry a Live badge and
+  last-updated month. Clicking a card opens a preview modal that leads
+  with the card thumbnail and an Open-live-site action, then the README
+  rendered in the browser (fetched on open, cached for the session),
+  repo metadata, and labeled GitHub / Live site buttons. Mermaid fences in READMEs render as diagrams, the way
   GitHub shows them: the library is vendored (`static/vendor/`) and
   lazy-loaded only when a modal README actually contains one, in the
   site's current theme, with the diagram source as the fallback. Sixty-three repos carry thumbnail images, real screenshots
@@ -182,9 +185,9 @@ does not deploy.
 
 ![Preview modal — README rendered in the browser](screenshots/modal.png)
 
-- **Websites tab** — The project list filtered to repos with a live website (a homepage URL or a GitHub Pages site), shown in full with every card leading with its thumbnail. Clicking a card opens the same preview modal, with the README and a visit-site button. Web languages (HTML, JavaScript, TypeScript) sort first, then the rest, recently updated within each group.
+- **Websites tab** — The project list filtered to repos with a live website (a homepage URL or a GitHub Pages site), flagships first by default, capped at 12 cards with a Show-all expand control, and the same search, language, and topic filters as Projects. Clicking a card opens the same preview modal.
 
-![Websites tab — every project with a live site, each card leading with its preview](screenshots/websites.png)
+![Websites tab — live sites, flagships first, each card leading with its preview](screenshots/websites.png)
 
 - **Curriculum Vitae tab** — Headline, summary, experience, education,
   certifications, top skills, and languages, with a Print / Save as PDF

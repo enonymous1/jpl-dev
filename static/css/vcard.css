@@ -1840,6 +1840,158 @@ body.repo-modal-open {
     border-color: var(--primary-color);
 }
 
+/* Tab intro line, flagship strip, and card hierarchy (2026-12-19
+   audit): one orienting sentence per tab, the curated shortlist
+   above the full grid, and the live/maintained facts on every card. */
+.tab-intro {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0 0 14px;
+    max-width: 62ch;
+}
+
+.flagship-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 18px 0 10px;
+}
+
+.flagship-strip[hidden] {
+    display: none;
+}
+
+.repo-card-why {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0 0 4px;
+}
+
+.repo-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 0 0 8px;
+}
+
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+.tab-count {
+    margin: 0 0 10px;
+}
+
+.topic-filters {
+    margin-top: -4px;
+}
+
+/* Search clear button: appears only while a query is active. */
+.search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.search-clear:hover {
+    color: var(--text-color);
+    background: var(--bg-secondary);
+}
+
+.search-clear[hidden] {
+    display: none;
+}
+
+/* Filter toggle is a mobile control; desktop always shows the chips. */
+.filter-toggle {
+    display: none;
+}
+
+/* Modal thumbnail hero: visual proof above the README text. */
+.repo-modal-hero {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.repo-modal-hero-wide {
+    aspect-ratio: 9 / 4;
+}
+
+@media (max-width: 800px) {
+    /* Search, sort, filter toggle, and count stick under the fixed
+       mobile header while the grid scrolls; chip rows collapse
+       behind the toggle so the first card lands in the first
+       viewport. */
+    .tab-controls {
+        position: sticky;
+        top: 56px;
+        z-index: 5;
+        background: var(--bg-color);
+        padding: 8px 0 2px;
+    }
+
+    .filter-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: var(--bg-color);
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .filter-toggle .bi-chevron-down {
+        transition: transform 0.2s ease;
+    }
+
+    .filter-toggle[aria-expanded='true'] .bi-chevron-down {
+        transform: rotate(180deg);
+    }
+
+    .tab-controls.filters-collapsed .language-filters {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-toggle .bi-chevron-down {
+        transition: none;
+    }
+}
+
 /* ── Contact: map + form, like the demo's Contact card ─────────────────── */
 .contact-map {
     position: relative;

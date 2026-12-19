@@ -192,24 +192,35 @@
 
             <section id="vcard-projects" data-vcard-section="projects" role="tabpanel" hidden>
                 <h2 class="vcard-section-title">Projects</h2>
-                <div class="projects-controls">
-                    <label class="projects-search-wrap">
-                        <i class="bi bi-search" aria-hidden="true"></i>
-                        <input type="search" id="projects-search" placeholder="Search projects..." aria-label="Search projects">
-                    </label>
-                    <label class="projects-sort-wrap">
-                        <span aria-hidden="true">Sort</span>
-                        <select id="projects-sort" aria-label="Sort projects">
-                            <option value="updated" selected>Recently updated</option>
-                            <option value="name">Name A&ndash;Z</option>
-                            <option value="stars">Most stars</option>
-                        </select>
-                    </label>
+                <p class="tab-intro">Start with the six flagships, then browse the full public archive below.</p>
+                <div id="flagship-strip" class="flagship-strip" hidden>
+                    <h3 class="flagship-heading">Start here</h3>
+                    <div id="flagship-grid" class="projects-content grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
-                <div id="language-filters" class="language-filters" role="group" aria-label="Filter projects by language">
-                    <button type="button" class="language-filter-btn active" data-language-filter="All" aria-pressed="true">All</button>
+                <h3 class="flagship-heading">All projects</h3>
+                <div class="tab-controls filters-collapsed" id="projects-controls">
+                    <div class="projects-controls">
+                        <label class="projects-search-wrap">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" id="projects-search" placeholder="Search projects..." aria-label="Search projects">
+                            <button type="button" class="search-clear" id="projects-search-clear" aria-label="Clear project search" hidden><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                        </label>
+                        <label class="projects-sort-wrap">
+                            <span aria-hidden="true">Sort</span>
+                            <select id="projects-sort" aria-label="Sort projects">
+                                <option value="curated" selected>Start here first</option>
+                                <option value="updated">Recently updated</option>
+                                <option value="name">Name A&ndash;Z</option>
+                            </select>
+                        </label>
+                        <button type="button" class="filter-toggle" data-filter-toggle="projects-controls" aria-expanded="false">Filters <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    </div>
+                    <p id="projects-count" class="text-sm tab-count" style="color:var(--text-secondary)" aria-live="polite"></p>
+                    <div id="language-filters" class="language-filters" role="group" aria-label="Filter projects by language">
+                        <button type="button" class="language-filter-btn active" data-language-filter="All" aria-pressed="true">All</button>
+                    </div>
+                    <div id="project-topic-filters" class="language-filters topic-filters" role="group" aria-label="Filter projects by topic"></div>
                 </div>
-                <p id="projects-count" class="text-sm" style="color:var(--text-secondary)" aria-live="polite"></p>
                 <div id="projects-grid" class="projects-content grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="col-span-full text-center py-6 text-sm" style="color:var(--text-secondary)">
                         <div class="inline-block w-4 h-4 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin mr-2"></div>Loading from GitHub...
@@ -224,29 +235,39 @@
 
             <section id="vcard-websites" data-vcard-section="websites" role="tabpanel" hidden>
                 <h2 class="vcard-section-title">Websites</h2>
-                <div class="projects-controls">
-                    <label class="projects-search-wrap">
-                        <i class="bi bi-search" aria-hidden="true"></i>
-                        <input type="search" id="websites-search" placeholder="Search websites..." aria-label="Search websites">
-                    </label>
-                    <label class="projects-sort-wrap">
-                        <span aria-hidden="true">Sort</span>
-                        <select id="websites-sort" aria-label="Sort websites">
-                            <option value="web" selected>Web first</option>
-                            <option value="recent">Recently updated</option>
-                            <option value="name">Name A&ndash;Z</option>
-                        </select>
-                    </label>
+                <p class="tab-intro">Live demos and deployed sites from these repos. The flagships lead; expand for the full set.</p>
+                <div class="tab-controls filters-collapsed" id="websites-controls">
+                    <div class="projects-controls">
+                        <label class="projects-search-wrap">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" id="websites-search" placeholder="Search websites..." aria-label="Search websites">
+                            <button type="button" class="search-clear" id="websites-search-clear" aria-label="Clear website search" hidden><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                        </label>
+                        <label class="projects-sort-wrap">
+                            <span aria-hidden="true">Sort</span>
+                            <select id="websites-sort" aria-label="Sort websites">
+                                <option value="curated" selected>Start here first</option>
+                                <option value="recent">Recently updated</option>
+                                <option value="web">Web first</option>
+                                <option value="name">Name A&ndash;Z</option>
+                            </select>
+                        </label>
+                        <button type="button" class="filter-toggle" data-filter-toggle="websites-controls" aria-expanded="false">Filters <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    </div>
+                    <p id="websites-count" class="text-sm tab-count" style="color:var(--text-secondary)" aria-live="polite"></p>
+                    <div id="website-language-filters" class="language-filters" role="group" aria-label="Filter websites by language">
+                        <button type="button" class="language-filter-btn active" data-website-language="All" aria-pressed="true">All</button>
+                    </div>
+                    <div id="website-topic-filters" class="language-filters topic-filters" role="group" aria-label="Filter websites by topic"></div>
                 </div>
-                <div id="website-language-filters" class="language-filters" role="group" aria-label="Filter websites by language">
-                    <button type="button" class="language-filter-btn active" data-website-language="All" aria-pressed="true">All</button>
-                </div>
-                <p id="websites-count" class="text-sm" style="color:var(--text-secondary)" aria-live="polite"></p>
                 <div id="websites-grid" class="projects-content grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="col-span-full text-center py-6 text-sm" style="color:var(--text-secondary)">
                         <div class="inline-block w-4 h-4 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin mr-2"></div>Loading from GitHub...
                     <noscript><p class="text-sm" style="color:var(--text-secondary)">Websites load from GitHub, which needs JavaScript. See all repositories on GitHub instead.</p></noscript>
                     </div>
+                </div>
+                <div class="projects-expand-wrap">
+                    <button type="button" id="websites-expand-btn" class="projects-expand-btn" aria-expanded="false" hidden></button>
                 </div>
             </section>
 
@@ -495,7 +516,8 @@ window.JPL_CONFIG = {
     githubUser: {{ github_user | tojson }},
     contactEmail: {{ contact_email | tojson }},
     projectThumbnails: {{ project_thumbnails | tojson }},
-    wideThumbnails: {{ wide_thumbnails | tojson }}
+    wideThumbnails: {{ wide_thumbnails | tojson }},
+    flagships: {{ flagship_projects | tojson }}
 };
 window.GLOSSARY_DATA = {terms: {{ glossary_data | tojson }}, roles: {{ role_definitions | tojson }}, services: {{ service_demos | tojson }}};
 window.SERVICES_DATA = {{ services_data | tojson }};

@@ -27,6 +27,7 @@ from flask_frozen import Freezer
 from config.blog import load_posts, posts_for_tag, related_posts, tag_counts, tag_url_path
 from config.projects import (
     ABOUT_ME,
+    FLAGSHIP_PROJECTS,
     GLOSSARY,
     LOCATION_FACTS,
     POKEMON_GO,
@@ -253,6 +254,7 @@ def create_app():
             resume_education=RESUME_EDUCATION,
             resume_education_note=RESUME_EDUCATION_NOTE,
             project_thumbnails=PROJECT_THUMBNAILS,
+            flagship_projects=FLAGSHIP_PROJECTS,
             wide_thumbnails=sorted(WIDE_THUMBNAILS),
             video_sections=VIDEO_SECTIONS,
             services=SERVICES,

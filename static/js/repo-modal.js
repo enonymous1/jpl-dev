@@ -142,15 +142,25 @@ function openRepoModal(name) {
     if (repo.size) stats.push(`<span>${formatRepoSize(repo.size)}</span>`);
     if (license) stats.push(`<span>${escHtml(license)}</span>`);
     const homepage = repoSiteUrl(repo, githubUser);
+    // Demo-first: the mapped thumbnail (same map the cards use) opens
+    // the modal as visual proof, and the live site is the primary
+    // action when one exists. No mapped thumbnail, no hero: never a
+    // placeholder box.
+    const thumbnails = window.JPL_CONFIG.projectThumbnails || {};
+    const wideThumbnails = window.JPL_CONFIG.wideThumbnails || [];
+    const hero = thumbnails[repo.name]
+        ? `<img class="repo-modal-hero${wideThumbnails.includes(repo.name) ? ' repo-modal-hero-wide' : ''}" src="/static/${escHtml(thumbnails[repo.name])}" alt="Screenshot of ${escHtml(repo.name)}">`
+        : '';
     document.getElementById('repo-modal-content').innerHTML = `
+        ${hero}
         <p class="repo-modal-kicker">${lang ? `<span class="badge-theme"><span class="lang-dot" style="background:${langColor(lang)}" aria-hidden="true"></span>${escHtml(lang)}</span>` : ''}<span>${escHtml(repo.full_name || repo.name)}</span></p>
         <h3 id="repo-modal-title" class="repo-modal-title">${escHtml(repo.name)}</h3>
         <p class="repo-modal-desc">${escHtml(repo.description || 'No description provided.')}</p>
         ${stats.length ? `<div class="repo-modal-meta">${stats.join('')}</div>` : ''}
         ${topics.length ? `<div class="repo-modal-topics">${topics.map(t => `<span class="badge-theme">${t}</span>`).join('')}</div>` : ''}
         <div class="repo-modal-actions">
-            <a class="repo-modal-action repo-modal-action--primary" href="${escHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> View on GitHub</a>
-            ${homepage ? `<a class="repo-modal-action" href="${escHtml(homepage)}" target="_blank" rel="noopener noreferrer">Visit site &rarr;</a>` : ''}
+            ${homepage ? `<a class="repo-modal-action repo-modal-action--primary" href="${escHtml(homepage)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe"></i> Open live site</a>` : ''}
+            <a class="repo-modal-action${homepage ? '' : ' repo-modal-action--primary'}" href="${escHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> View on GitHub</a>
             <button type="button" class="repo-modal-action" data-clone-url="https://github.com/${githubUser}/${escHtml(repo.name)}.git">Copy clone URL</button>
         </div>
         <h4 class="repo-modal-readme-heading">README</h4>

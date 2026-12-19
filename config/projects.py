@@ -77,6 +77,41 @@ ABOUT_ME = AboutMe(
 )
 
 # ========================================================================
+# FLAGSHIP PROJECTS ("Start here" strip, Projects tab)
+# ========================================================================
+# Curated shortlist in display order, each with a one-line why. This
+# is opinion, labeled as curation on the page; no metrics are claimed.
+# The six are the higher-pay audit's recommended set. A name that
+# leaves the snapshot simply does not render (the strip is built from
+# the loaded repos), so a rename degrades to five cards, not an error.
+FLAGSHIP_PROJECTS = [
+    {
+        'name': 'gmail-forensic-toolkit',
+        'why': 'Local-first email archive and forensic viewer, built for real mailbox scale.',
+    },
+    {
+        'name': 'exif-scrub',
+        'why': 'Client-side photo metadata editor: privacy enforced by architecture, not policy.',
+    },
+    {
+        'name': 'carrier-bill-dashboard',
+        'why': 'Parses years of carrier bill PDFs entirely in the browser.',
+    },
+    {
+        'name': 'kalshi-recorder',
+        'why': 'Market-data recorder writing validated order-book snapshots to Parquet.',
+    },
+    {
+        'name': 'planisphere',
+        'why': 'React and TypeScript globe that unrolls into a population-density choropleth.',
+    },
+    {
+        'name': 'sms-toolkit',
+        'why': 'Deduplicates a decade-plus SMS archive into SQLite, with a messaging-style viewer.',
+    },
+]
+
+# ========================================================================
 # PROJECT THUMBNAILS
 # ========================================================================
 # Card thumbnails, by repo name. Only mapped repos show a thumbnail;
