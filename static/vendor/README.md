@@ -41,15 +41,15 @@
 
 ## simple-icons/
 
-- **What:** Brand icons (23 SVGs, brand-colored) shown beside the
+- **What:** Brand icons (28 SVGs, brand-colored) shown beside the
   title in skill/glossary modals, e.g. the Git mark next to "Git".
-- **Version:** 16.41.0 (downloaded 2026-12-15)
+- **Version:** 16.41.0 (downloaded 2026-12-15; MCP, DuckDB, PyTorch, Polars, and Google Apps Script added 2026-12-19)
 - **Source:** https://cdn.simpleicons.org/<slug> per icon
 - **License:** CC0 1.0 (https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md);
   brand marks remain their owners' trademarks, used nominatively.
-- **Why vendored:** zero third-party requests; only the 23 icons the
+- **Why vendored:** zero third-party requests; only the 28 icons the
   glossary references are kept. Terms Simple Icons carries no mark
-  for (Java, SwiftUI, Windows, Unix, Playwright, AWS, and the
+  for (Java, SwiftUI, Windows, Playwright, AWS, LightGBM, PowerShell, and the
   leadership terms) show text-only modals.
 - **Updating:** re-download the referenced slugs, keep filenames,
   update version/date above.

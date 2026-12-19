@@ -44,28 +44,33 @@ ABOUT_ME = AboutMe(
         ToolGroup(
             'Languages',
             'bi-file-code',
-            ['Python', 'JavaScript', 'TypeScript', 'Java', 'Kotlin', 'Swift'],
+            ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'Swift', 'Java', 'PowerShell'],
         ),
         ToolGroup(
-            'Automation & Data',
-            'bi-gear',
-            ['Flask', 'GitHub Actions', 'Playwright', 'Pandas', 'SQLite', 'Parquet'],
+            'AI & Data',
+            'bi-cpu',
+            ['MCP', 'PyTorch', 'LightGBM', 'Polars', 'Pandas', 'DuckDB', 'Parquet', 'SQLite'],
         ),
-        ToolGroup('Mobile', 'bi-phone', ['Flutter', 'React Native', 'Compose', 'SwiftUI']),
+        ToolGroup(
+            'Web & Automation',
+            'bi-gear',
+            ['React', 'Flask', 'GitHub Actions', 'Playwright', 'Google Apps Script'],
+        ),
+        ToolGroup('Mobile', 'bi-phone', ['Flutter', 'Compose', 'SwiftUI']),
         ToolGroup(
             'Infrastructure',
             'bi-hdd-stack',
-            ['Docker', 'Unraid', 'AWS', 'Firebase'],
+            ['Docker', 'AWS', 'Firebase', 'Unraid'],
         ),
         ToolGroup(
             'Operating Systems',
             'bi-display',
-            ['Windows', 'macOS', 'Linux', 'Unix', 'Android', 'iOS'],
+            ['Windows', 'Linux', 'macOS', 'Android', 'iOS'],
         ),
         ToolGroup(
             'Leadership',
             'bi-people',
-            ['Team Building', 'Agile', 'Project Management', 'Mentorship'],
+            ['Project Management', 'Agile', 'Team Building', 'Mentorship'],
         ),
         ToolGroup('Tools', 'bi-tools', ['Git', 'GitHub', 'Jira']),
     ],
@@ -397,12 +402,6 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'https://www.linux.org/',
         icon='linux',
     ),
-    'Unix': GlossaryEntry(
-        'The family of multitasking operating systems originating at Bell '
-        'Labs; its shell, permissions, and process model underpin Linux '
-        'and macOS.',
-        'https://www.opengroup.org/unix',
-    ),
     'Flask': GlossaryEntry(
         'A lightweight Python web framework for building web applications '
         'and APIs, providing the core tools and leaving the rest to '
@@ -461,12 +460,6 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'from a single Dart codebase.',
         'https://flutter.dev/',
         icon='flutter',
-    ),
-    'React Native': GlossaryEntry(
-        "Meta's framework for building native mobile apps with JavaScript "
-        'and React, sharing code between iOS and Android.',
-        'https://reactnative.dev/',
-        icon='react',
     ),
     'Docker': GlossaryEntry(
         'A platform for packaging software and its dependencies into '
@@ -537,6 +530,61 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         icon='jira',
         example_url=_JIRA_EXAMPLE_URL,
         example_label=_JIRA_EXAMPLE_LABEL,
+    ),
+    'React': GlossaryEntry(
+        'A JavaScript library for building user interfaces from '
+        'components; as a skill, structuring interactive front ends with '
+        'typed props, state, and reusable views.',
+        'https://react.dev/',
+        icon='react',
+    ),
+    'MCP': GlossaryEntry(
+        'Model Context Protocol, an open protocol that lets AI assistants '
+        'call tools and read data from local or remote servers through a '
+        'standard interface; as a skill, exposing a tool safely with a '
+        'narrow, read-only surface.',
+        'https://modelcontextprotocol.io/',
+        icon='modelcontextprotocol',
+    ),
+    'DuckDB': GlossaryEntry(
+        'An in-process analytical SQL database that queries Parquet and '
+        'CSV files directly; as a skill, building local analytics over '
+        'recorded datasets without running a database server.',
+        'https://duckdb.org/',
+        icon='duckdb',
+    ),
+    'PyTorch': GlossaryEntry(
+        'An open-source deep learning framework; as a skill, training '
+        'and evaluating models inside a disciplined backtesting pipeline '
+        'with no-lookahead rules.',
+        'https://pytorch.org/',
+        icon='pytorch',
+    ),
+    'Polars': GlossaryEntry(
+        'A fast DataFrame library written in Rust with lazy query '
+        'execution; as a skill, reshaping and aggregating datasets too '
+        'large or too slow for row-by-row Python.',
+        'https://pola.rs/',
+        icon='polars',
+    ),
+    'LightGBM': GlossaryEntry(
+        'A gradient boosting framework for tabular data; as a skill, '
+        'training fast tree models and judging them on out-of-sample '
+        'results rather than training fit.',
+        'https://lightgbm.readthedocs.io/',
+    ),
+    'Google Apps Script': GlossaryEntry(
+        "Google's JavaScript platform for automating Sheets, Drive, and "
+        'Gmail; as a skill, building form backends, watchlists, and '
+        "scheduled jobs inside a client's existing Google Workspace.",
+        'https://developers.google.com/apps-script',
+        icon='googleappsscript',
+    ),
+    'PowerShell': GlossaryEntry(
+        "Microsoft's shell and scripting language for Windows "
+        'administration; as a skill, automating account, mailbox, and '
+        'machine setup tasks that would otherwise be manual clicks.',
+        'https://learn.microsoft.com/powershell/',
     ),
 }
 

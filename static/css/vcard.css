@@ -2227,6 +2227,16 @@ html[data-theme="dark"] .location-map iframe {
 .build-card-stats {
     margin-top: 8px;
 }
+/* Contributions: equal-height pair, stats pinned to the bottom. */
+.contrib-cards .build-card { display: flex; flex-direction: column; }
+.contrib-cards .build-card-footer { margin-top: auto; }
+/* Compact floating tooltip for sidebar contact/social links: label
+   plus destination, on hover and keyboard focus. The browser status
+   bar still shows the raw URL; pages cannot remove or restyle it. */
+.vcard-tooltip--compact { width: auto; max-width: 240px; white-space: nowrap; }
+.vcard-tooltip--above { top: auto; bottom: calc(100% + 8px); transform: translateY(4px); }
+.vcard-tooltip-wrap:hover .vcard-tooltip--above,
+.vcard-tooltip-wrap:focus-within .vcard-tooltip--above { transform: translateY(0); }
 
 /* Links inside cards read as links: Tailwind's preflight strips the
    default link color and underline, so cards state it explicitly. */

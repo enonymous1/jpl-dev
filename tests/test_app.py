@@ -1240,7 +1240,7 @@ def test_glossary_covers_every_tool_pill():
     from config.projects import ABOUT_ME, GLOSSARY
 
     pills = [tool for group in ABOUT_ME.tool_groups for tool in group.tools]
-    assert len(pills) == 33
+    assert len(pills) == 39
     assert set(GLOSSARY) == set(pills)
     for term, entry in GLOSSARY.items():
         assert entry.definition.strip(), term
@@ -1254,7 +1254,7 @@ def test_glossary_icons_are_vendored_files(client):
 
     icons_dir = Path(__file__).parent.parent / 'static' / 'vendor' / 'simple-icons'
     referenced = {entry.icon for entry in GLOSSARY.values() if entry.icon}
-    assert len(referenced) == 23
+    assert len(referenced) == 28
     for slug in referenced:
         assert (icons_dir / f'{slug}.svg').is_file(), slug
     # No orphan vendored icons, and no external icon URLs in the data.
@@ -1263,7 +1263,14 @@ def test_glossary_icons_are_vendored_files(client):
     assert b'/static/vendor/simple-icons/git.svg?v=' in resp.data
     assert b'cdn.simpleicons.org' not in resp.data
     # Terms with no Simple Icons brand mark stay text-only.
-    for term in ('Team Building', 'Mentorship', 'Agile', 'Project Management', 'Unix'):
+    for term in (
+        'Team Building',
+        'Mentorship',
+        'Agile',
+        'Project Management',
+        'LightGBM',
+        'PowerShell',
+    ):
         assert GLOSSARY[term].icon is None, term
 
 

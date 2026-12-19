@@ -12,9 +12,9 @@
             </div>
             <hr class="vcard-divider">
             <ul class="vcard-contact">
-                <li><i class="bi bi-github"></i> <a href="https://github.com/{{ github_user }}" target="_blank" rel="noopener noreferrer">{{ github_user }}</a></li>
-                <li><i class="bi bi-linkedin"></i> <a href="https://linkedin.com/in/{{ linkedin_slug }}" target="_blank" rel="noopener noreferrer">{{ linkedin_slug }}</a></li>
-                <li><i class="bi bi-envelope"></i> <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></li>
+                <li><i class="bi bi-github"></i> <span class="vcard-tooltip-wrap"><a href="https://github.com/{{ github_user }}" target="_blank" rel="noopener noreferrer" aria-describedby="tip-contact-github">{{ github_user }}</a><span class="vcard-tooltip vcard-tooltip--compact" role="tooltip" id="tip-contact-github">GitHub: github.com/{{ github_user }}</span></span></li>
+                <li><i class="bi bi-linkedin"></i> <span class="vcard-tooltip-wrap"><a href="https://linkedin.com/in/{{ linkedin_slug }}" target="_blank" rel="noopener noreferrer" aria-describedby="tip-contact-linkedin">{{ linkedin_slug }}</a><span class="vcard-tooltip vcard-tooltip--compact" role="tooltip" id="tip-contact-linkedin">LinkedIn: linkedin.com/in/{{ linkedin_slug }}</span></span></li>
+                <li><i class="bi bi-envelope"></i> <span class="vcard-tooltip-wrap"><a href="mailto:{{ contact_email }}" aria-describedby="tip-contact-email">{{ contact_email }}</a><span class="vcard-tooltip vcard-tooltip--compact" role="tooltip" id="tip-contact-email">Email: {{ contact_email }}</span></span></li>
                 <li><i class="bi bi-geo-alt"></i> <button type="button" class="vcard-contact-link" id="location-modal-open" aria-haspopup="dialog" aria-controls="location-modal">Fredericksburg, VA</button></li>
             </ul>
             <div class="vcard-sidebar-actions">
@@ -39,9 +39,9 @@
             </div>
             {% endfor %}            </details>
             <div class="vcard-social" aria-label="Social links">
-                <a href="https://github.com/{{ github_user }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-exit-dialog data-exit-name="GitHub" data-exit-message="Heading to my GitHub — if a project there helped you, a star or a follow means a lot."><i class="bi bi-github"></i></a>
-                <a href="https://linkedin.com/in/{{ linkedin_slug }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" data-exit-dialog data-exit-name="LinkedIn" data-exit-message="Heading to LinkedIn — feel free to connect and mention you found me here."><i class="bi bi-linkedin"></i></a>
-                <a href="mailto:{{ contact_email }}" aria-label="Email" title="Email"><i class="bi bi-envelope"></i></a>
+                <span class="vcard-tooltip-wrap"><a href="https://github.com/{{ github_user }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" aria-describedby="tip-social-github" data-exit-dialog data-exit-name="GitHub" data-exit-message="Heading to my GitHub — if a project there helped you, a star or a follow means a lot."><i class="bi bi-github"></i></a><span class="vcard-tooltip vcard-tooltip--compact vcard-tooltip--above" role="tooltip" id="tip-social-github">GitHub: github.com/{{ github_user }}</span></span>
+                <span class="vcard-tooltip-wrap"><a href="https://linkedin.com/in/{{ linkedin_slug }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" aria-describedby="tip-social-linkedin" data-exit-dialog data-exit-name="LinkedIn" data-exit-message="Heading to LinkedIn — feel free to connect and mention you found me here."><i class="bi bi-linkedin"></i></a><span class="vcard-tooltip vcard-tooltip--compact vcard-tooltip--above" role="tooltip" id="tip-social-linkedin">LinkedIn: linkedin.com/in/{{ linkedin_slug }}</span></span>
+                <span class="vcard-tooltip-wrap"><a href="mailto:{{ contact_email }}" aria-label="Email" aria-describedby="tip-social-email"><i class="bi bi-envelope"></i></a><span class="vcard-tooltip vcard-tooltip--compact vcard-tooltip--above" role="tooltip" id="tip-social-email">Email: {{ contact_email }}</span></span>
                 <button type="button" id="pokemon-modal-open" aria-haspopup="dialog" aria-controls="pokemon-modal" aria-label="Pokémon GO — Trainer {{ pokemon_go.trainer }}" title="Pokémon GO — Trainer {{ pokemon_go.trainer }}">
                     <svg class="pokemon-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                         <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
