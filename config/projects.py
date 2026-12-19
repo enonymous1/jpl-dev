@@ -233,6 +233,11 @@ PROJECT_THUMBNAILS = {
     # Pre-added 2026-12-17: demo went live before the snapshot bot
     # picked the repo up, so the guard passes when it does.
     'seo-site-auditor': 'images/project-thumbs/seo-site-auditor.png',
+    # Pre-added 2026-12-19, same reason: qr-workbench is live on
+    # Pages but not in the repo snapshot yet. The composite (dark
+    # desktop + mobile from the repo's screenshots/) doubles as the
+    # blog draft hero image.
+    'qr-workbench': 'images/project-thumbs/qr-workbench.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -309,6 +314,7 @@ WIDE_THUMBNAILS = frozenset(
         'ss-space_marine_master_crafted',
         'tech6-cv-generator',
         'vcard-workbench',
+        'qr-workbench',
         'video-optimizer-suite',
         'voice-generator',
         'walgreens-photo-prints',

@@ -1012,6 +1012,76 @@ body.repo-modal-open {
     white-space: pre;
 }
 
+/* Preview and static contact QR side by side on desktop, stacked on
+   narrow screens. The QR image is black on white in both themes on
+   purpose: inverted light-on-dark codes are refused by many phone
+   scanners, and the white quiet zone is part of the image. 255px is
+   3px per module for this version 15 code (77 modules plus quiet
+   zone), verified by decoding the shipped image back to the exact
+   vCard payload at that size. */
+.vcard-preview-qr {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin: 0 0 16px;
+}
+
+.vcard-preview-qr .vcard-preview {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.vcard-qr {
+    flex: 0 0 auto;
+    width: 255px;
+    margin: 0;
+    text-align: center;
+}
+
+.vcard-qr img {
+    display: block;
+    width: 255px;
+    height: 255px;
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.vcard-qr-link {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.vcard-qr figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+@media (max-width: 640px) {
+    .vcard-preview-qr {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .vcard-preview-qr .vcard-preview {
+        width: 100%;
+    }
+
+    .vcard-qr {
+        width: min(255px, 100%);
+    }
+
+    .vcard-qr img {
+        width: 100%;
+        height: auto;
+    }
+}
+
 .repo-modal-action--primary {
     background: var(--primary-color);
     border-color: var(--primary-color);

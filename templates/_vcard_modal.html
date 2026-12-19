@@ -4,7 +4,7 @@
      location and Pokémon modals: backdrop and close-button clicks and
      Escape close it, and focus returns to the button that opened it.
      A vCard is a contact file a phone can import into its address
-     book. The checkboxes pick which fields the download includes —
+     book. The checkboxes pick which fields the download includes:
      the name is always in, a contact without one isn't much use. The
      preview is rendered server-side with every field on, and
      vcard-modal.js re-renders it from the checkboxes as they change;
@@ -12,14 +12,22 @@
      frozen site has no live Python runtime to customize it per click.
      With JavaScript off, the download link falls back to the full
      card from /justin-lyons.vcf. Each checkbox line is rendered from
-     the same config as the route, and a test asserts they match. -->
+     the same config as the route, and a test asserts they match.
+     The QR code is a static pre-generated image
+     (static/images/contact-qr.png) encoding the full card, all six
+     fields on: it does not follow the checkboxes, and the caption
+     says so plainly. Static beats vendoring a JS QR encoder here:
+     the payload only changes when the config does, and a guard test
+     hashes the route output against the payload the image was
+     generated from, so a config change fails the suite until the
+     image is regenerated and re-verified by decoding it back. -->
 <div id="vcard-modal" class="repo-modal" hidden data-vcard-name="{{ about.name }}">
     <div class="repo-modal-backdrop" data-vcard-close></div>
     <div class="repo-modal-card" role="dialog" aria-modal="true" aria-labelledby="vcard-modal-title">
         <button type="button" id="vcard-modal-close" class="repo-modal-close" data-vcard-close aria-label="Close contact card details">&times;</button>
         <p class="repo-modal-kicker">Contact card</p>
         <h3 id="vcard-modal-title" class="repo-modal-title">Save my contact</h3>
-        <p class="vcard-intro">A vCard is a contact file your phone can import straight into its address book. Pick what to include, then download it.</p>
+        <p class="vcard-intro">A vCard is a contact file your phone can import straight into its address book. Pick what to include and download it, or scan the QR code with your phone.</p>
         <fieldset class="vcard-fields">
             <legend>Include in the download</legend>
             <label class="vcard-field"><input type="checkbox" data-vcard-line="TITLE:{{ about.badges | join(' | ') }}" checked> <span class="vcard-field-label">Job title</span> <span class="vcard-field-value">{{ about.badges | join(' | ') }}</span></label>
@@ -29,8 +37,14 @@
             <label class="vcard-field"><input type="checkbox" data-vcard-line="URL;TYPE=LinkedIn:https://linkedin.com/in/{{ linkedin_slug }}" checked> <span class="vcard-field-label">LinkedIn</span> <span class="vcard-field-value">linkedin.com/in/{{ linkedin_slug }}</span></label>
             <label class="vcard-field"><input type="checkbox" data-vcard-line="ADR;TYPE=HOME:;;Fredericksburg;VA;;;United States" checked> <span class="vcard-field-label">Location</span> <span class="vcard-field-value">Fredericksburg, VA</span></label>
         </fieldset>
-        <p class="vcard-note">Name is always included. No phone number — it stays unpublished, and a downloadable file publishes it just as much as the page would.</p>
-        <pre class="vcard-preview" id="vcard-preview" aria-label="vCard preview">{{ vcard_text }}</pre>
+        <p class="vcard-note">Name is always included. No phone number: it stays unpublished, and a downloadable file publishes it just as much as the page would.</p>
+        <div class="vcard-preview-qr">
+            <pre class="vcard-preview" id="vcard-preview" aria-label="vCard preview">{{ vcard_text }}</pre>
+            <figure class="vcard-qr">
+                <img src="{{ asset_url('images/contact-qr.png') }}" width="255" height="255" alt="QR code encoding Justin P. Lyons' full contact card: name, job title, email, website, GitHub, LinkedIn, and Fredericksburg, VA location. No phone number.">
+                <figcaption>Scan to save the <strong>full card</strong> (every field above). The QR code is static, so it does not follow the checkboxes; those only change the download. Made with <a class="vcard-qr-link" href="https://enonymous1.github.io/qr-workbench/" target="_blank" rel="noopener noreferrer">QR Workbench</a><!-- TODO: when the QR Workbench blog post publishes (draft: content/drafts/2026-12-19-qr-workbench-static-codes-exact-payloads.md), link the post here alongside the tool. -->.</figcaption>
+            </figure>
+        </div>
         <div class="repo-modal-actions">
             <a href="{{ url_for('contact_vcf') }}" class="repo-btn" id="vcard-download" download="justin-lyons.vcf">Download vCard</a>
             <p class="text-sm" style="color:var(--text-secondary)">Want one of these for yourself? I built <a class="photo-modal-link" href="https://enonymous1.github.io/vcard-workbench/" target="_blank" rel="noopener noreferrer">vcard-workbench &rarr;</a></p>

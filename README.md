@@ -158,9 +158,13 @@ does not deploy.
   dialog explaining what a vCard is, with toggles for the six fields
   (job title, email, website, GitHub, LinkedIn, location — all on by
   default, name always in), a live preview of the `.vcf` text, and the
-  download inside. The download builds the selected file in the
-  browser; the `/justin-lyons.vcf` route serves the full card as a
-  direct link and a no-JavaScript fallback. No phone number by design:
+  download inside, plus a static QR code encoding the full card for
+  scanning with a phone (it does not follow the toggles; the caption
+  says so, and a guard test hashes the card text against the payload
+  the image was generated from). The download builds the selected file
+  in the browser; the `/justin-lyons.vcf` route serves the full card
+  as a direct link and a no-JavaScript fallback. No phone number by
+  design:
   it stays unpublished, and a downloadable file publishes it just as
   much as the page would.
 - **GitHub-driven Projects** — The Projects tab leads with a curated
@@ -176,7 +180,7 @@ does not deploy.
   repo metadata, and labeled GitHub / Live site buttons. Mermaid fences in READMEs render as diagrams, the way
   GitHub shows them: the library is vendored (`static/vendor/`) and
   lazy-loaded only when a modal README actually contains one, in the
-  site's current theme, with the diagram source as the fallback. Sixty-three repos carry thumbnail images, real screenshots
+  site's current theme, with the diagram source as the fallback. Sixty-four repos carry thumbnail images, real screenshots
   from their READMEs or Pages landing pages, never placeholders. The
   Websites tab's cards use dual-shot composites: a desktop capture
   beside a mobile one, so the thumbnail shows both layouts at once.
@@ -228,9 +232,9 @@ does not deploy.
   card, the tab bar wraps, and the modals fill the viewport. The
   desktop homepage above and the phone views below are the same page.
 
-| Mobile homepage — top-nav header, contact content first | Mobile vCard modal — toggles, preview, and download fill the screen |
+| Mobile homepage — top-nav header, contact content first | Mobile vCard modal — toggles, preview, QR code, and download |
 | --- | --- |
-| ![Mobile homepage — top-nav header, contact content first](screenshots/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, and Download vCard](screenshots/mobile-vcard.png) |
+| ![Mobile homepage — top-nav header, contact content first](screenshots/mobile-homepage.png) | ![Mobile vCard modal — field toggles, live preview, contact QR code, and Download vCard](screenshots/mobile-vcard.png) |
 - **Glossary and role definitions** — Every Tools & Tech pill and every
   role pill under the name opens a modal with a short definition
   (brand icon where one exists, official source linked where there is

@@ -1846,6 +1846,43 @@ def test_vcard_modal_present_with_field_toggles(client):
     assert b'id="vcard-modal"' in tag.data
 
 
+def test_vcard_modal_contact_qr_is_static_full_card(client):
+    """The modal QR is a static image of the full card, captioned so.
+
+    It does not follow the field checkboxes (only the download does),
+    and the caption must keep saying that plainly. The image was
+    generated from the exact /justin-lyons.vcf payload and verified
+    by decoding it back character for character (jsQR, 2026-12-19);
+    this hash guard is what keeps that true: if the card config
+    changes, the hash fails until contact-qr.png is regenerated from
+    the new payload and re-verified by decoding.
+    """
+    import hashlib
+    import pathlib
+
+    resp = client.get('/')
+    assert b'class="vcard-qr"' in resp.data
+    assert b'/static/images/contact-qr.png?v=' in resp.data
+    assert b'full card' in resp.data
+    assert b'does not follow the checkboxes' in resp.data
+    assert b'No phone number' in resp.data
+    # Credit link to QR Workbench, external-link rules applied.
+    assert (
+        b'href="https://enonymous1.github.io/qr-workbench/" '
+        b'target="_blank" rel="noopener noreferrer">QR Workbench</a>'
+    ) in resp.data
+    # Alt text names the payload, not just "QR code".
+    assert b'alt="QR code encoding Justin P. Lyons' in resp.data
+    qr = pathlib.Path('static/images/contact-qr.png')
+    assert qr.is_file() and qr.stat().st_size > 0
+    assert qr.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n'
+    vcf = client.get('/justin-lyons.vcf').data
+    assert b'TEL' not in vcf
+    assert hashlib.sha256(vcf).hexdigest() == (
+        '375cc36cb8bab6139e6eea1854e90b3ae5d9e9a678abe19cea1cc7d0f824f44d'
+    ), 'card changed: regenerate static/images/contact-qr.png and re-verify by decoding'
+
+
 def test_homepage_links_to_retro_mode(client):
     resp = client.get('/')
     assert b'/retro/' in resp.data
