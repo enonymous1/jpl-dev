@@ -155,3 +155,5 @@ My order number, ticket number, email address, shipping address, and phone numbe
 - [ ] Cancelling is an option while the order is unfulfilled — but check what sale pricing you'd lose before you click it.
 
 *Epilogue, December 15, 2026: Bambu invited me to review the order on Trustpilot. I gave it two stars — the products are fine; six business days of silence and support that could not name the delayed item are not.*
+
+*December 19, 2026: the Trustpilot review triggered a specialist escalation within hours. It apologized, blamed promotional stock levels and a warehouse irregularity, and still never said which hotend was delayed.*
