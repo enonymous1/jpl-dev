@@ -190,7 +190,7 @@ does not deploy.
   certifications, top skills, and languages, with a Print / Save as PDF
   button. The definition subtitle is clickable: it cycles through a
   short set of Latin quips, then returns to the definition.
-- **Blog** — 26 Markdown posts with strict front matter (`title`,
+- **Blog** — 27 Markdown posts with strict front matter (`title`,
   `slug`, `date`, `summary` required; `tags`, `pinned`, and `image`
   optional), tag pages, an RSS feed at `/feed.xml`, and search / sort /
   tag filters in the tab, pinned posts first in every sort. Cards are
@@ -233,7 +233,9 @@ does not deploy.
   (brand icon where one exists, official source linked where there is
   one) and a "See it in use" list: counts per section plus project
   pills that link the live site when one exists and fall back to
-  GitHub, with the repo description as the hover tooltip.
+  GitHub, with the repo description as the hover tooltip. Jira, Agile,
+  and Project Management have no matching repos, so their modals link
+  a worked-example blog post instead, next to the official source.
 
 ![Skill modal: Python definition, icon, and project pills linking live sites](screenshots/skill-modal.png)
 - **Contact** — A Fredericksburg map plus a form that composes a mailto

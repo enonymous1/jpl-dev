@@ -1448,6 +1448,116 @@ body.repo-modal-open {
     text-align: left;
 }
 
+/* Worked-example figures in the Jira configuration post: one fictional
+   dataset drawn four ways (List table, Board columns, Calendar table,
+   Timeline bars) in the site's own styling. Everything rides the
+   theme variables, so Light and Dark need no figure-specific rules,
+   and status or priority is always a text label, never color alone.
+   Wide figures scroll inside the post column like the tables above. */
+.jira-figure {
+    margin: 0 0 18px;
+}
+.jira-figure figcaption {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 75ch;
+    margin: 0 0 8px;
+}
+.jira-table {
+    font-size: 14px;
+}
+.jira-table th[scope='row'] {
+    white-space: nowrap;
+}
+.jira-pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.jira-pill--pri-high {
+    border-color: var(--primary-color);
+    background: var(--accent-color-alpha);
+}
+.jira-board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(180px, 1fr));
+    align-items: start;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+}
+.jira-col {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    padding: 10px;
+    min-width: 0;
+}
+.jira-col h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+.jira-count {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+.jira-wip {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.jira-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.jira-card {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--card-bg);
+    padding: 8px 10px;
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: none;
+}
+.jira-card-key {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.jira-card-meta {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 4px;
+}
+.jira-track-cell {
+    min-width: 220px;
+}
+.jira-track {
+    position: relative;
+    display: block;
+    height: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-secondary);
+}
+.jira-bar {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    border-radius: 999px;
+    background: var(--primary-color);
+}
+
 .repo-modal-readme-heading {
     font-size: 16px;
     font-weight: 700;

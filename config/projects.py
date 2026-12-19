@@ -322,7 +322,13 @@ POKEMON_GO = {'trainer': 'enonymous1', 'friend_code': '8456 7104 2978'}
 # 2026-10-28. Team Building and Mentorship have no official source, so
 # their entries carry no URL and their modals show the definition only.
 # Definitions describe the term itself; they make no claim about how
-# the term is used in any project.
+# the term is used in any project. Three terms (Jira, Agile, Project
+# Management) also carry a worked-example link to the same blog post:
+# they have no matching repos for the modal's "See it in use" row, so
+# the post is their evidence. A test pins the slug to a real post and
+# the term set to exactly those three.
+_JIRA_EXAMPLE_URL = '/blog/configuring-jira-one-project-four-views/'
+_JIRA_EXAMPLE_LABEL = 'Worked example: one project, four views'
 GLOSSARY: dict[str, GlossaryEntry] = {
     'Python': GlossaryEntry(
         'A high-level, readable programming language; as a skill, '
@@ -496,12 +502,16 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'loops and continuous adaptation over rigid upfront plans, as set '
         'out in the Agile Manifesto.',
         'https://agilemanifesto.org/',
+        example_url=_JIRA_EXAMPLE_URL,
+        example_label=_JIRA_EXAMPLE_LABEL,
     ),
     'Project Management': GlossaryEntry(
         'Planning, executing, and closing technology initiatives within '
         'defined scope, time, budget, and risk — delivering a finite '
         'technical outcome without disrupting production services.',
         'https://www.pmi.org/',
+        example_url=_JIRA_EXAMPLE_URL,
+        example_label=_JIRA_EXAMPLE_LABEL,
     ),
     'Mentorship': GlossaryEntry(
         'Guiding a less experienced technologist to accelerate technical '
@@ -525,6 +535,8 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'plan sprints, track work, and manage software delivery.',
         'https://www.atlassian.com/software/jira',
         icon='jira',
+        example_url=_JIRA_EXAMPLE_URL,
+        example_label=_JIRA_EXAMPLE_LABEL,
     ),
 }
 

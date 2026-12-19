@@ -67,11 +67,20 @@ def _glossary_context():
                 'icon': (
                     asset_url(f'vendor/simple-icons/{entry.icon}.svg') if entry.icon else None
                 ),
+                # Worked example on this site, or None. The modal
+                # renders it as a same-tab link next to Official site.
+                'exampleUrl': entry.example_url,
+                'exampleLabel': entry.example_label,
             }
             for term, entry in GLOSSARY.items()
         },
         'role_definitions': {
-            term: {'definition': entry.definition, 'url': entry.url}
+            term: {
+                'definition': entry.definition,
+                'url': entry.url,
+                'exampleUrl': entry.example_url,
+                'exampleLabel': entry.example_label,
+            }
             for term, entry in ROLE_DEFINITIONS.items()
         },
         # Service demo repo labels, so the glossary modal can point a

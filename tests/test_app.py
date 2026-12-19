@@ -969,7 +969,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">26</span>' in html
+    assert '>All <span class="lang-count">27</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Single-post tags start hidden behind the More tags toggle;
@@ -1003,7 +1003,7 @@ def test_blog_board_index_lists_every_post(client):
     resp = client.get('/blog/')
     assert resp.status_code == 200
     html = resp.data.decode()
-    assert html.count('class="reader-note"') == 26
+    assert html.count('class="reader-note"') == 27
     assert 'The Blog' in html
     assert '113 links' in html  # card snippet renders
     home = client.get('/').data.decode()
@@ -1198,8 +1198,11 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
     # Standalone topics with no sibling post yet: the bookmarks list
     # (untagged by design), the vCard explainer, the Dead as Disco
     # alternatives, the FAR overhaul, the Gmail Purchases post, the
-    # subtitle-format history, the OpenSCAD history, and the
-    # Stargate watch order. The two
+    # subtitle-format history, the OpenSCAD history, the Stargate
+    # watch order, and the Jira configuration worked example (its
+    # jira/agile/project-management tags are singletons until a second
+    # project-management post exists; the skill modals link to it
+    # directly, so it is not unreachable). The two
     # Virginia money posts share the virginia tag, so neither is an
     # orphan. The two microSD recovery posts share
     # tags, so neither is an orphan; the GoDaddy and Bambu posts
@@ -1213,6 +1216,7 @@ def test_blog_orphan_posts_are_deliberately_allowlisted():
         'subtitle-and-caption-formats-history',
         'openscad-history-and-modern-usage',
         'stargate-watch-order',
+        'configuring-jira-one-project-four-views',
     }
     orphans = {post.slug for post in posts_without_related(posts)}
     assert orphans == allowlisted, f'orphan posts changed: {sorted(orphans)}'
@@ -1283,6 +1287,66 @@ def test_glossary_modal_rendered_on_homepage_and_post_pages(client):
     retro = client.get('/retro/')
     assert b'glossary-modal' not in retro.data
     assert b'data-glossary-term' not in retro.data
+
+
+def test_glossary_worked_example_links_resolve_to_a_post(client):
+    """Only Jira, Agile, and Project Management carry an example link.
+
+    Those three have no matching repos for the modal's "See it in use"
+    row, so the worked-example post is their evidence. The example URL
+    must resolve to a real post slug (a renamed post breaks this test,
+    not the modal), label and URL are set together, roles carry none,
+    and the data reaches both the homepage and blog pages, since the
+    modal renders on both.
+    """
+    from config.blog import load_posts
+    from config.projects import GLOSSARY, ROLE_DEFINITIONS
+
+    expected = {'Jira', 'Agile', 'Project Management'}
+    with_example = {term for term, entry in GLOSSARY.items() if entry.example_url}
+    assert with_example == expected
+    slugs = {post.slug for post in load_posts()}
+    for term in expected:
+        entry = GLOSSARY[term]
+        assert entry.example_label, term
+        assert entry.example_url.startswith('/blog/'), term
+        assert entry.example_url.endswith('/'), term
+        assert entry.example_url.removeprefix('/blog/').removesuffix('/') in slugs, term
+    for term, entry in GLOSSARY.items():
+        assert bool(entry.example_url) == bool(entry.example_label), term
+    assert all(entry.example_url is None for entry in ROLE_DEFINITIONS.values())
+    for route in ('/', '/blog/configuring-jira-one-project-four-views/'):
+        resp = client.get(route)
+        assert resp.status_code == 200, route
+        assert b'exampleUrl' in resp.data, route
+        assert b'/blog/configuring-jira-one-project-four-views/' in resp.data, route
+        assert b'Worked example: one project, four views' in resp.data, route
+
+
+def test_jira_worked_example_figures_share_one_dataset():
+    """The four figures in the Jira post describe the same 15 issues.
+
+    List shows all 15, Board the 12 sprint issues, Calendar the 11
+    open dated sprint issues, and Timeline names only dependency keys
+    from the same set. A hand edit to one figure that drifts from the
+    others fails here. The honesty framing is pinned too: anonymized
+    composite, generalized to protect client confidentiality.
+    """
+    from config.blog import load_posts
+
+    post = next(p for p in load_posts() if p.slug == 'configuring-jira-one-project-four-views')
+    figures = re.findall(r'<figure class="jira-figure">(.*?)</figure>', post.html, re.DOTALL)
+    assert len(figures) == 4
+    keys = [set(re.findall(r'HVIT-[0-9]+', figure)) for figure in figures]
+    all_keys = {f'HVIT-{n}' for n in range(101, 116)}
+    backlog = {'HVIT-113', 'HVIT-114', 'HVIT-115'}
+    assert keys[0] == all_keys
+    assert keys[1] == all_keys - backlog
+    assert keys[2] == all_keys - backlog - {'HVIT-106'}
+    assert keys[3] <= all_keys
+    assert 'anonymized composite' in post.html
+    assert 'generalized to protect client confidentiality' in post.html
+    assert 'fictionalized' in post.html
 
 
 def test_location_modal_rendered_on_homepage_and_post_pages(client):

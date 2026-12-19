@@ -16,7 +16,7 @@ const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
 const { serviceAskText, serviceDemoRowHtml, serviceModalHtml } = require('../../static/js/services.js');
 const { normalizeThemeMode, resolveThemeMode } = require('../../static/global-theme.js');
-const { skillFilter, relatedServices } = require('../../static/glossary-modal.js');
+const { skillFilter, relatedServices, glossaryLinkHtml } = require('../../static/glossary-modal.js');
 
 const repo = {
     name: 'demo',
@@ -99,6 +99,28 @@ test('related services come from demo repos using the skill', () => {
     assert.deepEqual(relatedServices('Python', services, repos), ['Dashboards', 'Automation']);
     assert.deepEqual(relatedServices('Flask', services, repos), ['Dashboards']);
     assert.deepEqual(relatedServices('Docker', services, repos), []);
+});
+
+test('glossary link row leads with the worked example, official site stays external', () => {
+    const both = glossaryLinkHtml({
+        url: 'https://www.atlassian.com/software/jira',
+        exampleUrl: '/blog/configuring-jira-one-project-four-views/',
+        exampleLabel: 'Worked example: one project, four views',
+    });
+    // Example first, primary, same tab (no target attribute).
+    assert.match(both, /repo-modal-action--primary" href="\/blog\/configuring-jira-one-project-four-views\/">Worked example: one project, four views<\/a>/);
+    assert.ok(both.indexOf('Worked example') < both.indexOf('Official site'));
+    // Official site second, external, new tab, not primary.
+    assert.match(both, /class="repo-modal-action" href="https:\/\/www\.atlassian\.com\/software\/jira" target="_blank" rel="noopener noreferrer">Official site/);
+    // No example: official site keeps primary styling, as before.
+    const officialOnly = glossaryLinkHtml({ url: 'https://www.python.org/' });
+    assert.match(officialOnly, /repo-modal-action--primary" href="https:\/\/www\.python\.org\/" target="_blank"/);
+    assert.doesNotMatch(officialOnly, /Worked example/);
+    // Neither link: no row at all. A non-site-absolute example URL is
+    // dropped, never rendered as a same-tab external link.
+    assert.equal(glossaryLinkHtml({}), '');
+    assert.equal(glossaryLinkHtml({ exampleUrl: 'https://example.com/post/' }), '');
+    assert.doesNotMatch(glossaryLinkHtml({ exampleUrl: '/blog/x/', exampleLabel: '<b>x</b>' }), /<b>/);
 });
 
 test('escHtml escapes markup and quotes, passes plain text through', () => {

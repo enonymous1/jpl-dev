@@ -7,7 +7,10 @@
 // preview: backdrop and close-button clicks and Escape close it, and
 // focus returns to the pill that opened it. Entries without a URL
 // (Team Building, Mentorship, and all three roles) show the definition
-// with no link row.
+// with no link row. An entry may also carry a worked example on this
+// site (exampleUrl/exampleLabel): it renders next to Official site as
+// a same-tab link, on blog pages as well as the homepage, because it
+// points at a post rather than at a homepage tab.
 //
 // On the homepage, a skill modal also gets a "See it in use" row:
 // buttons to the Projects/Websites/Videos/Services tabs, each shown
@@ -16,6 +19,31 @@
 // topic), never substring search alone, so Java does not match
 // JavaScript and Git does not match every github-* topic. Blog pages
 // have no tabs to point at, so the row never renders there.
+
+function glossaryEscHtml(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// The link row under the definition: Official site (external, new
+// tab) and, when the entry carries one, a worked example on this
+// site (internal, same tab). The example URL must be site-absolute;
+// anything else is dropped rather than rendered, so an external URL
+// can never slip in as a same-tab link. Returns '' when the entry
+// has neither link.
+function glossaryLinkHtml(entry) {
+    const links = [];
+    if (entry.exampleUrl && entry.exampleUrl.startsWith('/')) {
+        const label = entry.exampleLabel || 'Worked example';
+        links.push(`<a class="repo-modal-action repo-modal-action--primary" href="${glossaryEscHtml(entry.exampleUrl)}">${glossaryEscHtml(label)}</a>`);
+    }
+    if (entry.url) {
+        // Official site keeps the primary styling unless a worked
+        // example is present, in which case the example leads.
+        const primary = links.length ? '' : ' repo-modal-action--primary';
+        links.push(`<a class="repo-modal-action${primary}" href="${glossaryEscHtml(entry.url)}" target="_blank" rel="noopener noreferrer">Official site <i class="bi bi-box-arrow-up-right"></i></a>`);
+    }
+    return links.length ? `<div class="repo-modal-actions">${links.join('')}</div>` : '';
+}
 
 function skillTopic(term) {
     return term.toLowerCase().replace(/\s+/g, '-');
@@ -78,12 +106,6 @@ function relatedServices(term, services, repos) {
 }
 
 if (typeof document !== 'undefined') {
-    // Local copy: blog pages load this file without repo-loader.js,
-    // whose escHtml the homepage would otherwise provide.
-    function glossaryEscHtml(s) {
-        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
     let glossaryModalReturnFocus = null;
     let glossaryCurrentTerm = null;
 
@@ -166,9 +188,7 @@ if (typeof document !== 'undefined') {
         const content = document.getElementById('glossary-modal-content');
         if (!modal || !content) return;
         const kicker = roles[term] ? 'Role' : 'Tools &amp; Tech';
-        const link = entry.url
-            ? `<div class="repo-modal-actions"><a class="repo-modal-action repo-modal-action--primary" href="${glossaryEscHtml(entry.url)}" target="_blank" rel="noopener noreferrer">Official site <i class="bi bi-box-arrow-up-right"></i></a></div>`
-            : '';
+        const link = glossaryLinkHtml(entry);
         const icon = entry.icon
             ? `<img class="glossary-modal-icon" src="${glossaryEscHtml(entry.icon)}" alt="" aria-hidden="true" width="24" height="24">`
             : '';
@@ -226,5 +246,5 @@ if (typeof document !== 'undefined') {
 
 // Node-test exports (guarded: browsers never define module).
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { skillFilter, relatedServices };
+    module.exports = { skillFilter, relatedServices, glossaryLinkHtml };
 }

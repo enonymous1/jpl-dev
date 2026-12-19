@@ -27,6 +27,12 @@ class GlossaryEntry:
     definition: str
     url: str | None = None  # Official source; None when there is none.
     icon: str | None = None  # Simple Icons slug in static/vendor/simple-icons/.
+    # Optional worked example on this site (a blog post path such as
+    # /blog/example/). Internal links stay in the same tab; the modal
+    # renders the label next to the official-site link. Both fields are
+    # set together or neither is, which a test enforces.
+    example_url: str | None = None
+    example_label: str | None = None
 
 
 @dataclass
