@@ -148,7 +148,11 @@ Whether Bambu violated it turns on one question: does an FAQ line saying in-stoc
 
 Virginia's Consumer Protection Act ([Va. Code 59.1-200](https://law.lis.virginia.gov/vacode/59.1-200/)) does allow private suits, but it requires a misrepresentation and actual loss. "Processing" for an out-of-stock item is arguably misleading, yet the loss on a $66 order that eventually arrived is hard to price.
 
-So current law protects against never shipping and against bait shipping promises. It does not protect against opacity inside a 30-day window, which is where this experience lived. A rule that did would be short:
+California is the usual "stronger state law" candidate, and it helps less than expected. Its Consumers Legal Remedies Act bans advertising goods "with intent not to supply reasonably expectable demand" unless the ad discloses a quantity limit, and paired with the Unfair Competition Law it allows private suits with damages and attorney fees. But the trigger is still deception at the point of sale, and intent is hard to prove against a seller who eventually shipped. A California version of me would have had a better lawsuit, not a better December.
+
+The EU and UK regulate the deadline more strictly and the silence not at all. The EU Consumer Rights Directive requires delivery "without undue delay, but not later than 30 days" from the contract, with termination and a full refund if an additional period you set is also missed. The UK Consumer Rights Act 2015 implies the same 30-day delivery term. Both add a 14-day no-reason withdrawal right after delivery. Neither requires item-level status or a proactive delay notice inside the window, and an order delivered on day 14 is compliant in both.
+
+Every regime above regulates the 30-day ceiling. None regulates the opacity inside it, which is where this experience lived. A rule that did would be short:
 
 1. **Item-level status.** Each line item in a multi-item order shows its own state instead of one blended "Processing."
 2. **Notice tied to the seller's own stated window.** Advertise 1-3 business days anywhere and missing it triggers a proactive delay email with the reason and a revised date.
