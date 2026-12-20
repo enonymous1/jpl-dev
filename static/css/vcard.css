@@ -2816,6 +2816,27 @@ html[data-theme="dark"] .location-map iframe {
     padding: 14px 18px 14px 42px;
 }
 
+/* Accordion prose content (Bambu post updates/escalation, 2026-12-20):
+   paragraphs, ordered lists, and code blocks get the same inset the
+   links list already had, so text does not hug the border. */
+.blog-post-body .links-accordion > p {
+    margin: 0;
+    padding: 14px 18px 0;
+}
+
+.blog-post-body .links-accordion > p:last-child {
+    padding-bottom: 14px;
+}
+
+.blog-post-body .links-accordion > ol {
+    margin: 0;
+    padding: 14px 18px 14px 42px;
+}
+
+.blog-post-body .links-accordion > pre {
+    margin: 0 18px 14px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .blog-post-body .links-accordion summary::after {
     transition: none;

@@ -16,9 +16,18 @@ The delay itself is not the story. Black Friday stockouts happen. The story is t
 
 > **Final update, December 12, 2026:** The package arrived today, Saturday December 12 — two days ahead of USPS's Monday estimate, and 14 days after I ordered. The closing sequence: label created December 9, in USPS hands by December 11 (through Jersey City that morning, Richmond, Virginia that afternoon), delivered December 12. Once the carrier actually had it, delivery took about a day; the other 11 days were the black box. Which hotend was out of stock, and whether the in-stock one could have shipped separately, were never answered. Even the package kept the theme: the shipping label's sender is "DEPT.NJ SHIPPING DEPT" — no Bambu name anywhere on it.
 >
-> **Update, December 12, 2026:** The ticket finally got a human reply late on December 11 — four days after I filed it, against Bambu's stated 24-hour response time. It confirmed the package is in transit (while calling the ship date "November 9th," three weeks before I ordered; the label was created December 9) and said $10 is the maximum discount they can provide. It never answered which hotend was out of stock, or whether the in-stock item could have shipped separately. Those two questions are still open, and at this point they are staying that way.
->
-> **Update, December 9, 2026:** A shipment email arrived on December 9 — both hotends, one USPS tracking number, 11 days after I placed the order and two days after the chat and ticket. The $10 coupon also landed in my account that morning: no minimum purchase, valid through March 9, 2027. Nobody ever told me which hotend had been out of stock. And that evening, the order page still said "Processing" — see the end of the timeline.
+<details class="links-accordion" markdown="1">
+<summary>Earlier updates and epilogues</summary>
+
+**Update, December 12, 2026:** The ticket finally got a human reply late on December 11, four days after I filed it, against Bambu's stated 24-hour response time. It confirmed the package is in transit (while calling the ship date "November 9th," three weeks before I ordered; the label was created December 9) and said $10 is the maximum discount they can provide. It never answered which hotend was out of stock, or whether the in-stock item could have shipped separately. Those two questions are still open, and at this point they are staying that way.
+
+**Update, December 9, 2026:** A shipment email arrived on December 9: both hotends, one USPS tracking number, 11 days after I placed the order and two days after the chat and ticket. The $10 coupon also landed in my account that morning: no minimum purchase, valid through March 9, 2027. Nobody ever told me which hotend had been out of stock. And that evening, the order page still said "Processing" (see the end of the timeline).
+
+**Epilogue, December 15, 2026:** Bambu invited me to review the order on Trustpilot. I gave it two stars: the products are fine; six business days of silence and support that could not name the delayed item are not.
+
+**December 19, 2026:** The Trustpilot review triggered a specialist escalation within hours. It apologized, blamed promotional stock levels and a warehouse irregularity, and still never said which hotend was delayed.
+
+</details>
 
 ![The two delivered hotend boxes side by side: complete hotend assembly with hardened steel nozzle, 0.4mm (model FAH001-P) on the left and 0.6mm (model FAH005-P) on the right](/static/images/bambu-hotends/hotends-delivered.jpg)
 
@@ -33,7 +42,7 @@ This is not a sponsored post and there are no affiliate links here. The steps be
 - **The reason, once I asked:** live chat said some items in the order were temporarily out of stock. They could not say **which** item — the 0.4mm or the 0.6mm — and could not give a restock or ship date.
 - **No swap:** support cannot exchange an item on a placed order. The published alternative is cancel and re-order, which would have cost me the bulk-sale pricing.
 - **The compensation:** a **$10 discount code**, promised within 1–3 business days. On a future order under Bambu's $59 free-shipping threshold, $6.99 shipping eats most of it.
-- **The escalation that works on paper:** a General Ticket, not another chat. The exact clicks are below, including the form asking for a tracking number on an order that has not shipped.
+- **The escalation that works on paper:** a General Ticket, not another chat. The exact clicks are below, including the form asking for a tracking number on an order that has not shipped. In a hurry? Jump to the [checklist](#checklist).
 
 ## The timeline
 
@@ -91,6 +100,9 @@ A $20–25 code, or $10 plus free shipping, would have compensated the delay its
 
 Reopening live chat gets you another agent with the same script and the same $10 ceiling. A ticket creates a written record and, per Bambu, a response within 24 hours. Here is the exact path, because the form is not obvious:
 
+<details class="links-accordion" markdown="1">
+<summary>Exact clicks and ticket template</summary>
+
 1. Open a [General Ticket](https://bambulab.com/my/support/general-inquiry?from=1) — Bambu's route for order and shipping issues — signed in with the account that placed the order.
 2. Issue Type: **I need help after placing an order** → **Logistics issues** → **When will my order be shipped?**
    - Not "Complaints and Suggestions" (that is a feedback queue), not "No shipping movement for days" (that is for a shipped package with stalled tracking), and not "Missing item(s)" (that reads like a delivered box was short).
@@ -114,6 +126,8 @@ Please escalate this to a supervisor/logistics and reply in writing:
 
 I accepted the $10 discount code offered in chat (promised within 1-3 business days), but on a future order under your $59 free-shipping threshold, $6.99 shipping consumes most of it. A $20-25 code, or $10 plus free shipping, would actually compensate for the delay and the lack of notification. Please let me know which you can do.
 ```
+
+</details>
 
 If the ticket reply is generic or still has no date, the next rung is the US toll-free line, 1-833-443-0005, Monday to Friday 9 AM–2 PM Central (10 AM–3 PM Eastern), ticket number in hand. [Live Chat](https://support.bambulab.com/im) is 24/7 for order inquiries, but lead with the ticket number and ask for an internal escalation rather than starting over.
 
@@ -146,11 +160,15 @@ Mostly no, and the gap is precise. The closest protection is the FTC's [Mail, In
 
 Whether Bambu violated it turns on one question: does an FAQ line saying in-stock orders "usually" ship in 1-3 business days count as a clearly and conspicuously stated shipping time? Probably not. It was not a promise at checkout, so the 30-day default likely governs, my order shipped on day 11, and six business days of silence were technically compliant. Even where the rule is violated, enforcement is FTC-only. There is no private right to sue under it.
 
-Virginia's Consumer Protection Act ([Va. Code 59.1-200](https://law.lis.virginia.gov/vacode/59.1-200/)) does allow private suits, but it requires a misrepresentation and actual loss. "Processing" for an out-of-stock item is arguably misleading, yet the loss on a $66 order that eventually arrived is hard to price.
+| Regime | Deadline | Proactive delay notice? | Remedy | Would it have helped here? |
+|---|---|---|---|---|
+| FTC Mail Order Rule (US) | Ship by stated time, else 30 days | Only past the stated date | Cancel + prompt refund | Probably not: FAQ wording likely leaves the 30-day default |
+| Virginia CPA | None specific | No | Private suit, needs misrepresentation + loss | No: loss on a delivered $66 order is hard to price |
+| California CLRA + UCL | None specific | No | Private suit, damages + attorney fees | Better lawsuit, same December: intent hard to prove |
+| EU Consumer Rights Directive | Deliver within 30 days | No | Terminate + full refund after extra period; 14-day withdrawal | No: delivered day 14, compliant |
+| UK Consumer Rights Act 2015 | Deliver within 30 days | No | Terminate + refund after extra period; 14-day cancellation | No: delivered day 14, compliant |
 
-California is the usual "stronger state law" candidate, and it helps less than expected. Its Consumers Legal Remedies Act bans advertising goods "with intent not to supply reasonably expectable demand" unless the ad discloses a quantity limit, and paired with the Unfair Competition Law it allows private suits with damages and attorney fees. But the trigger is still deception at the point of sale, and intent is hard to prove against a seller who eventually shipped. A California version of me would have had a better lawsuit, not a better December.
-
-The EU and UK regulate the deadline more strictly and the silence not at all. The EU Consumer Rights Directive requires delivery "without undue delay, but not later than 30 days" from the contract, with termination and a full refund if an additional period you set is also missed. The UK Consumer Rights Act 2015 implies the same 30-day delivery term. Both add a 14-day no-reason withdrawal right after delivery. Neither requires item-level status or a proactive delay notice inside the window, and an order delivered on day 14 is compliant in both.
+Two notes on the rows. California's Consumers Legal Remedies Act bans advertising goods "with intent not to supply reasonably expectable demand" unless the ad discloses a quantity limit, which is the closest any of these comes to the actual conduct, but the trigger remains deception at the point of sale. The EU and UK deadlines are stricter than the FTC's in one way (goods in your hands by day 30, not merely shipped) and weaker in another (no delay-notice duty at all; you chase).
 
 Every regime above regulates the 30-day ceiling. None regulates the opacity inside it, which is where this experience lived. A rule that did would be short:
 
@@ -164,6 +182,8 @@ Every regime above regulates the 30-day ceiling. None regulates the opacity insi
 
 My order number, ticket number, email address, shipping address, and phone number are not in this post, and no screenshot here shows them. The dates, prices, and policy quotes are as they appeared on December 7–9, 2026. The agent's first name is the public-facing one from the chat.
 
+<a id="checklist"></a>
+
 ## Checklist
 
 - [ ] Ordered, still "Processing" after 3 business days? Don't wait for an email that may never come — start a live chat and ask directly.
@@ -173,7 +193,3 @@ My order number, ticket number, email address, shipping address, and phone numbe
 - [ ] Save the ticket number from My Service Portal; the confirmation page doesn't show it.
 - [ ] No real answer in ~24 hours? Call 1-833-443-0005 (Mon–Fri, 10 AM–3 PM Eastern) with the ticket number.
 - [ ] Cancelling is an option while the order is unfulfilled — but check what sale pricing you'd lose before you click it.
-
-*Epilogue, December 15, 2026: Bambu invited me to review the order on Trustpilot. I gave it two stars — the products are fine; six business days of silence and support that could not name the delayed item are not.*
-
-*December 19, 2026: the Trustpilot review triggered a specialist escalation within hours. It apologized, blamed promotional stock levels and a warehouse irregularity, and still never said which hotend was delayed.*
