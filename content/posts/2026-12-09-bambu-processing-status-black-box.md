@@ -140,6 +140,22 @@ None of this requires heroics. It requires treating "processing" as information,
 - **Don't require a tracking number to ask where an unshipped order is.** That field, on that form, is the whole problem in miniature.
 - **Link the tracking number to the carrier, and sync the order status.** A shipment email whose tracking link goes to your own login wall, while the order page still says "Processing" and the carrier says "Awaiting Item," is three statuses for one box. Pick the true one and show it everywhere.
 
+## Does any law cover this?
+
+Mostly no, and the gap is precise. The closest protection is the FTC's [Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/selling-internet-prompt-delivery-rules) (16 CFR Part 435): a seller must have a reasonable basis to ship within the time it clearly and conspicuously states, or within 30 days if it states none. Miss that deadline and the seller must proactively offer a choice, consent to the delay or cancel for a prompt refund, with a revised date or the reason for the delay.
+
+Whether Bambu violated it turns on one question: does an FAQ line saying in-stock orders "usually" ship in 1-3 business days count as a clearly and conspicuously stated shipping time? Probably not. It was not a promise at checkout, so the 30-day default likely governs, my order shipped on day 11, and six business days of silence were technically compliant. Even where the rule is violated, enforcement is FTC-only. There is no private right to sue under it.
+
+Virginia's Consumer Protection Act ([Va. Code 59.1-200](https://law.lis.virginia.gov/vacode/59.1-200/)) does allow private suits, but it requires a misrepresentation and actual loss. "Processing" for an out-of-stock item is arguably misleading, yet the loss on a $66 order that eventually arrived is hard to price.
+
+So current law protects against never shipping and against bait shipping promises. It does not protect against opacity inside a 30-day window, which is where this experience lived. A rule that did would be short:
+
+1. **Item-level status.** Each line item in a multi-item order shows its own state instead of one blended "Processing."
+2. **Notice tied to the seller's own stated window.** Advertise 1-3 business days anywhere and missing it triggers a proactive delay email with the reason and a revised date.
+3. **Cancel without forfeiting the deal.** Cancelling the delayed portion preserves promotional pricing on the rest, or the seller split-ships in-stock items at no extra shipping.
+4. **No tracking number required** to ask where an unshipped order is.
+5. **Automatic modest compensation** when the stated window is missed without notice, so the remedy does not depend on each customer filing a ticket to extract a discount code.
+
 ## What I did not publish
 
 My order number, ticket number, email address, shipping address, and phone number are not in this post, and no screenshot here shows them. The dates, prices, and policy quotes are as they appeared on December 7–9, 2026. The agent's first name is the public-facing one from the chat.
