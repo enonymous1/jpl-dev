@@ -82,6 +82,20 @@ python scripts/fetch_repos.py
 Local dev works without this step: the homepage falls back to the live
 GitHub API when the snapshot is absent or empty.
 
+### Sync card thumbnails
+
+Repos carrying the standard `screenshots/desktop-dark.png` +
+`screenshots/mobile-dark.png` pair get their card thumbnail composited
+from those screenshots (1221x540 desktop + mobile), so the card tracks
+the repo's own current shots. Repos without the pair keep their manual
+capture and are listed in the report. Thumbnail URLs carry a content
+hash, so a synced replacement reaches returning browsers.
+
+```bash
+python scripts/sync_thumbs.py --report   # coverage + staleness, no writes
+python scripts/sync_thumbs.py            # sync changed thumbnails
+```
+
 ### Write a blog post
 
 Posts are Markdown files in `content/posts/`, each starting with a
@@ -322,6 +336,7 @@ in full: triggers, jobs, permissions, and every action they use.
 ├── scripts/
 │   ├── freeze.py          # Static site compiler + 404/robots/sitemap generation
 │   ├── fetch_repos.py     # GitHub repo metadata cache (static/data/repos.json)
+│   ├── sync_thumbs.py     # Card thumbnails from repos' own screenshots
 │   └── new_post.py        # Blog post scaffolder
 ├── config/                # Profile, glossary, role, and resume data
 ├── content/posts/         # Published blog posts (Markdown + front matter)

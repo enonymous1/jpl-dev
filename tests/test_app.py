@@ -2190,6 +2190,67 @@ def test_wide_thumbnails_mapping(client):
     assert 'aspect-ratio: 9 / 4' in wide_rule
 
 
+def test_thumbnail_urls_are_hash_busted(client):
+    import hashlib
+    import os
+
+    from config.projects import PROJECT_THUMBNAILS
+
+    # Injected thumbnail paths carry the asset_url content hash, so
+    # sync_thumbs.py replacing a file in place changes its URL and
+    # returning browsers do not keep showing the cached old image.
+    resp = client.get('/')
+    assert resp.status_code == 200
+    for path in PROJECT_THUMBNAILS.values():
+        digest = hashlib.sha256(open(os.path.join('static', path), 'rb').read()).hexdigest()[:8]
+        assert f'{path}?v={digest}'.encode() in resp.data, f'unhashed thumbnail: {path}'
+
+
+def test_wide_thumbnails_are_standard_composite_size():
+    import os
+    import struct
+
+    from config.projects import PROJECT_THUMBNAILS, WIDE_THUMBNAILS
+
+    # Wide composites are all the standard 1221x540 (desktop pane +
+    # gap + mobile pane, see scripts/sync_thumbs.py); a different
+    # size means a hand-made file drifted from the recipe. PNG IHDR
+    # parsing keeps this stdlib-only, like the rest of CI.
+    for repo in WIDE_THUMBNAILS:
+        full = os.path.join('static', PROJECT_THUMBNAILS[repo])
+        with open(full, 'rb') as fh:
+            head = fh.read(24)
+        assert head[:8] == b'\x89PNG\r\n\x1a\n', f'wide thumbnail not PNG: {full}'
+        assert struct.unpack('>II', head[16:24]) == (1221, 540), f'wide size drift: {full}'
+
+
+def test_sync_thumbs_composite_and_classify():
+    import importlib.util
+    import io
+
+    pytest.importorskip('PIL')
+    from PIL import Image
+
+    spec = importlib.util.spec_from_file_location('sync_thumbs', 'scripts/sync_thumbs.py')
+    sync = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sync)
+
+    def png(size, color):
+        buf = io.BytesIO()
+        Image.new('RGB', size, color).save(buf, 'PNG')
+        return buf.getvalue()
+
+    # Full-page mobile captures crop to the first viewport pane.
+    out = sync.composite(png((1440, 900), (10, 20, 30)), png((1082, 2202), (40, 50, 60)))
+    assert Image.open(io.BytesIO(out)).size == (1221, 540)
+
+    entry = {'desktop_sha256': 'd', 'mobile_sha256': 'm', 'thumbnail_sha256': 't'}
+    assert sync.classify(entry, 'd', 'm', 't') == 'current'
+    assert sync.classify(entry, 'changed', 'm', 't') == 'stale'
+    assert sync.classify(entry, 'd', 'm', 'edited') == 'modified'
+    assert sync.classify(None, 'd', 'm', 't') == 'unknown'
+
+
 def test_every_website_repo_has_a_thumbnail():
     import json
 

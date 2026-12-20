@@ -1,0 +1,93 @@
+{
+  "carrier-bill-dashboard": {
+    "desktop_sha256": "1ba8b1d0e6ea14f3823c022f831b501bdcbb4d72a4896bd58089fda943506f4c",
+    "mobile_sha256": "95766b358f7b4a2e6515fe5f316915087675c81a442b727bb55d9490ebb80877",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "aea3ea6bd93a0f7085ea4edd76bd0d637c29a33f1004ad9134b25269d8857808"
+  },
+  "dry-ice-break-even-calculator": {
+    "desktop_sha256": "455dc9762d8c376d0abde42b1fc6dd4988f1c89e4093eaaaaa0c045580ff3f4e",
+    "mobile_sha256": "954b3ee2d02894a0faecaf7d11c6b6475b239584d435793cc3000f5d66ced03f",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "0bc108c12c7bce766dfcfb08c22fbc2726a051a571823121a0a137cd6c77a5f7"
+  },
+  "exif-scrub": {
+    "desktop_sha256": "a08a16f1b4a7c96e71132323c190daa6ff01d7fb9538bd5927307d8da5e2027c",
+    "mobile_sha256": "16d3bff906696e701b06bd3b9d0c6d7b1e97ee44929bc123597e08b0adf3d137",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "107f34714ac250c50b6bab888a86d4b4dc2c64ef747aa65ee40ae0283178545c"
+  },
+  "flask-dashboard-template": {
+    "desktop_sha256": "8ead60e7b8221f4e1185ea8dd3e6bc99bff75eb40927718d3457f5efe1510aa9",
+    "mobile_sha256": "f78b9b65a9272c3f0ed3ef9c8e144526b3ee1aa3e70c64e0a5ac8a15ecdf73d0",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "258893f6a60b5c6c1e25200b96552458e5422253c6f73afc0a818bb559632330"
+  },
+  "flutter-barcode-wizard": {
+    "desktop_sha256": "2fa181f591101a69179fc0e9c79f0f477c3f37f8d21b0bf6cfbd231d1ec635ab",
+    "mobile_sha256": "e078314bff152659622cb01b0ebc284364424985c979860288a14685295101e0",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "5399e44df031d58579fdea89f04d7d8cdd7d09e6a09758a52f86bbf29fe58644"
+  },
+  "planisphere": {
+    "desktop_sha256": "52e022466101c858002e6797a1536294e0cf6ae609ad777917231f1b140d5891",
+    "mobile_sha256": "e3029f452b2d3b527f6f9f1f258e3d062c6a4627c48f98b97c3455b87282c7cc",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "495a2afd0ae1a1e58ef09873809d29b09bc8a3636f159d9c23c9a4c0a568aa88"
+  },
+  "product-lookup-poc": {
+    "desktop_sha256": "daee89d261ed0c62e395f09545686eea61d7d37578dbdcb901803a013ac90e84",
+    "mobile_sha256": "156b43ec80c2e92aa89492229b8976f158d226ffeda043319081a128ced9f0ca",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "86d5a27b155df5e118fe4c12b75233af50f458db9992c834f1cdc38dbc8af7d8"
+  },
+  "qr-workbench": {
+    "desktop_sha256": "b885350825dc2dd872c63d05406f8b7e7fc0e82721d2ff1bb7fd496d7a2539b1",
+    "mobile_sha256": "d73078e534132f759ea92216e404d0dc61848363624c86dfa75b5bb7031153b1",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "f86e5167f39cebc66547f48d2532332f5e7969ee11f51862f2ad9958031f38de"
+  },
+  "static-pages-template": {
+    "desktop_sha256": "a3db632d03f597738ec7653e62494862e67e873213f418908ccfb54d17505adf",
+    "mobile_sha256": "65187aa27ff310fd6e8d0e29be304f5cbfd8aa2f9bfe85bb947604621e1c48c8",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "750a95ce3cf396e6f42ac2a87caf1fc4c726486b40b573142156f51456c41103"
+  },
+  "virginia-make-it-map": {
+    "desktop_sha256": "89be4b3c6fcbba86cc9c787c4d6fce7e41fa2c5d8e0fb22f1fc933e6a639b266",
+    "mobile_sha256": "da6d460d795868d7dee431161688cafd718b28ab83921b6d88302004542dbe8d",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "7a5eaee7489a3cd1044cad0acf55997d957798fc85e6399ca2e1ad2fec9bbddb"
+  },
+  "virginia-opportunities-map": {
+    "desktop_sha256": "c6624f396b94a345e9980a8cc778d56bd470ea750d6e052461ecb6eaf25f0378",
+    "mobile_sha256": "1476e7bd1c8a12c4ce03e639e305353b48652ed1fa5b010512d9a2eec16fa1f5",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "a38c8cae15b9af59611df4b92601c78e8fad34df4b24a1d3b58b8e27c7a39fea"
+  },
+  "virginia-sales-tax-map": {
+    "desktop_sha256": "8d15fe55ec811772f44e5bb85831d9bc5d3ef95b0bda63c79fd485ac16e2aefb",
+    "mobile_sha256": "072d3a6eceb020df257355a8a716b0fc167b9a6c08ab4a8ac59ad0fa6c0681c8",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "5e0e04ef11751529e79a66a59a19859ac3c05c2935e0eb659e664ace4a4d15a2"
+  },
+  "workspace-monitor": {
+    "desktop_sha256": "cb4c8cd7d193ab47e5e4c24c3c156f69f040fa47e24364b6bfdd11b78c5f0fe5",
+    "mobile_sha256": "db7d012c33d327750e48d3f360a9982a96a46c3a84a45c8256bf0d7251226cbf",
+    "source": "github",
+    "synced": "2026-12-20",
+    "thumbnail_sha256": "173804f2b87f1768da3dd837717d1f57ea35128211f6f5f9e8351b483bfaf7b7"
+  }
+}

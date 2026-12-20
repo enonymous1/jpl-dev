@@ -95,6 +95,22 @@ def _glossary_context():
     }
 
 
+def _hashed_thumbnail(path):
+    """Thumbnail path with the asset_url content hash appended.
+
+    Card, modal, and service-demo images render from injected paths
+    (``/static/`` + path in JS), so the hash rides on the path
+    itself: replacing a thumbnail file in place, as
+    scripts/sync_thumbs.py does, changes its URL and returning
+    browsers fetch the new image instead of a cached old one.
+    """
+    return asset_url(path)[len('/static/') :] if path else ''
+
+
+def _project_thumbnails():
+    return {repo: _hashed_thumbnail(path) for repo, path in PROJECT_THUMBNAILS.items()}
+
+
 def _services_data():
     """Services with demo evidence for the service modal.
 
@@ -129,7 +145,7 @@ def _services_data():
                 {
                     'label': label,
                     'description': (repo or {}).get('description') or '',
-                    'thumb': PROJECT_THUMBNAILS.get(label, ''),
+                    'thumb': _hashed_thumbnail(PROJECT_THUMBNAILS.get(label, '')),
                     'links': links,
                 }
             )
@@ -253,7 +269,7 @@ def create_app():
             resume_jobs=RESUME_JOBS,
             resume_education=RESUME_EDUCATION,
             resume_education_note=RESUME_EDUCATION_NOTE,
-            project_thumbnails=PROJECT_THUMBNAILS,
+            project_thumbnails=_project_thumbnails(),
             flagship_projects=FLAGSHIP_PROJECTS,
             wide_thumbnails=sorted(WIDE_THUMBNAILS),
             video_sections=VIDEO_SECTIONS,

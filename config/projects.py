@@ -116,6 +116,11 @@ FLAGSHIP_PROJECTS = [
 # ========================================================================
 # Card thumbnails, by repo name. Only mapped repos show a thumbnail;
 # every other card renders exactly as before, with no placeholder box.
+# Repos with the standard screenshots/desktop-dark.png +
+# mobile-dark.png pair are kept current by scripts/sync_thumbs.py
+# (run it, review the changed images, commit); the rest are manual
+# captures described below. Injected thumbnail URLs carry a content
+# hash (app.py _hashed_thumbnail), so replacements bust the cache.
 # The first four files are real screenshots from each repo's own README
 # on main (verified 2026-10-30), copied into static/ so the card never
 # hotlinks a README asset that could move. A fifth candidate,
