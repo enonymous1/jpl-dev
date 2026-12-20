@@ -558,16 +558,32 @@ GLOSSARY: dict[str, GlossaryEntry] = {
         'works and knowing how to apply it safely in a live environment.',
     ),
     'Git': GlossaryEntry(
-        'A distributed version-control system for tracking changes to files '
-        'and coordinating work across people and machines.',
+        'The version-control system itself: free, open-source software '
+        'that runs locally on your machine and tracks every change to '
+        'a project, with full history available offline. Git needs no '
+        'account and no server. GitHub is one optional place to host '
+        'Git repositories online; GitLab and Bitbucket are alternatives.',
         'https://git-scm.com/',
         icon='git',
     ),
     'GitHub': GlossaryEntry(
-        'A hosting platform for Git repositories, adding collaboration '
-        'tools such as pull requests, issues, and Actions automation.',
+        'A cloud hosting and collaboration platform built around Git '
+        'repositories, adding pull requests, issues, code review, and '
+        'Actions automation. GitHub is not Git: Git is the local '
+        'version-control tool that works offline, and GitHub is '
+        'Microsoft-owned remote storage and teamwork on top of it. '
+        'GitLab and Bitbucket do the same job.',
         'https://github.com/',
         icon='github',
+        # Verified 2026-12-20: public_repos and created_at from the
+        # GitHub API, live sites and language counts from the repo
+        # snapshot the grids render. Followers omitted: the count is
+        # 1 and says nothing about the work.
+        stats=(
+            'enonymous1: 125 public repos, 57 live sites, on GitHub '
+            'since 2013. Top languages by repo: Python 54, '
+            'JavaScript 19, Kotlin 13, TypeScript 10 (Dec 2026).'
+        ),
     ),
     'Jira': GlossaryEntry(
         "Atlassian's issue- and project-tracking tool, commonly used to "

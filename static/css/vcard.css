@@ -867,6 +867,14 @@ body.repo-modal-open {
     max-width: 62ch;
 }
 
+.glossary-stats {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 62ch;
+    margin: -6px 0 14px;
+}
+
 .repo-modal-desc {
     font-size: 15px;
     line-height: 1.6;
@@ -1837,9 +1845,17 @@ body.repo-modal-open {
 }
 
 .vcard-social a:hover,
-.vcard-social button:hover {
+.vcard-social button:hover,
+.vcard-social a:focus-visible,
+.vcard-social button:focus-visible {
     color: var(--primary-color);
     border-color: var(--primary-color);
+}
+
+.vcard-social a:focus-visible,
+.vcard-social button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 /* The Poké Ball is an outline SVG in currentColor (2026-11-28), so it

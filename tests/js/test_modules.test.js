@@ -16,7 +16,7 @@ const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
 const { serviceAskText, serviceDemoRowHtml, serviceModalHtml } = require('../../static/js/services.js');
 const { normalizeThemeMode, resolveThemeMode } = require('../../static/global-theme.js');
-const { skillFilter, relatedServices, glossaryLinkHtml } = require('../../static/glossary-modal.js');
+const { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml } = require('../../static/glossary-modal.js');
 
 const repo = {
     name: 'demo',
@@ -121,6 +121,14 @@ test('glossary link row leads with the worked example, official site stays exter
     assert.equal(glossaryLinkHtml({}), '');
     assert.equal(glossaryLinkHtml({ exampleUrl: 'https://example.com/post/' }), '');
     assert.doesNotMatch(glossaryLinkHtml({ exampleUrl: '/blog/x/', exampleLabel: '<b>x</b>' }), /<b>/);
+});
+
+test('glossary stats line renders escaped, absent when unset', () => {
+    assert.equal(
+        glossaryStatsHtml({ stats: '125 public repos (Dec 2026).' }),
+        '<p class="glossary-stats">125 public repos (Dec 2026).</p>');
+    assert.equal(glossaryStatsHtml({}), '');
+    assert.doesNotMatch(glossaryStatsHtml({ stats: '<b>x</b>' }), /<b>/);
 });
 
 test('escHtml escapes markup and quotes, passes plain text through', () => {

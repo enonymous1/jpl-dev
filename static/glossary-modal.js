@@ -45,6 +45,12 @@ function glossaryLinkHtml(entry) {
     return links.length ? `<div class="repo-modal-actions">${links.join('')}</div>` : '';
 }
 
+// Optional dated evidence line under the definition (GitHub
+// profile stats). Plain text only, escaped like the definition.
+function glossaryStatsHtml(entry) {
+    return entry.stats ? `<p class="glossary-stats">${glossaryEscHtml(entry.stats)}</p>` : '';
+}
+
 function skillTopic(term) {
     return term.toLowerCase().replace(/\s+/g, '-');
 }
@@ -192,7 +198,7 @@ if (typeof document !== 'undefined') {
         const icon = entry.icon
             ? `<img class="glossary-modal-icon" src="${glossaryEscHtml(entry.icon)}" alt="" aria-hidden="true" width="24" height="24">`
             : '';
-        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${icon}${glossaryEscHtml(term)}</h3><p class="repo-modal-desc">${glossaryEscHtml(entry.definition)}</p>${link}<div id="glossary-related"></div>`;
+        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${icon}${glossaryEscHtml(term)}</h3><p class="repo-modal-desc">${glossaryEscHtml(entry.definition)}</p>${glossaryStatsHtml(entry)}${link}<div id="glossary-related"></div>`;
         glossaryCurrentTerm = term;
         glossaryModalReturnFocus = document.activeElement;
         modal.hidden = false;
@@ -246,5 +252,5 @@ if (typeof document !== 'undefined') {
 
 // Node-test exports (guarded: browsers never define module).
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { skillFilter, relatedServices, glossaryLinkHtml };
+    module.exports = { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml };
 }

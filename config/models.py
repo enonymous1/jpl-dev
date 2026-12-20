@@ -33,6 +33,10 @@ class GlossaryEntry:
     # set together or neither is, which a test enforces.
     example_url: str | None = None
     example_label: str | None = None
+    # Optional dated evidence line rendered under the definition
+    # (GitHub profile stats). Static text, verified when written and
+    # dated in the string itself, like the Contributions card stats.
+    stats: str | None = None
 
 
 @dataclass

@@ -72,6 +72,7 @@ def _glossary_context():
                 # renders it as a same-tab link next to Official site.
                 'exampleUrl': entry.example_url,
                 'exampleLabel': entry.example_label,
+                'stats': entry.stats,
             }
             for term, entry in GLOSSARY.items()
         },

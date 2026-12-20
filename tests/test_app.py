@@ -1020,7 +1020,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">28</span>' in html
+    assert '>All <span class="lang-count">29</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Single-post tags start hidden behind the More tags toggle;
@@ -1054,7 +1054,7 @@ def test_blog_board_index_lists_every_post(client):
     resp = client.get('/blog/')
     assert resp.status_code == 200
     html = resp.data.decode()
-    assert html.count('class="reader-note"') == 28
+    assert html.count('class="reader-note"') == 29
     assert 'The Blog' in html
     assert '113 links' in html  # card snippet renders
     home = client.get('/').data.decode()
@@ -1345,6 +1345,23 @@ def test_glossary_modal_rendered_on_homepage_and_post_pages(client):
     retro = client.get('/retro/')
     assert b'glossary-modal' not in retro.data
     assert b'data-glossary-term' not in retro.data
+
+
+def test_glossary_stats_line_is_github_only_and_dated(client):
+    """Only GitHub carries a stats line, dated, reaching both pages."""
+    from config.projects import GLOSSARY, ROLE_DEFINITIONS
+
+    with_stats = {term for term, entry in GLOSSARY.items() if entry.stats}
+    assert with_stats == {'GitHub'}
+    stats = GLOSSARY['GitHub'].stats
+    assert '125 public repos' in stats
+    assert '57 live sites' in stats
+    assert '(Dec 2026)' in stats
+    assert all(entry.stats is None for entry in ROLE_DEFINITIONS.values())
+    home = client.get('/').data.decode()
+    assert '125 public repos' in home
+    post = client.get('/blog/interesting-links/').data.decode()
+    assert '125 public repos' in post
 
 
 def test_glossary_worked_example_links_resolve_to_a_post(client):
@@ -2041,6 +2058,32 @@ def test_sidebar_pokemon_go_button_opens_modal(client):
     assert b'id="pokemon-modal"' in post
     assert b'repo-modal-card pokemon-card' in home
     assert b'.vcard-social button' in client.get('/static/css/vcard.css?v=20261121-02').data
+
+
+def test_social_row_hover_and_tooltips_are_unified(client):
+    """All five social icons share hover/focus style and tooltip.
+
+    The three links carried the custom floating tooltip while the
+    Pokemon and retro buttons fell back to the native title tooltip,
+    so hovering the row showed two different styles. Every icon now
+    has the same wrap, tooltip, and focus-visible rule, and no
+    native title remains to double up.
+    """
+    home = client.get('/').data.decode()
+    for tip in (
+        'tip-social-github',
+        'tip-social-linkedin',
+        'tip-social-email',
+        'tip-social-pokemon',
+        'tip-social-retro',
+    ):
+        assert f'aria-describedby="{tip}"' in home, tip
+        assert f'id="{tip}"' in home, tip
+    assert 'title="Pokémon GO' not in home
+    assert 'title="Retro mode' not in home
+    css = client.get('/static/css/vcard.css').data.decode()
+    assert '.vcard-social button:focus-visible' in css
+    assert '.vcard-social a:focus-visible' in css
 
 
 def test_retro_contact_lists_pokemon_go(client):
