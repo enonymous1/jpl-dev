@@ -2476,3 +2476,35 @@ def test_every_rendered_js_css_ref_is_hash_busted(client):
         assert refs, route
         un_busted = [url for url in refs if not re.search(r'\?v=[0-9a-f]{8}$', url)]
         assert not un_busted, f'{route}: un-busted assets {un_busted}'
+
+
+def test_no_native_title_tooltips_outside_allowlist():
+    """Custom floating tooltip everywhere; no native title tooltips.
+
+    Justin caught Save contact / View CV still showing the browser's
+    native title bubble after the social row was unified
+    (2026-12-20). Scan templates, site JS, and published posts for
+    title= attributes. Allowlisted, with reasons: iframe title
+    (required accessible name for the map frame, not a tooltip) and
+    the RSS alternate link title (feed metadata name, never shown
+    on hover). URL query parameters such as the Reddit share
+    title= are not attributes and are excluded by requiring
+    whitespace before title and a quote after the equals sign.
+    """
+    root = Path(__file__).resolve().parent.parent
+    allowlist = (
+        '<iframe title="Map of Fredericksburg, Virginia"',
+        '<link rel="alternate" type="application/rss+xml" title=',
+    )
+    offenders = []
+    paths = (
+        list((root / 'templates').glob('*.html'))
+        + list((root / 'static' / 'js').glob('*.js'))
+        + [root / 'static' / 'glossary-modal.js', root / 'static' / 'global-theme.js']
+        + list((root / 'content' / 'posts').glob('*.md'))
+    )
+    for path in paths:
+        for lineno, line in enumerate(path.read_text().splitlines(), 1):
+            if re.search(r'\stitle="', line) and not any(a in line for a in allowlist):
+                offenders.append(f'{path.relative_to(root)}:{lineno}: {line.strip()[:100]}')
+    assert not offenders, 'native title attributes remain:\n' + '\n'.join(offenders)

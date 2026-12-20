@@ -90,17 +90,17 @@ The best moment of the benchmark was Lighthouse catching two bugs in my fixture 
 Lighthouse scored both of my live sites SEO 100, which sounds like a verdict and is not. The SEO category is 10 scored audits, each binary pass or fail, plus one manual structured-data check that does not affect the score. The scored list is mostly crawlability basics: not blocked from indexing (the heavily weighted one), successful HTTP status, valid robots.txt, crawlable links, a title, a meta description, descriptive link text, image alt text, valid hreflang, valid canonical.
 
 <div role="img" aria-label="Lighthouse SEO category weights: is-crawlable about one third of the score, nine other binary audits at equal small weight, structured data manual at zero weight" style="margin:0 0 6px;">
-  <div style="display:flex; height:22px; border:1px solid var(--border-color); border-radius:4px; overflow:hidden;">
-    <span title="is-crawlable, weight about 4" style="width:30.8%; background:var(--primary-color);"></span>
-    <span title="document-title" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
-    <span title="meta-description" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
-    <span title="http-status-code" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
-    <span title="robots-txt" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
-    <span title="crawlable-anchors" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
-    <span title="link-text" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
-    <span title="image-alt" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
-    <span title="hreflang" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
-    <span title="canonical" style="width:7.6%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
+  <div style="display:flex; height:22px; border:1px solid var(--border-color); border-radius:4px;">
+    <span class="tip-seg" data-tip="is-crawlable, weight about 4" style="width:30.8%; background:var(--primary-color);"></span>
+    <span class="tip-seg" data-tip="document-title" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="meta-description" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="http-status-code" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="robots-txt" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="crawlable-anchors" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="link-text" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="image-alt" style="width:7.7%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="hreflang" style="width:7.7%; background:var(--primary-color); opacity:0.65; border-left:1px solid var(--border-color);"></span>
+    <span class="tip-seg" data-tip="canonical" style="width:7.6%; background:var(--primary-color); opacity:0.75; border-left:1px solid var(--border-color);"></span>
   </div>
   <div style="font-size:14px; color:var(--text-secondary); margin-top:4px;">is-crawlable is about a third of the score (weight about 4). Nine binary audits share the rest at weight 1 each. Structured data is a manual check at weight 0.</div>
 </div>
@@ -110,8 +110,8 @@ That is a good checklist. It is also a small one. Mapping it against my own chec
 My own crawler on those two sites found no critical or high findings, and a pile of low-severity polish: titles and meta descriptions running long, heading order skips.
 
 <div role="img" aria-label="Findings by severity: justinlyons.dev 0 critical, 0 high, 11 medium, 75 low over 50 capped pages. whenwhere.biz 0 critical, 0 high, 2 medium, 2 low over 2 pages" style="margin:0 0 6px;">
-  <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="width:140px; text-align:right; font-size:14px; color:var(--text-secondary);">justinlyons.dev</span><span style="flex:1; display:flex; height:18px; border:1px solid var(--border-color); border-radius:4px; overflow:hidden;"><span title="11 medium" style="width:12.8%; background:#e8a13a;"></span><span title="75 low" style="width:87.2%; background:var(--primary-color); opacity:0.7;"></span></span><span style="width:130px; font-size:14px;">11 med, 75 low</span></div>
-  <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="width:140px; text-align:right; font-size:14px; color:var(--text-secondary);">whenwhere.biz</span><span style="flex:1; display:flex; height:18px; border:1px solid var(--border-color); border-radius:4px; overflow:hidden;"><span title="2 medium" style="width:50%; background:#e8a13a;"></span><span title="2 low" style="width:50%; background:var(--primary-color); opacity:0.7;"></span></span><span style="width:130px; font-size:14px;">2 med, 2 low</span></div>
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="width:140px; text-align:right; font-size:14px; color:var(--text-secondary);">justinlyons.dev</span><span style="flex:1; display:flex; height:18px; border:1px solid var(--border-color); border-radius:4px;"><span class="tip-seg" data-tip="11 medium" style="width:12.8%; background:#e8a13a;"></span><span class="tip-seg" data-tip="75 low" style="width:87.2%; background:var(--primary-color); opacity:0.7;"></span></span><span style="width:130px; font-size:14px;">11 med, 75 low</span></div>
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="width:140px; text-align:right; font-size:14px; color:var(--text-secondary);">whenwhere.biz</span><span style="flex:1; display:flex; height:18px; border:1px solid var(--border-color); border-radius:4px;"><span class="tip-seg" data-tip="2 medium" style="width:50%; background:#e8a13a;"></span><span class="tip-seg" data-tip="2 low" style="width:50%; background:var(--primary-color); opacity:0.7;"></span></span><span style="width:130px; font-size:14px;">2 med, 2 low</span></div>
 </div>
 
 *Findings by severity, normalized per run with raw counts labelled. Zero critical and zero high on both. Page caps differ (50 pages capped on justinlyons.dev, 2 pages on whenwhere.biz), so bar length is share, not site size.* Both statements can be true at once. Lighthouse says each page passes the basics. A crawler says the site has drift worth cleaning up. You want both views, and you should not confuse either one with ranking, which neither tool measures.

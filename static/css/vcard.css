@@ -2469,6 +2469,55 @@ html[data-theme="dark"] .location-map iframe {
 .vcard-social .vcard-tooltip-wrap:focus-within .vcard-tooltip {
     transform: translate(-50%, 0);
 }
+/* Save contact / View CV and avatar use the same custom tooltip as
+   every other hover affordance; no native title anywhere (guard
+   test). Action wraps span the sidebar column so the buttons keep
+   their full width, tooltip centered above the button. */
+.vcard-action-tip-wrap { display: flex; width: 100%; }
+.vcard-action-tip-wrap .repo-btn { flex: 1; }
+.vcard-action-tip-wrap .vcard-tooltip {
+    left: 50%;
+    width: 260px;
+    max-width: 260px;
+    white-space: normal;
+    text-align: center;
+    transform: translate(-50%, 4px);
+}
+.vcard-action-tip-wrap:hover .vcard-tooltip,
+.vcard-action-tip-wrap:focus-within .vcard-tooltip { transform: translate(-50%, 0); }
+.vcard-avatar-tip-wrap .vcard-tooltip { left: 50%; transform: translate(-50%, -4px); }
+.vcard-avatar-tip-wrap:hover .vcard-tooltip,
+.vcard-avatar-tip-wrap:focus-within .vcard-tooltip { transform: translate(-50%, 0); }
+/* Inline chart segments in blog posts: data-tip drives the same
+   bubble styling instead of a native title. The bar keeps
+   overflow:hidden inline for its rounded corners, so the bubble
+   sits inside the segment height on hover via z-index above. */
+.tip-seg { position: relative; }
+.tip-seg::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    z-index: 20;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--text-color);
+    color: var(--bg-secondary);
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+    pointer-events: none;
+}
+.tip-seg:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
 
 /* Links inside cards read as links: Tailwind's preflight strips the
    default link color and underline, so cards state it explicitly. */
@@ -3094,8 +3143,8 @@ body.vcard-page {
     box-shadow: none;
 }
 
-/* Collapsed rail keeps Save contact / View CV as icon buttons with
-   native title tooltips on hover. */
+/* Collapsed rail keeps Save contact / View CV as icon buttons; their
+   custom tooltips are defined with the other tooltip rules above. */
 @media (min-width: 801px) {
     .vcard-layout.sidebar-collapsed .vcard-sidebar-actions {
     display: flex;

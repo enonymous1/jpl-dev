@@ -1,9 +1,9 @@
         <aside class="vcard-sidebar" id="vcard-sidebar">
             <a href="/" class="vcard-brand" aria-label="Justin P. Lyons — home"><span class="vcard-brand-mark">JPL<span>/DEV</span></span><span class="vcard-brand-name">Justin P. Lyons</span></a>
             <div class="vcard-profile">
-                <img src="{{ url_for('static', filename=about.profile_image) }}"
+                <span class="vcard-tooltip-wrap vcard-avatar-tip-wrap"><img src="{{ url_for('static', filename=about.profile_image) }}"
                          alt="Profile photo of Justin P. Lyons"
-                         class="vcard-avatar" title="Justin P. Lyons">
+                         class="vcard-avatar" aria-describedby="tip-avatar"><span class="vcard-tooltip vcard-tooltip--compact" role="tooltip" id="tip-avatar">Justin P. Lyons: photo and EXIF demo</span></span>
                 <div class="vcard-badges">
                     {% for badge in about.badges %}
                     <button type="button" class="badge-theme glossary-pill {% if loop.first %}badge-primary{% endif %}" data-glossary-term="{{ badge }}" aria-haspopup="dialog">{{ badge }}</button>
@@ -18,12 +18,12 @@
                 <li><i class="bi bi-geo-alt"></i> <button type="button" class="vcard-contact-link" id="location-modal-open" aria-haspopup="dialog" aria-controls="location-modal">Fredericksburg, VA</button></li>
             </ul>
             <div class="vcard-sidebar-actions">
-                <button type="button" id="vcard-modal-open" class="repo-btn" aria-haspopup="dialog" aria-controls="vcard-modal" title="Save contact" aria-label="Save contact">
+                <span class="vcard-tooltip-wrap vcard-action-tip-wrap"><button type="button" id="vcard-modal-open" class="repo-btn" aria-haspopup="dialog" aria-controls="vcard-modal" aria-label="Save contact" aria-describedby="tip-save-contact">
                     <i class="bi bi-person-vcard"></i><span class="vcard-action-label">Save contact</span>
-                </button>
-                <a href="/#cv" id="sidebar-cv" class="repo-btn" title="View CV" aria-label="View CV">
+                </button><span class="vcard-tooltip vcard-tooltip--compact vcard-tooltip--above" role="tooltip" id="tip-save-contact">Save contact: vCard, QR, and share options</span></span>
+                <span class="vcard-tooltip-wrap vcard-action-tip-wrap"><a href="/#cv" id="sidebar-cv" class="repo-btn" aria-label="View CV" aria-describedby="tip-view-cv">
                     <i class="bi bi-file-earmark-text"></i><span class="vcard-action-label">View CV</span>
-                </a>
+                </a><span class="vcard-tooltip vcard-tooltip--compact vcard-tooltip--above" role="tooltip" id="tip-view-cv">View CV: full resume</span></span>
             </div>
             <details class="vcard-skills" open>
             <summary class="vcard-skills-title">Skills</summary>
