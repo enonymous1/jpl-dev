@@ -79,11 +79,8 @@ body.vcard-page {
     display: none;
 }
 
-/* The expand rail: hidden (attribute) until the layout collapses.
-   The [hidden] rule is explicit because Tailwind's preflight
-   [hidden]{
-    display:none;
-} loses to any vcard.css display rule. */
+/* The expand rail: hidden (attribute) until the layout collapses;
+   the global [hidden] rule in base.css hides it. */
 .vcard-sidebar-expand {
     flex-direction: column;
     align-items: center;
@@ -96,10 +93,6 @@ body.vcard-page {
     top: 20px;
     color: var(--text-secondary);
     cursor: pointer;
-}
-
-.vcard-sidebar-expand[hidden] {
-    display: none;
 }
 
 .vcard-layout.sidebar-collapsed .vcard-sidebar-expand {
@@ -296,12 +289,8 @@ body.vcard-page {
 }
 
 /* Blog tags used by a single post start hidden behind the More tags
-   toggle — 44 of 55 pills at last count, each doing nothing search
-   doesn't. Explicit [hidden] because Tailwind preflight loses to
-   the display rule above. */
-.language-filter-btn[hidden] {
-    display: none;
-}
+   toggle: 44 of 55 pills at last count, each doing nothing search
+   doesn't. The global [hidden] rule in base.css hides them. */
 
 .blog-tags-more .bi-chevron-down {
     transition: transform 0.2s ease;
@@ -703,10 +692,6 @@ body.repo-modal-open {
     justify-content: center;
     padding: 24px 16px;
     overflow-y: auto;
-}
-
-.repo-modal[hidden] {
-    display: none;
 }
 
 .repo-modal-backdrop {
@@ -1152,13 +1137,9 @@ body.repo-modal-open {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Filtering toggles the hidden attribute (static/js/blog.js), but
-   .blog-item's display:flex beats Tailwind preflight's [hidden] rule,
-   so filtered-out cards stayed visible. Hide explicitly, same as
-   .reader-note[hidden] on the blog board. */
-.blog-item[hidden] {
-    display: none;
-}
+/* Filtering toggles the hidden attribute (static/js/blog.js);
+   the global [hidden] rule in base.css hides filtered-out
+   cards despite .blog-item display:flex (2026-12-19). */
 
 .blog-item:hover {
     border-color: var(--primary-color);
@@ -1354,11 +1335,9 @@ body.repo-modal-open {
     font-size: 14px;
 }
 
-/* The native share button starts hidden; Tailwind's [hidden] rule
-   loses to this file's display rule, so hide it explicitly. */
-.blog-share-btn[hidden] {
-    display: none;
-}
+/* The native share button starts hidden and is unhidden by JS
+   only when navigator.share exists; the global [hidden] rule
+   in base.css keeps it hidden until then. */
 
 .blog-share-status {
     font-size: 14px;
@@ -1909,10 +1888,6 @@ body.repo-modal-open {
     cursor: pointer;
 }
 
-.projects-expand-btn[hidden] {
-    display: none;
-}
-
 .projects-expand-btn:hover {
     color: var(--primary-color);
     border-color: var(--primary-color);
@@ -1932,10 +1907,6 @@ body.repo-modal-open {
     font-size: 16px;
     font-weight: 700;
     margin: 18px 0 10px;
-}
-
-.flagship-strip[hidden] {
-    display: none;
 }
 
 .repo-card-why {
@@ -1998,9 +1969,6 @@ body.repo-modal-open {
     background: var(--bg-secondary);
 }
 
-.search-clear[hidden] {
-    display: none;
-}
 
 /* Filter toggle is a mobile control; desktop always shows the chips. */
 .filter-toggle {

@@ -1,5 +1,16 @@
 /* Base styles, resets, and typography */
 * { box-sizing: border-box; }
+
+/* The hidden attribute always wins. Component display rules
+   (display:flex cards and the like) beat Tailwind preflight's
+   [hidden] rule on specificity and load order, which silently
+   broke blog tag filtering (2026-12-19). One global rule with
+   !important replaces the per-class [hidden] guards that kept
+   being added after the fact. Nothing on the site overrides
+   hidden or uses hidden=until-found; a guard test enforces
+   both. The blog board does not load base.css, so
+   blog-reader.css carries the same rule. */
+[hidden] { display: none !important; }
 html, body { overflow-x: hidden; max-width: 100%; }
 body {
     font-family: sans-serif;
@@ -65,7 +76,6 @@ html[data-theme-mode="auto"] #theme-toggle .theme-icon-auto { display: inline-bl
     border-radius: 12px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
 }
-.theme-menu[hidden] { display: none; }
 .theme-menu button {
     display: flex;
     align-items: center;

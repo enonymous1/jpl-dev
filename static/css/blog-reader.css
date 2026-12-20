@@ -2,6 +2,11 @@
    serif typography, paper palette in light and dark. Standalone sheet so
    the reader theme never leaks into the profile pages. */
 
+/* The hidden attribute always wins; see the matching global
+   rule in base.css. The blog board loads only this sheet, so
+   the rule is repeated here instead of per-class guards. */
+[hidden] { display: none !important; }
+
 :root {
     --reader-bg: #f3ead8;
     --reader-note: #fffdf4;
@@ -66,7 +71,6 @@ html[data-theme-mode='auto'] .reader-nav .theme-icon-auto { display: inline; }
     border-radius: 10px; padding: 6px; min-width: 150px; text-align: left;
     box-shadow: 2px 3px 10px var(--reader-shadow);
 }
-.reader-nav .theme-menu[hidden] { display: none; }
 .reader-nav .theme-menu button {
     display: flex; gap: 8px; align-items: center; width: 100%;
     background: none; border: 0; color: var(--reader-text);
@@ -151,7 +155,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--reader-accent) transparent;
     background: none; color: var(--reader-accent);
     border: 1px solid var(--reader-accent); border-radius: 999px;
 }
-.reader-note[hidden] { display: none; }
 .reader-tags button {
     font: inherit; background: none; border: 0; padding: 0; cursor: pointer;
     color: var(--reader-muted); font-style: italic;

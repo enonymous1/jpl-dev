@@ -312,34 +312,32 @@ def test_blog_post_links_printable_checklist_pdf(client):
     assert pdf.read_bytes()[:5] == b'%PDF-'
 
 
-def test_share_native_button_stays_hidden_without_web_share_api():
-    """Tailwind's [hidden] rule loses to vcard.css's display rule.
+def test_global_hidden_rule_beats_component_display():
+    """The hidden attribute always wins, on every surface.
 
-    The native share button starts hidden and is only unhidden by JS
-    when navigator.share exists, so the CSS must hide it explicitly.
+    Component display rules (display:flex blog cards) beat Tailwind
+    preflight's [hidden] rule, so selecting the security pill
+    highlighted it while all posts stayed visible (2026-12-19).
+    Per-class [hidden] guards kept being added after the fact; one
+    global !important rule replaces them. base.css covers the
+    homepage, post, and tag pages; the blog board loads only
+    blog-reader.css, so that sheet carries the same rule. Nothing
+    may override hidden or use hidden=until-found, which the
+    global rule would break.
     """
-    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text(
-        encoding='utf-8'
-    )
-    assert '.blog-share-btn[hidden] {' in css
-    assert 'display: none;' in css.split('.blog-share-btn[hidden] {')[1].split('}')[0]
-
-
-def test_blog_filter_hidden_cards_actually_hide():
-    """Tag/search filtering toggles hidden; CSS must honor it.
-
-    .blog-item is display:flex for uniform card height, which beats
-    Tailwind preflight's [hidden] rule, so selecting the security
-    pill highlighted it while all posts stayed visible (2026-12-19).
-    Both filter surfaces need an explicit [hidden] rule: homepage
-    cards in vcard.css, board notes in blog-reader.css.
-    """
-    root = Path(__file__).resolve().parent.parent / 'static' / 'css'
-    vcard = (root / 'vcard.css').read_text(encoding='utf-8')
-    assert '.blog-item[hidden] {' in vcard
-    assert 'display: none;' in vcard.split('.blog-item[hidden] {')[1].split('}')[0]
-    reader = (root / 'blog-reader.css').read_text(encoding='utf-8')
-    assert '.reader-note[hidden] { display: none; }' in reader
+    root = Path(__file__).resolve().parent.parent
+    for sheet in ('base.css', 'blog-reader.css'):
+        css = (root / 'static' / 'css' / sheet).read_text(encoding='utf-8')
+        assert '[hidden] { display: none !important; }' in css, sheet
+    for sheet in ('base.css', 'vcard.css', 'blog-reader.css'):
+        css = (root / 'static' / 'css' / sheet).read_text(encoding='utf-8')
+        assert not re.search(r'\.[\w-]+\[hidden\]\s*\{', css), sheet
+    for folder in ('templates', 'static/js'):
+        for source in (root / folder).rglob('*'):
+            if source.is_file():
+                assert 'until-found' not in source.read_text(encoding='utf-8'), source
+    for script in (root / 'static').glob('*.js'):
+        assert 'until-found' not in script.read_text(encoding='utf-8'), script
 
 
 def test_social_tooltips_anchor_to_row_not_icon():
@@ -1621,7 +1619,6 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     css = client.get('/static/css/vcard.css').data.decode()
     assert '.vcard-layout.sidebar-collapsed {' in css
     assert '.vcard-layout.sidebar-collapsed .vcard-sidebar {' in css
-    assert '.vcard-sidebar-expand[hidden] {' in css
     assert '.vcard-sidebar-collapse {' in css
     # Mobile: the card collapses upward, so both chevrons rotate to
     # point up/down and the expand chevron anchors right.
