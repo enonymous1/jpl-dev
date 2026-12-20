@@ -1152,6 +1152,14 @@ body.repo-modal-open {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+/* Filtering toggles the hidden attribute (static/js/blog.js), but
+   .blog-item's display:flex beats Tailwind preflight's [hidden] rule,
+   so filtered-out cards stayed visible. Hide explicitly, same as
+   .reader-note[hidden] on the blog board. */
+.blog-item[hidden] {
+    display: none;
+}
+
 .blog-item:hover {
     border-color: var(--primary-color);
     transform: translateY(-2px);
@@ -2459,6 +2467,24 @@ html[data-theme="dark"] .location-map iframe {
 .vcard-tooltip--above { top: auto; bottom: calc(100% + 8px); transform: translateY(4px); }
 .vcard-tooltip-wrap:hover .vcard-tooltip--above,
 .vcard-tooltip-wrap:focus-within .vcard-tooltip--above { transform: translateY(0); }
+/* Social-row tooltips anchor to the row, not the icon: left-aligned
+   to a right-side icon they ran past the 300px sidebar and its
+   overflow:hidden clipped them ("Email: justinplyons@gma...",
+   2026-12-19). Centered on the row, the widest tooltip (240px)
+   stays inside the sidebar padding at any icon position. */
+.vcard-social { position: relative; }
+.vcard-social .vcard-tooltip-wrap { position: static; }
+.vcard-social .vcard-tooltip {
+    left: 50%;
+    /* Row is 260px inside the sidebar padding; the LinkedIn text
+       needs more than the compact 240px cap or it clips in-bubble. */
+    max-width: 260px;
+    transform: translate(-50%, 4px);
+}
+.vcard-social .vcard-tooltip-wrap:hover .vcard-tooltip,
+.vcard-social .vcard-tooltip-wrap:focus-within .vcard-tooltip {
+    transform: translate(-50%, 0);
+}
 
 /* Links inside cards read as links: Tailwind's preflight strips the
    default link color and underline, so cards state it explicitly. */

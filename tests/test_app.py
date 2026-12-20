@@ -325,6 +325,41 @@ def test_share_native_button_stays_hidden_without_web_share_api():
     assert 'display: none;' in css.split('.blog-share-btn[hidden] {')[1].split('}')[0]
 
 
+def test_blog_filter_hidden_cards_actually_hide():
+    """Tag/search filtering toggles hidden; CSS must honor it.
+
+    .blog-item is display:flex for uniform card height, which beats
+    Tailwind preflight's [hidden] rule, so selecting the security
+    pill highlighted it while all posts stayed visible (2026-12-19).
+    Both filter surfaces need an explicit [hidden] rule: homepage
+    cards in vcard.css, board notes in blog-reader.css.
+    """
+    root = Path(__file__).resolve().parent.parent / 'static' / 'css'
+    vcard = (root / 'vcard.css').read_text(encoding='utf-8')
+    assert '.blog-item[hidden] {' in vcard
+    assert 'display: none;' in vcard.split('.blog-item[hidden] {')[1].split('}')[0]
+    reader = (root / 'blog-reader.css').read_text(encoding='utf-8')
+    assert '.reader-note[hidden] { display: none; }' in reader
+
+
+def test_social_tooltips_anchor_to_row_not_icon():
+    """Social tooltips must not clip at the sidebar edge.
+
+    Left-aligned to a right-side icon, the email tooltip ran past
+    the 300px sidebar and overflow:hidden cut it off mid-address
+    (2026-12-19). Anchoring to the social row and centering keeps
+    the widest tooltip inside the sidebar.
+    """
+    css = (Path(__file__).resolve().parent.parent / 'static' / 'css' / 'vcard.css').read_text(
+        encoding='utf-8'
+    )
+    assert '.vcard-social { position: relative; }' in css
+    assert '.vcard-social .vcard-tooltip-wrap { position: static; }' in css
+    social_tip = css.split('.vcard-social .vcard-tooltip {')[1].split('}')[0]
+    assert 'left: 50%;' in social_tip
+    assert 'transform: translate(-50%, 4px);' in social_tip
+
+
 def test_blog_tag_page_has_no_share_buttons(client):
     page = client.get('/blog/tag/vcard/')
     assert page.status_code == 200
@@ -960,10 +995,17 @@ def test_blog_tag_page_lists_only_matching_posts(client):
     assert b'Choosing a Password Manager' in passwords.data
     assert b'Locked Out of Windows' in passwords.data
     assert b'2 posts' in passwords.data
+    # windows is shared by two posts since the DMA post joined the
+    # locked-out-of-Windows recovery post.
+    windows = client.get('/blog/tag/windows/')
+    assert windows.status_code == 200
+    assert b'Locked Out of Windows' in windows.data
+    assert b'Windows in Europe vs. Windows in the US' in windows.data
+    assert b'2 posts' in windows.data
     # A single-post tag still renders, with the singular count.
-    single = client.get('/blog/tag/windows/')
+    single = client.get('/blog/tag/dma/')
     assert single.status_code == 200
-    assert b'Locked Out of Windows' in single.data
+    assert b'Windows in Europe vs. Windows in the US' in single.data
     assert b'1 post' in single.data
     assert b'2 posts' not in single.data
     assert client.get('/blog/tag/no-such-tag/').status_code == 404
@@ -980,7 +1022,7 @@ def test_blog_tab_has_search_sort_and_tag_filters(client):
     assert '<option value="oldest">Oldest</option>' in html
     assert '<option value="title">Title A' in html
     # All pill leads with the total; pills carry counts, most-used first.
-    assert '>All <span class="lang-count">27</span>' in html
+    assert '>All <span class="lang-count">28</span>' in html
     assert '>gig-work <span class="lang-count">2</span>' in html
     assert 'data-blog-tag="far"' in html
     # Single-post tags start hidden behind the More tags toggle;
@@ -1014,7 +1056,7 @@ def test_blog_board_index_lists_every_post(client):
     resp = client.get('/blog/')
     assert resp.status_code == 200
     html = resp.data.decode()
-    assert html.count('class="reader-note"') == 27
+    assert html.count('class="reader-note"') == 28
     assert 'The Blog' in html
     assert '113 links' in html  # card snippet renders
     home = client.get('/').data.decode()
