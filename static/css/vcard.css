@@ -867,6 +867,17 @@ body.repo-modal-open {
     max-width: 62ch;
 }
 
+/* The glossary card scrolls vertically only. Without this, a
+   related-project pill tooltip near the right edge widened the
+   card's scroll area and the modal grew a horizontal scrollbar
+   even with no tooltip showing (Android, 2026-12-22). The
+   tooltips themselves are clamped inside the pill list in
+   glossary-modal.js; this is the guard so no future absolutely
+   positioned bubble can bring the scrollbar back. */
+#glossary-modal .repo-modal-card {
+    overflow-x: hidden;
+}
+
 .glossary-stats {
     font-size: 13px;
     line-height: 1.6;
@@ -1048,12 +1059,23 @@ body.repo-modal-open {
     list-style: none;
     font-size: 13px;
 }
+.glossary-related-list li {
+    max-width: 100%;
+}
 .glossary-related-list a {
     display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     padding: 3px 10px;
     border: 1px solid var(--border-color);
     border-radius: 999px;
     text-decoration: none;
+}
+/* Pill description tooltip: 230px, but never wider than the card
+   content on a narrow phone, or the clamp in glossary-modal.js
+   would have to shift it past the list's left edge. */
+.glossary-related-list .vcard-tooltip {
+    width: min(230px, calc(100vw - 72px));
 }
 .glossary-related-list a:hover { border-color: var(--text-secondary); }
 .glossary-related-more { padding: 3px 4px; color: var(--text-secondary); }

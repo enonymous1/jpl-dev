@@ -16,7 +16,7 @@ const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
 const { serviceAskText, serviceDemoRowHtml, serviceModalHtml } = require('../../static/js/services.js');
 const { normalizeThemeMode, resolveThemeMode } = require('../../static/global-theme.js');
-const { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml, glossaryDetailHtml, glossaryDestination } = require('../../static/glossary-modal.js');
+const { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml, glossaryDetailHtml, glossaryDestination, glossaryTooltipShift } = require('../../static/glossary-modal.js');
 
 const repo = {
     name: 'demo',
@@ -163,6 +163,16 @@ test('glossary detail renders a scrolling list, absent when unset', () => {
     assert.equal(glossaryDestination('not a url'), 'Opens in a new tab');
     assert.equal(glossaryDetailHtml({}), '');
     assert.equal(glossaryDetailHtml({ detailTitle: 'x', detailItems: [] }), '');
+});
+
+test('glossary pill tooltip shifts left only as far as the list edge', () => {
+    // Pill with room: no shift. Pill near the right edge (Android
+    // modal, 2026-12-22): shift back by exactly the overhang, so
+    // the tooltip's right edge lands on the list's right edge.
+    assert.equal(glossaryTooltipShift(0, 230, 664), 0);
+    assert.equal(glossaryTooltipShift(434, 230, 664), 0);
+    assert.equal(glossaryTooltipShift(517, 230, 664), -83);
+    assert.equal(glossaryTooltipShift(211, 230, 308), -133);
 });
 
 test('escHtml escapes markup and quotes, passes plain text through', () => {

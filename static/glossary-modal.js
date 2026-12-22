@@ -85,6 +85,17 @@ function skillTopic(term) {
     return term.toLowerCase().replace(/\s+/g, '-');
 }
 
+// Left shift (px, never positive) that keeps a related-project
+// pill's 230px description tooltip inside the pill list: a pill
+// near the card's right edge would otherwise push the tooltip past
+// the card, and because the card scrolls vertically its computed
+// overflow-x is auto, so the hidden tooltip gave the whole modal a
+// horizontal scrollbar (Android, 2026-12-22). Pure so Node tests
+// can pin the arithmetic.
+function glossaryTooltipShift(wrapLeft, tooltipWidth, listWidth) {
+    return Math.min(0, listWidth - wrapLeft - tooltipWidth);
+}
+
 // Exact-topic aliases where repos use a fuller topic name than the
 // skill pill (Compose repos are tagged jetpack-compose), and topic
 // families where variants split the count (windows*).
@@ -232,6 +243,26 @@ if (typeof document !== 'undefined') {
             : '';
         holder.innerHTML = `<p class="glossary-related-label">See it in use</p>`
             + `<div class="repo-modal-actions">${buttons.join('')}</div>${list}`;
+        clampGlossaryTooltips(holder);
+    }
+
+    // Shift each pill tooltip left just enough to stay inside the
+    // list (see glossaryTooltipShift). Layout offsets, not client
+    // rects, so the card's entrance scale cannot skew the measure.
+    // Runs at render, when the hidden tooltips would otherwise
+    // widen the card's scroll area, and again on hover/focus so a
+    // resize that rewraps the pills re-clamps before the bubble
+    // shows.
+    function clampGlossaryTooltips(root) {
+        const listEl = root.querySelector('.glossary-related-list');
+        if (!listEl) return;
+        listEl.querySelectorAll('.vcard-tooltip-wrap').forEach((wrap) => {
+            const tip = wrap.querySelector('.vcard-tooltip');
+            if (!tip) return;
+            const shift = glossaryTooltipShift(
+                wrap.offsetLeft - listEl.offsetLeft, tip.offsetWidth, listEl.clientWidth);
+            tip.style.left = shift < 0 ? `${shift}px` : '';
+        });
     }
 
     function openGlossaryModal(term) {
@@ -298,9 +329,19 @@ if (typeof document !== 'undefined') {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeGlossaryModal();
     });
+
+    // Re-clamp pill tooltips before they show: a viewport resize
+    // while the modal is open rewraps the pills and stales the
+    // render-time shift.
+    const reclamp = (e) => {
+        const wrap = e.target.closest('.glossary-related-list .vcard-tooltip-wrap');
+        if (wrap) clampGlossaryTooltips(document.getElementById('glossary-related'));
+    };
+    document.addEventListener('mouseover', reclamp);
+    document.addEventListener('focusin', reclamp);
 }
 
 // Node-test exports (guarded: browsers never define module).
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml, glossaryDetailHtml, glossaryDestination };
+    module.exports = { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml, glossaryDetailHtml, glossaryDestination, glossaryTooltipShift };
 }

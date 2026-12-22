@@ -358,6 +358,28 @@ def test_social_tooltips_anchor_to_row_not_icon():
     assert 'transform: translate(-50%, 4px);' in social_tip
 
 
+def test_glossary_modal_has_no_horizontal_scroll():
+    """Pill tooltips must not widen the glossary card (2026-12-22).
+
+    A related-project pill near the card's right edge pushed its
+    hidden 230px description tooltip past the card; the card
+    scrolls vertically, so computed overflow-x was auto and the
+    Android modal grew a horizontal scrollbar. The tooltips are
+    clamped inside the pill list in glossary-modal.js (arithmetic
+    pinned in the JS tests) and the card forbids horizontal
+    overflow as the guard.
+    """
+    root = Path(__file__).resolve().parent.parent
+    css = (root / 'static' / 'css' / 'vcard.css').read_text(encoding='utf-8')
+    card = css.split('#glossary-modal .repo-modal-card {')[1].split('}')[0]
+    assert 'overflow-x: hidden;' in card
+    tip = css.split('.glossary-related-list .vcard-tooltip {')[1].split('}')[0]
+    assert 'width: min(230px, calc(100vw - 72px));' in tip
+    js = (root / 'static' / 'glossary-modal.js').read_text(encoding='utf-8')
+    assert 'clampGlossaryTooltips(holder);' in js
+    assert 'glossaryTooltipShift(' in js
+
+
 def test_blog_tag_page_has_no_share_buttons(client):
     page = client.get('/blog/tag/vcard/')
     assert page.status_code == 200
