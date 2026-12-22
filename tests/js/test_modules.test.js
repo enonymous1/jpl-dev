@@ -16,7 +16,7 @@ const { buildVCard } = require('../../static/vcard-modal.js');
 const { setSidebarCollapsed, shouldForceExpandOnTab, handleAutoCollapse, COLLAPSE_SCROLL_Y, EXPAND_SCROLL_Y } = require('../../static/js/sidebar.js');
 const { serviceAskText, serviceDemoRowHtml, serviceModalHtml } = require('../../static/js/services.js');
 const { normalizeThemeMode, resolveThemeMode } = require('../../static/global-theme.js');
-const { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml } = require('../../static/glossary-modal.js');
+const { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml, glossaryDetailHtml, glossaryDestination } = require('../../static/glossary-modal.js');
 
 const repo = {
     name: 'demo',
@@ -84,6 +84,22 @@ test('skill filter matches exactly, never by substring accident', () => {
     assert.equal(skillFilter('Git', repos), null);
     assert.equal(skillFilter('GitHub', repos), null);
     assert.equal(skillFilter('Flutter', repos), null);
+    // Operating-system skills count by topic family, and an empty
+    // family reports an honest zero instead of null.
+    const osRepos = [
+        { name: 'win-a', language: 'Python', topics: ['windows'] },
+        { name: 'win-b', language: 'PowerShell', topics: ['windows-11', 'windows-sandbox'] },
+        { name: 'droid', language: 'Kotlin', topics: ['android'] },
+        { name: 'mention', language: 'C++', topics: [], description: 'Binaries for Linux and macOS' },
+    ];
+    assert.deepEqual(skillFilter('Windows', osRepos),
+        { mode: 'topic-family', value: 'windows', count: 2 });
+    assert.deepEqual(skillFilter('Android', osRepos),
+        { mode: 'topic-family', value: 'android', count: 1 });
+    assert.deepEqual(skillFilter('macOS', osRepos),
+        { mode: 'topic-family', value: 'macos', count: 0 });
+    assert.deepEqual(skillFilter('Linux', osRepos),
+        { mode: 'topic-family', value: 'linux', count: 0 });
 });
 
 test('related services come from demo repos using the skill', () => {
@@ -111,10 +127,10 @@ test('glossary link row leads with the worked example, official site stays exter
     assert.match(both, /repo-modal-action--primary" href="\/blog\/configuring-jira-one-project-four-views\/">Worked example: one project, four views<\/a>/);
     assert.ok(both.indexOf('Worked example') < both.indexOf('Official site'));
     // Official site second, external, new tab, not primary.
-    assert.match(both, /class="repo-modal-action" href="https:\/\/www\.atlassian\.com\/software\/jira" target="_blank" rel="noopener noreferrer">Official site/);
+    assert.match(both, /class="repo-modal-action" href="https:\/\/www\.atlassian\.com\/software\/jira" target="_blank" rel="noopener noreferrer" data-destination="Opens www\.atlassian\.com in a new tab">Official site/);
     // No example: official site keeps primary styling, as before.
     const officialOnly = glossaryLinkHtml({ url: 'https://www.python.org/' });
-    assert.match(officialOnly, /repo-modal-action--primary" href="https:\/\/www\.python\.org\/" target="_blank"/);
+    assert.match(officialOnly, /repo-modal-action--primary" href="https:\/\/www\.python\.org\/" target="_blank" rel="noopener noreferrer" data-destination="Opens www\.python\.org in a new tab"/);
     assert.doesNotMatch(officialOnly, /Worked example/);
     // Neither link: no row at all. A non-site-absolute example URL is
     // dropped, never rendered as a same-tab external link.
@@ -129,6 +145,24 @@ test('glossary stats line renders escaped, absent when unset', () => {
         '<p class="glossary-stats">125 public repos (Dec 2026).</p>');
     assert.equal(glossaryStatsHtml({}), '');
     assert.doesNotMatch(glossaryStatsHtml({ stats: '<b>x</b>' }), /<b>/);
+});
+
+test('glossary detail renders a scrolling list, absent when unset', () => {
+    const html = glossaryDetailHtml({
+        detailTitle: 'The 12 Principles behind the Agile Manifesto',
+        detailItems: ['First principle.', 'Second <b>principle</b>.'],
+        detailAttribution: 'By the Agile Manifesto authors (2001).',
+        detailUrl: 'https://agilemanifesto.org/principles.html',
+        detailUrlLabel: 'Read the principles at agilemanifesto.org',
+    });
+    assert.match(html, /glossary-detail-scroll/);
+    assert.match(html, /<li>First principle\.<\/li>/);
+    assert.doesNotMatch(html, /<b>principle<\/b>/);
+    assert.match(html, /target="_blank" rel="noopener noreferrer" data-destination="Opens agilemanifesto\.org in a new tab"/);
+    assert.equal(glossaryDestination('https://agilemanifesto.org/principles.html'), 'Opens agilemanifesto.org in a new tab');
+    assert.equal(glossaryDestination('not a url'), 'Opens in a new tab');
+    assert.equal(glossaryDetailHtml({}), '');
+    assert.equal(glossaryDetailHtml({ detailTitle: 'x', detailItems: [] }), '');
 });
 
 test('escHtml escapes markup and quotes, passes plain text through', () => {
@@ -320,8 +354,8 @@ test('renderMarkdown drops refused img sources and non-allowlisted img attribute
 test('renderMarkdown autolinks angle-bracket and bare URLs like GitHub', () => {
     const md = 'Live: <https://whenwhere.biz/> — see https://example.com/docs, and [Deployment](#deployment).';
     const html = renderMarkdown(md, repo, 'main', 'enonymous1');
-    assert.match(html, /<a href="https:\/\/whenwhere\.biz\/" target="_blank" rel="noopener noreferrer">https:\/\/whenwhere\.biz\/<\/a>/);
-    assert.match(html, /<a href="https:\/\/example\.com\/docs" target="_blank" rel="noopener noreferrer">https:\/\/example\.com\/docs<\/a>,/);
+    assert.match(html, /<a href="https:\/\/whenwhere\.biz\/" target="_blank" rel="noopener noreferrer" data-destination="Opens whenwhere\.biz in a new tab">https:\/\/whenwhere\.biz\/<\/a>/);
+    assert.match(html, /<a href="https:\/\/example\.com\/docs" target="_blank" rel="noopener noreferrer" data-destination="Opens example\.com in a new tab">https:\/\/example\.com\/docs<\/a>,/);
     assert.doesNotMatch(html, /&lt;https:\/\/whenwhere\.biz\/&gt;/);
     assert.match(html, /<a href="https:\/\/github\.com\/enonymous1\/demo#deployment"[^>]*>Deployment<\/a>/);
     // No nested anchors: the bare-URL pass must not re-link a label.
@@ -334,9 +368,9 @@ test('renderMarkdown autolinks skip code spans, built links, and trailing punctu
     assert.match(html, /<code>curl https:\/\/example\.com\/x<\/code>/);
     assert.doesNotMatch(html, /<a href="https:\/\/example\.com\/x"/);
     assert.doesNotMatch(html, /<a href="https:\/\/example\.com\/y"[^>]*><a /);
-    assert.match(html, /<a href="https:\/\/example\.com\/y" target="_blank" rel="noopener noreferrer">the site<\/a>/);
-    assert.match(html, /<a href="https:\/\/example\.com\/page" target="_blank" rel="noopener noreferrer">https:\/\/example\.com\/page<\/a>\./);
-    assert.match(html, /<a href="https:\/\/example\.com\/a_\(b\)" target="_blank" rel="noopener noreferrer">https:\/\/example\.com\/a_\(b\)<\/a>\.\)/);
+    assert.match(html, /<a href="https:\/\/example\.com\/y" target="_blank" rel="noopener noreferrer" data-destination="Opens example\.com in a new tab">the site<\/a>/);
+    assert.match(html, /<a href="https:\/\/example\.com\/page" target="_blank" rel="noopener noreferrer" data-destination="Opens example\.com in a new tab">https:\/\/example\.com\/page<\/a>\./);
+    assert.match(html, /<a href="https:\/\/example\.com\/a_\(b\)" target="_blank" rel="noopener noreferrer" data-destination="Opens example\.com in a new tab">https:\/\/example\.com\/a_\(b\)<\/a>\.\)/);
 });
 
 test('buildContactMailto encodes subject and body', () => {
@@ -439,6 +473,10 @@ test('repoMatches searches language and filters by curated topic', () => {
     assert.equal(repoMatches(repo, 'All', '', 'flask'), true);
     assert.equal(repoMatches(repo, 'All', '', 'android'), false);
     assert.equal(repoMatches(repo, 'Python', 'flask', 'cli'), true);
+    // Topic family: windows matches windows-* variants, not mentions.
+    const win = { name: 'w', description: '', language: 'PowerShell', topics: ['windows-11'] };
+    assert.equal(repoMatches(win, 'All', '', '', 'windows'), true);
+    assert.equal(repoMatches(repo, 'All', '', '', 'windows'), false);
     assert.equal(formatUpdated('2026-12-17T06:41:11Z'), 'Dec 2026');
     assert.equal(formatUpdated(''), '');
     assert.equal(formatUpdated('not-a-date'), '');

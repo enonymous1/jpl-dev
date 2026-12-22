@@ -1364,6 +1364,81 @@ def test_glossary_stats_line_is_github_only_and_dated(client):
     assert '125 public repos' in post
 
 
+def test_glossary_detail_is_agile_principles_only(client):
+    """Only Agile carries modal detail: the 12 Principles, attributed.
+
+    Title, items, attribution, and source link are set together or
+    not at all; the source is the Manifesto principles page; no item
+    carries an em dash or the source text's double hyphens; and the
+    data reaches the homepage and blog pages, where the modal
+    renders.
+    """
+    from config.projects import GLOSSARY, ROLE_DEFINITIONS
+
+    with_detail = {term for term, entry in GLOSSARY.items() if entry.detail_items}
+    assert with_detail == {'Agile'}
+    agile = GLOSSARY['Agile']
+    assert agile.detail_title == 'The 12 Principles behind the Agile Manifesto'
+    assert len(agile.detail_items) == 12
+    assert agile.detail_items[0].startswith('Our highest priority')
+    assert 'amount of work not done' in agile.detail_items[9]
+    assert 'Agile Manifesto authors' in agile.detail_attribution
+    assert agile.detail_url == 'https://agilemanifesto.org/principles.html'
+    for entry in list(GLOSSARY.values()) + list(ROLE_DEFINITIONS.values()):
+        assert bool(entry.detail_items) == bool(entry.detail_title)
+        assert bool(entry.detail_items) == bool(entry.detail_attribution)
+        assert bool(entry.detail_url) == bool(entry.detail_url_label)
+        for item in entry.detail_items:
+            assert '\u2014' not in item
+            assert '--' not in item
+    for route in ('/', '/blog/configuring-jira-one-project-four-views/'):
+        resp = client.get(route)
+        assert resp.status_code == 200, route
+        assert b'detailItems' in resp.data, route
+        assert b'agilemanifesto.org/principles.html' in resp.data, route
+
+
+def test_modal_linkouts_carry_destination_tooltip():
+    """Every modal link-out names its destination in a custom tooltip.
+
+    Scans the modal templates and the JS that renders modal content:
+    each target=_blank anchor must carry data-destination (the CSS
+    bubble), except the glossary related pills, whose span tooltip
+    appends the destination, and the exit dialog Continue link,
+    whose destination is set in JS from the clicked link. No native
+    title tooltips anywhere in these files.
+    """
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    files = [
+        'templates/_location_modal.html',
+        'templates/_vcard_modal.html',
+        'templates/_vcard_sidebar.html',
+        'static/glossary-modal.js',
+        'static/js/services.js',
+        'static/js/repo-modal.js',
+        'static/js/readme-md.js',
+    ]
+    for rel in files:
+        text = (root / rel).read_text()
+        for tag in re.findall(r'<a [^>]*target="_blank"[^>]*>', text):
+            if 'data-destination' in tag:
+                continue
+            # Glossary related pill: destination in its span tooltip.
+            if 'vcard-tooltip-wrap' in text[max(0, text.index(tag) - 60) : text.index(tag)]:
+                continue
+            # Exit Continue: destination set in exit-dialog.js.
+            if 'exit-modal-continue' in tag:
+                continue
+            raise AssertionError(f'{rel}: link-out without destination: {tag[:120]}')
+    exit_js = (root / 'static/js/exit-dialog.js').read_text()
+    assert 'dataset.destination' in exit_js
+    glossary_js = (root / 'static/glossary-modal.js').read_text()
+    assert 'glossaryDestination(' in glossary_js.split('vcard-tooltip--above')[1][:400]
+
+
 def test_glossary_worked_example_links_resolve_to_a_post(client):
     """Only Jira, Agile, and Project Management carry an example link.
 
@@ -1925,7 +2000,9 @@ def test_vcard_modal_contact_qr_is_static_full_card(client):
     # Credit link to QR Workbench, external-link rules applied.
     assert (
         b'href="https://enonymous1.github.io/qr-workbench/" '
-        b'target="_blank" rel="noopener noreferrer">QR Workbench</a>'
+        b'target="_blank" rel="noopener noreferrer" '
+        b'data-destination="Opens enonymous1.github.io in a new tab">'
+        b'QR Workbench</a>'
     ) in resp.data
     # Alt text names the payload, not just "QR code".
     assert b'alt="QR code encoding Justin P. Lyons' in resp.data

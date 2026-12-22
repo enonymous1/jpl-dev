@@ -20,6 +20,18 @@
 // JavaScript and Git does not match every github-* topic. Blog pages
 // have no tabs to point at, so the row never renders there.
 
+// Destination label for modal link-outs, shown in the custom
+// tooltip bubble (data-destination, styled in vcard.css): the
+// hostname it opens, and that it opens in a new tab. Falls back to
+// a plain new-tab note when the URL does not parse.
+function glossaryDestination(url) {
+    try {
+        return `Opens ${new URL(url).hostname} in a new tab`;
+    } catch {
+        return 'Opens in a new tab';
+    }
+}
+
 function glossaryEscHtml(s) {
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -40,7 +52,7 @@ function glossaryLinkHtml(entry) {
         // Official site keeps the primary styling unless a worked
         // example is present, in which case the example leads.
         const primary = links.length ? '' : ' repo-modal-action--primary';
-        links.push(`<a class="repo-modal-action${primary}" href="${glossaryEscHtml(entry.url)}" target="_blank" rel="noopener noreferrer">Official site <i class="bi bi-box-arrow-up-right"></i></a>`);
+        links.push(`<a class="repo-modal-action${primary}" href="${glossaryEscHtml(entry.url)}" target="_blank" rel="noopener noreferrer" data-destination="${glossaryEscHtml(glossaryDestination(entry.url))}">Official site <i class="bi bi-box-arrow-up-right"></i></a>`);
     }
     return links.length ? `<div class="repo-modal-actions">${links.join('')}</div>` : '';
 }
@@ -51,6 +63,24 @@ function glossaryStatsHtml(entry) {
     return entry.stats ? `<p class="glossary-stats">${glossaryEscHtml(entry.stats)}</p>` : '';
 }
 
+// Optional long-form detail (Agile: the 12 Principles) in its own
+// scrolling region, so a long list never pushes the modal card past
+// the viewport: the region scrolls, the card and its close button
+// stay put. Plain text only, escaped like the definition. The
+// source link is external and opens in a new tab.
+function glossaryDetailHtml(entry) {
+    const items = Array.isArray(entry.detailItems) ? entry.detailItems : [];
+    if (!entry.detailTitle || items.length === 0) return '';
+    const list = items.map((item) => `<li>${glossaryEscHtml(item)}</li>`).join('');
+    const attribution = entry.detailAttribution
+        ? `<p class="glossary-detail-attribution">${glossaryEscHtml(entry.detailAttribution)}</p>` : '';
+    const source = entry.detailUrl
+        ? `<p class="glossary-detail-source"><a href="${glossaryEscHtml(entry.detailUrl)}" target="_blank" rel="noopener noreferrer" data-destination="${glossaryEscHtml(glossaryDestination(entry.detailUrl))}">${glossaryEscHtml(entry.detailUrlLabel || entry.detailUrl)} <i class="bi bi-box-arrow-up-right"></i></a></p>` : '';
+    return `<div class="glossary-detail"><h4 class="glossary-detail-title">${glossaryEscHtml(entry.detailTitle)}</h4>`
+        + `<div class="glossary-detail-scroll" tabindex="0"><ol class="glossary-detail-list">${list}</ol></div>`
+        + `${attribution}${source}</div>`;
+}
+
 function skillTopic(term) {
     return term.toLowerCase().replace(/\s+/g, '-');
 }
@@ -59,7 +89,16 @@ function skillTopic(term) {
 // skill pill (Compose repos are tagged jetpack-compose), and topic
 // families where variants split the count (windows*).
 const SKILL_TOPIC_ALIASES = { Compose: ['jetpack-compose'] };
-const SKILL_TOPIC_FAMILIES = { Windows: 'windows' };
+// Operating-system skills match by topic family (windows, windows-11,
+// windows-sandbox all count as Windows work), so their counts are the
+// family counts and the Projects tab filters by the same family:
+// the number on the button is the number that lands. A family with
+// no tagged repos (macOS, Linux today) reports count 0 and the modal
+// says so instead of offering a button that lands on nothing.
+const SKILL_TOPIC_FAMILIES = {
+    Windows: 'windows', macOS: 'macos', Linux: 'linux',
+    Android: 'android', iOS: 'ios',
+};
 
 function skillTopics(term) {
     return SKILL_TOPIC_ALIASES[term] || [skillTopic(term)];
@@ -88,8 +127,11 @@ function skillFilter(term, repos) {
     if (langCount > 0) return { mode: 'language', value: term, count: langCount };
     const topic = skillTopics(term)[0];
     const topicCount = repos.filter((r) => repoMatchesSkillTopics(r, term)).length;
+    if (SKILL_TOPIC_FAMILIES[term]) {
+        return { mode: 'topic-family', value: SKILL_TOPIC_FAMILIES[term], count: topicCount };
+    }
     if (topicCount === 0) return null;
-    if (SKILL_TOPIC_ALIASES[term] || SKILL_TOPIC_FAMILIES[term]) {
+    if (SKILL_TOPIC_ALIASES[term]) {
         return { mode: 'search', value: topic, count: topicCount };
     }
     const searchCount = repos.filter((r) => repoSearchMatches(r, topic)).length;
@@ -140,12 +182,12 @@ if (typeof document !== 'undefined') {
 
         const buttons = [];
         const projects = skillFilter(term, repos);
-        if (projects) {
+        if (projects && projects.count > 0) {
             buttons.push(relatedButton('projects', `Projects (${projects.count})`, projects.mode, projects.value));
         }
         const sites = repos.filter((r) => hasWebsite(r, window.JPL_CONFIG.githubUser));
         const websites = skillFilter(term, sites);
-        if (websites) {
+        if (websites && websites.count > 0) {
             buttons.push(relatedButton('websites', `Websites (${websites.count})`, websites.mode, websites.value));
         }
         if (typeof videoMatches === 'function') {
@@ -164,7 +206,15 @@ if (typeof document !== 'undefined') {
         if (services.length > 0) {
             buttons.push(relatedButton('services', `Services (${services.length})`));
         }
-        if (buttons.length === 0) return;
+        if (buttons.length === 0) {
+            // Honest zero: an operating-system skill with no tagged
+            // projects says so, rather than showing nothing at all.
+            if (projects && projects.mode === 'topic-family' && projects.count === 0) {
+                holder.innerHTML = `<p class="glossary-related-label">See it in use</p>`
+                    + `<p class="glossary-related-none">No projects tagged ${glossaryEscHtml(term)} yet.</p>`;
+            }
+            return;
+        }
         // Individual matched projects, linked, capped so a language
         // with dozens of repos does not flood the modal.
         let matched = [];
@@ -176,7 +226,7 @@ if (typeof document !== 'undefined') {
         const shown = matched.slice(0, 12);
         const list = shown.length
             ? `<ul class="glossary-related-list">${shown.map((r) =>
-                `<li><span class="vcard-tooltip-wrap"><a href="${glossaryEscHtml((typeof repoSiteUrl === 'function' && repoSiteUrl(r, window.JPL_CONFIG.githubUser)) || r.html_url || `https://github.com/${window.JPL_CONFIG.githubUser}/${r.name}`)}" target="_blank" rel="noopener noreferrer">${glossaryEscHtml(r.name)}</a><span class="vcard-tooltip vcard-tooltip--above" role="tooltip">${glossaryEscHtml(r.description || r.name)}</span></span></li>`).join('')}`
+                `<li><span class="vcard-tooltip-wrap"><a href="${glossaryEscHtml((typeof repoSiteUrl === 'function' && repoSiteUrl(r, window.JPL_CONFIG.githubUser)) || r.html_url || `https://github.com/${window.JPL_CONFIG.githubUser}/${r.name}`)}" target="_blank" rel="noopener noreferrer">${glossaryEscHtml(r.name)}</a><span class="vcard-tooltip vcard-tooltip--above" role="tooltip">${glossaryEscHtml(r.description || r.name)} ${glossaryEscHtml(glossaryDestination((typeof repoSiteUrl === 'function' && repoSiteUrl(r, window.JPL_CONFIG.githubUser)) || r.html_url || `https://github.com/${window.JPL_CONFIG.githubUser}/${r.name}`))}.</span></span></li>`).join('')}`
                 + (matched.length > shown.length ? `<li class="glossary-related-more">and ${matched.length - shown.length} more</li>` : '')
                 + '</ul>'
             : '';
@@ -198,7 +248,7 @@ if (typeof document !== 'undefined') {
         const icon = entry.icon
             ? `<img class="glossary-modal-icon" src="${glossaryEscHtml(entry.icon)}" alt="" aria-hidden="true" width="24" height="24">`
             : '';
-        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${icon}${glossaryEscHtml(term)}</h3><p class="repo-modal-desc">${glossaryEscHtml(entry.definition)}</p>${glossaryStatsHtml(entry)}${link}<div id="glossary-related"></div>`;
+        content.innerHTML = `<p class="repo-modal-kicker">${kicker}</p><h3 id="glossary-modal-title" class="repo-modal-title">${icon}${glossaryEscHtml(term)}</h3><p class="repo-modal-desc">${glossaryEscHtml(entry.definition)}</p>${glossaryStatsHtml(entry)}${glossaryDetailHtml(entry)}${link}<div id="glossary-related"></div>`;
         glossaryCurrentTerm = term;
         glossaryModalReturnFocus = document.activeElement;
         modal.hidden = false;
@@ -252,5 +302,5 @@ if (typeof document !== 'undefined') {
 
 // Node-test exports (guarded: browsers never define module).
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml };
+    module.exports = { skillFilter, relatedServices, glossaryLinkHtml, glossaryStatsHtml, glossaryDetailHtml, glossaryDestination };
 }

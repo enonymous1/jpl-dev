@@ -37,6 +37,15 @@ class GlossaryEntry:
     # (GitHub profile stats). Static text, verified when written and
     # dated in the string itself, like the Contributions card stats.
     stats: str | None = None
+    # Optional long-form detail rendered in its own scrolling region
+    # inside the modal (Agile: the 12 Principles). Title, items, and
+    # attribution are set together or not at all, which a test
+    # enforces; the source link is external and opens in a new tab.
+    detail_title: str | None = None
+    detail_items: tuple[str, ...] = ()
+    detail_attribution: str | None = None
+    detail_url: str | None = None
+    detail_url_label: str | None = None
 
 
 @dataclass

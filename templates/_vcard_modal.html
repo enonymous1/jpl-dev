@@ -42,12 +42,12 @@
             <pre class="vcard-preview" id="vcard-preview" aria-label="vCard preview">{{ vcard_text }}</pre>
             <figure class="vcard-qr">
                 <img src="{{ asset_url('images/contact-qr.png') }}" width="255" height="255" alt="QR code encoding Justin P. Lyons' full contact card: name, job title, email, website, GitHub, LinkedIn, and Fredericksburg, VA location. No phone number.">
-                <figcaption>Scan to save the <strong>full card</strong> (every field above). The QR code is static, so it does not follow the checkboxes; those only change the download. Made with <a class="vcard-qr-link" href="https://enonymous1.github.io/qr-workbench/" target="_blank" rel="noopener noreferrer">QR Workbench</a><!-- TODO: when the QR Workbench blog post publishes (draft: content/drafts/2026-12-19-qr-workbench-static-codes-exact-payloads.md), link the post here alongside the tool. -->.</figcaption>
+                <figcaption>Scan to save the <strong>full card</strong> (every field above). The QR code is static, so it does not follow the checkboxes; those only change the download. Made with <a class="vcard-qr-link" href="https://enonymous1.github.io/qr-workbench/" target="_blank" rel="noopener noreferrer" data-destination="Opens enonymous1.github.io in a new tab">QR Workbench</a><!-- TODO: when the QR Workbench blog post publishes (draft: content/drafts/2026-12-19-qr-workbench-static-codes-exact-payloads.md), link the post here alongside the tool. -->.</figcaption>
             </figure>
         </div>
         <div class="repo-modal-actions">
             <a href="{{ url_for('contact_vcf') }}" class="repo-btn" id="vcard-download" download="justin-lyons.vcf">Download vCard</a>
-            <p class="text-sm" style="color:var(--text-secondary)">Want one of these for yourself? I built <a class="photo-modal-link" href="https://enonymous1.github.io/vcard-workbench/" target="_blank" rel="noopener noreferrer">vcard-workbench &rarr;</a></p>
+            <p class="text-sm" style="color:var(--text-secondary)">Want one of these for yourself? I built <a class="photo-modal-link" href="https://enonymous1.github.io/vcard-workbench/" target="_blank" rel="noopener noreferrer" data-destination="Opens enonymous1.github.io in a new tab">vcard-workbench &rarr;</a></p>
         </div>
     </div>
 </div>

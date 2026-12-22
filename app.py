@@ -73,6 +73,11 @@ def _glossary_context():
                 'exampleUrl': entry.example_url,
                 'exampleLabel': entry.example_label,
                 'stats': entry.stats,
+                'detailTitle': entry.detail_title,
+                'detailItems': list(entry.detail_items),
+                'detailAttribution': entry.detail_attribution,
+                'detailUrl': entry.detail_url,
+                'detailUrlLabel': entry.detail_url_label,
             }
             for term, entry in GLOSSARY.items()
         },

@@ -9,6 +9,7 @@
 // thumbnail, never a placeholder box.
 let selectedLanguage = 'All';
 let selectedTopic = '';
+let selectedTopicFamily = '';
 let projectSearchQuery = '';
 let projectSortKey = 'curated';
 let projectsExpanded = false;
@@ -20,6 +21,7 @@ const WEBSITES_INITIAL_COUNT = 12;
 let allRepos = [];
 let selectedWebsiteLanguage = 'All';
 let selectedWebsiteTopic = '';
+let selectedWebsiteTopicFamily = '';
 let websiteSearchQuery = '';
 let websiteSortKey = 'curated';
 let websitesExpanded = false;
@@ -63,9 +65,13 @@ function formatUpdated(iso) {
 
 // One matcher for both tabs: language, curated topic, and a search
 // haystack of name, description, language, and topics.
-function repoMatches(repo, language, query, topic) {
+function repoMatches(repo, language, query, topic, topicFamily = '') {
     if (language !== 'All' && (repo.language || 'Other') !== language) return false;
     if (topic && !(repo.topics || []).includes(topic)) return false;
+    // Topic family (operating-system skills from the glossary modal):
+    // windows matches windows, windows-11, windows-sandbox, and so on.
+    if (topicFamily && !(repo.topics || []).some(
+        (t) => t === topicFamily || t.startsWith(topicFamily + '-'))) return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
     const haystack = [repo.name, repo.description, repo.language, ...(repo.topics || [])]
@@ -135,7 +141,7 @@ function renderFlagships() {
     const strip = document.getElementById('flagship-strip');
     const grid = document.getElementById('flagship-grid');
     if (!strip || !grid) return;
-    const defaultState = selectedLanguage === 'All' && !selectedTopic
+    const defaultState = selectedLanguage === 'All' && !selectedTopic && !selectedTopicFamily
         && !projectSearchQuery.trim() && projectSortKey === 'curated';
     const cards = flagshipList()
         .map(f => ({ repo: allRepos.find(r => r.name === f.name), why: f.why }))
@@ -199,6 +205,7 @@ function renderTopicFilters(containerId, repos, selected, attr, onPick) {
 function renderProjectTopicFilters() {
     renderTopicFilters('project-topic-filters', allRepos, selectedTopic, 'data-project-topic', (topic) => {
         selectedTopic = selectedTopic === topic ? '' : topic;
+        selectedTopicFamily = '';
         projectsExpanded = false;
         renderProjectTopicFilters();
         renderProjects();
@@ -209,6 +216,7 @@ function renderWebsiteTopicFilters() {
     const sites = allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser));
     renderTopicFilters('website-topic-filters', sites, selectedWebsiteTopic, 'data-website-topic', (topic) => {
         selectedWebsiteTopic = selectedWebsiteTopic === topic ? '' : topic;
+        selectedWebsiteTopicFamily = '';
         websitesExpanded = false;
         renderWebsiteTopicFilters();
         renderWebsites();
@@ -228,7 +236,7 @@ function renderProjects() {
     if (!gridEl || !expandBtn) return;
     renderFlagships();
     syncClearButtons();
-    let filtered = allRepos.filter(r => repoMatches(r, selectedLanguage, projectSearchQuery, selectedTopic));
+    let filtered = allRepos.filter(r => repoMatches(r, selectedLanguage, projectSearchQuery, selectedTopic, selectedTopicFamily));
     if (projectSortKey === 'name') {
         filtered.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
     } else if (projectSortKey === 'updated') {
@@ -283,8 +291,8 @@ async function loadHomepageProjects() {
 // ── Websites tab ─────────────────────────────────────────────────────────
 // Same cards, filtered to repos with a live site, capped at
 // WEBSITES_INITIAL_COUNT with an expand control, mirroring Projects.
-function websiteRepoMatches(repo, language, query, topic = '') {
-    return repoMatches(repo, language, query, topic);
+function websiteRepoMatches(repo, language, query, topic = '', topicFamily = '') {
+    return repoMatches(repo, language, query, topic, topicFamily);
 }
 
 // Sort the Websites tab: 'curated' is flagships first then recency
@@ -337,7 +345,7 @@ function renderWebsites() {
     syncClearButtons();
     const allSites = allRepos.filter(r => hasWebsite(r, window.JPL_CONFIG.githubUser));
     const sites = sortWebsiteRepos(
-        allSites.filter(r => websiteRepoMatches(r, selectedWebsiteLanguage, websiteSearchQuery, selectedWebsiteTopic)),
+        allSites.filter(r => websiteRepoMatches(r, selectedWebsiteLanguage, websiteSearchQuery, selectedWebsiteTopic, selectedWebsiteTopicFamily)),
         websiteSortKey,
     );
     const shown = websitesExpanded ? sites : sites.slice(0, WEBSITES_INITIAL_COUNT);
@@ -387,6 +395,7 @@ function applySkillFilter(tab, mode, value) {
         selectedWebsiteLanguage = mode === 'language' ? value : 'All';
         websiteSearchQuery = mode === 'search' ? value : '';
         selectedWebsiteTopic = '';
+        selectedWebsiteTopicFamily = mode === 'topic-family' ? value : '';
         websitesExpanded = false;
         syncWebsiteLanguageChips();
         renderWebsiteTopicFilters();
@@ -397,6 +406,7 @@ function applySkillFilter(tab, mode, value) {
         selectedLanguage = mode === 'language' ? value : 'All';
         projectSearchQuery = mode === 'search' ? value : '';
         selectedTopic = '';
+        selectedTopicFamily = mode === 'topic-family' ? value : '';
         syncLanguageChips();
         renderProjectTopicFilters();
         const input = document.getElementById('projects-search');
@@ -439,6 +449,7 @@ if (typeof document !== 'undefined') {
     });
     document.getElementById('projects-search')?.addEventListener('input', (e) => {
         projectSearchQuery = e.target.value;
+        selectedTopicFamily = '';
         projectsExpanded = false;
         renderProjects();
     });
@@ -456,6 +467,7 @@ if (typeof document !== 'undefined') {
     });
     document.getElementById('websites-search')?.addEventListener('input', (e) => {
         websiteSearchQuery = e.target.value;
+        selectedWebsiteTopicFamily = '';
         websitesExpanded = false;
         renderWebsites();
     });

@@ -6,6 +6,16 @@
 // a modal opens, and cached in memory for the rest of the session.
 // Focus stays inside the modal while it is open (Tab wraps), Escape
 // closes it, and focus returns to the card that opened it.
+// Destination label for the modal's link-outs, shown in the custom
+// tooltip bubble (data-destination, styled in vcard.css).
+function modalDestination(url) {
+    try {
+        return `Opens ${new URL(url).hostname} in a new tab`;
+    } catch {
+        return 'Opens in a new tab';
+    }
+}
+
 let repoModalRequest = 0;
 let repoModalReturnFocus = null;
 const repoReadmeCache = new Map();
@@ -159,8 +169,8 @@ function openRepoModal(name) {
         ${stats.length ? `<div class="repo-modal-meta">${stats.join('')}</div>` : ''}
         ${topics.length ? `<div class="repo-modal-topics">${topics.map(t => `<span class="badge-theme">${t}</span>`).join('')}</div>` : ''}
         <div class="repo-modal-actions">
-            ${homepage ? `<a class="repo-modal-action repo-modal-action--primary" href="${escHtml(homepage)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe"></i> Open live site</a>` : ''}
-            <a class="repo-modal-action${homepage ? '' : ' repo-modal-action--primary'}" href="${escHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> View on GitHub</a>
+            ${homepage ? `<a class="repo-modal-action repo-modal-action--primary" href="${escHtml(homepage)}" target="_blank" rel="noopener noreferrer" data-destination="${escHtml(modalDestination(homepage))}"><i class="bi bi-globe"></i> Open live site</a>` : ''}
+            <a class="repo-modal-action${homepage ? '' : ' repo-modal-action--primary'}" href="${escHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" data-destination="${escHtml(modalDestination(repo.html_url))}"><i class="bi bi-github"></i> View on GitHub</a>
             <button type="button" class="repo-modal-action" data-clone-url="https://github.com/${githubUser}/${escHtml(repo.name)}.git">Copy clone URL</button>
         </div>
         <h4 class="repo-modal-readme-heading">README</h4>

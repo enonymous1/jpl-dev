@@ -73,6 +73,18 @@ function mdImgTags(s, repo, branch, githubUser) {
 // Covers the shapes these READMEs actually use: headings, lists
 // (including task lists), tables, blockquotes, code fences and spans,
 // bold/italic, images, and inline and reference-style links.
+function mdDestination(url) {
+    try {
+        return `Opens ${new URL(String(url).replace(/&amp;/g, '&')).hostname} in a new tab`;
+    } catch {
+        return 'Opens in a new tab';
+    }
+}
+
+function mdLink(url, label) {
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer" data-destination="${mdDestination(url)}">${label}</a>`;
+}
+
 function mdInline(text, repo, branch, refs, githubUser) {
     const codes = [];
     let s = mdImgTags(text, repo, branch, githubUser);
@@ -86,11 +98,11 @@ function mdInline(text, repo, branch, refs, githubUser) {
     });
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, label, src) => {
         const url = resolveReadmeUrl(src, repo, branch, false, githubUser);
-        return url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+        return url ? mdLink(url, label) : label;
     });
     s = s.replace(/\[([^\]]+)\]\[([^\]]*)\]/g, (m, label, ref) => {
         const url = refs[(ref || label).toLowerCase()];
-        return url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+        return url ? mdLink(url, label) : label;
     });
     // Autolinks, the way GitHub renders them: <https://...> angle form
     // (the text is already escaped, so the brackets read &lt;...&gt;)
@@ -98,7 +110,7 @@ function mdInline(text, repo, branch, refs, githubUser) {
     // bare-URL lookbehind keeps it out of the href and label of links
     // already built (and out of <img src>), and code spans are hidden
     // behind placeholders above, so backticked URLs stay literal.
-    s = s.replace(/&lt;(https?:\/\/[^<>\s]+?)&gt;/g, (m, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+    s = s.replace(/&lt;(https?:\/\/[^<>\s]+?)&gt;/g, (m, url) => mdLink(url, url));
     s = s.replace(/(?<![\w"'=>])https?:\/\/[^\s<>"'\]]+/g, (m) => {
         let url = m;
         let trail = '';
@@ -110,7 +122,7 @@ function mdInline(text, repo, branch, refs, githubUser) {
             if (/[.,;:!?]$/.test(url)) { trail = url.slice(-1) + trail; url = url.slice(0, -1); changed = true; }
             else if (url.endsWith(')') && (url.split('(').length - 1) < (url.split(')').length - 1)) { trail = ')' + trail; url = url.slice(0, -1); changed = true; }
         }
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${trail}`;
+        return `${mdLink(url, url)}${trail}`;
     });
     s = mdEmphasis(s);
     return s.replace(/\u0001CODE(\d+)\u0001/g, (m, i) => codes[+i]);

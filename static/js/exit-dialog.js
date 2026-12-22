@@ -21,6 +21,7 @@
             title.textContent = 'Leaving for ' + link.dataset.exitName;
             message.textContent = link.dataset.exitMessage;
             cont.href = link.href;
+            cont.dataset.destination = 'Opens ' + new URL(link.href).hostname + ' in a new tab';
             cont.textContent = 'Continue to ' + link.dataset.exitName;
             modal.hidden = false;
             cont.focus();

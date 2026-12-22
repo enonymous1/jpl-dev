@@ -27,6 +27,14 @@ function serviceEscHtml(text) {
         .replace(/"/g, '&quot;');
 }
 
+function serviceDestination(url) {
+    try {
+        return `Opens ${new URL(url).hostname} in a new tab`;
+    } catch {
+        return 'Opens in a new tab';
+    }
+}
+
 function serviceDemoRowHtml(demo) {
     const thumb = demo.thumb
         ? `<img class="service-demo-thumb" src="/static/${serviceEscHtml(demo.thumb)}" alt="" loading="lazy">`
@@ -35,7 +43,7 @@ function serviceDemoRowHtml(demo) {
         ? `<p class="service-demo-desc">${serviceEscHtml(demo.description)}</p>`
         : '';
     const links = (demo.links || []).map((link) =>
-        `<a class="repo-modal-action" href="${serviceEscHtml(link.url)}" target="_blank" rel="noopener noreferrer">${serviceEscHtml(link.label)} <i class="bi bi-box-arrow-up-right"></i></a>`
+        `<a class="repo-modal-action" href="${serviceEscHtml(link.url)}" target="_blank" rel="noopener noreferrer" data-destination="${serviceEscHtml(serviceDestination(link.url))}">${serviceEscHtml(link.label)} <i class="bi bi-box-arrow-up-right"></i></a>`
     ).join('');
     const actions = links ? `<div class="repo-modal-actions">${links}</div>` : '';
     return `<div class="service-demo">${thumb}<div class="service-demo-body">`
