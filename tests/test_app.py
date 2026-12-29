@@ -366,13 +366,21 @@ def test_glossary_modal_has_no_horizontal_scroll():
     scrolls vertically, so computed overflow-x was auto and the
     Android modal grew a horizontal scrollbar. The tooltips are
     clamped inside the pill list in glossary-modal.js (arithmetic
-    pinned in the JS tests) and the card forbids horizontal
-    overflow as the guard.
+    pinned in the JS tests) and every modal card forbids
+    horizontal overflow as the guard (generalized from the
+    glossary card 2026-12-29, when the photo modal's destination
+    tooltip below its last-paragraph link gave that card a
+    phantom vertical scrollbar; the bubble now sits above the
+    link, inside the card).
     """
     root = Path(__file__).resolve().parent.parent
     css = (root / 'static' / 'css' / 'vcard.css').read_text(encoding='utf-8')
-    card = css.split('#glossary-modal .repo-modal-card {')[1].split('}')[0]
+    card = css.split('\n.repo-modal-card {', 1)[1].split('}', 1)[0]
     assert 'overflow-x: hidden;' in card
+    assert 'overflow-y: auto;' in card
+    tip = css.split('.repo-modal a[data-destination]::after {')[1].split('}')[0]
+    assert 'bottom: calc(100% + 8px);' in tip
+    assert 'top:' not in tip
     tip = css.split('.glossary-related-list .vcard-tooltip {')[1].split('}')[0]
     assert 'width: min(230px, calc(100vw - 72px));' in tip
     js = (root / 'static' / 'glossary-modal.js').read_text(encoding='utf-8')

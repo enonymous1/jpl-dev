@@ -720,6 +720,12 @@ body.repo-modal-open {
     width: min(720px, 100%);
     max-height: calc(100dvh - 48px);
     overflow-y: auto;
+    /* Vertical scroll only. Without this, an absolutely positioned
+       tooltip bubble near an edge widened the card's scroll area
+       and the modal grew a horizontal scrollbar even with no
+       tooltip showing (glossary pills, 2026-12-22). Wide README
+       tables and code blocks keep their own overflow-x wrappers. */
+    overflow-x: hidden;
     /* Themed scrollbar (Firefox): thin, thumb in the border color so
        it stays subdued in both themes. The secondary text color
        (#b0b0b0 in dark mode) read as a bright, unstyled bar. */
@@ -867,16 +873,10 @@ body.repo-modal-open {
     max-width: 62ch;
 }
 
-/* The glossary card scrolls vertically only. Without this, a
-   related-project pill tooltip near the right edge widened the
-   card's scroll area and the modal grew a horizontal scrollbar
-   even with no tooltip showing (Android, 2026-12-22). The
-   tooltips themselves are clamped inside the pill list in
-   glossary-modal.js; this is the guard so no future absolutely
-   positioned bubble can bring the scrollbar back. */
-#glossary-modal .repo-modal-card {
-    overflow-x: hidden;
-}
+/* Glossary pill tooltips are clamped inside the pill list in
+   glossary-modal.js; the card-level overflow-x guard above is
+   what keeps any future bubble from bringing the horizontal
+   scrollbar back. */
 
 .glossary-stats {
     font-size: 13px;
@@ -960,8 +960,12 @@ body.repo-modal-open {
    a new tab, in the same bubble style as .vcard-tooltip. The text
    rides in data-destination (set in templates, or derived from the
    URL hostname in JS) so no native title attribute is needed.
-   Below the link, like the default tooltip, so it does not clip
-   against the modal card's top edge. */
+   Above the link: below it, the hidden bubble extended past the
+   card's bottom padding whenever the link sat in the last
+   paragraph, and the card grew a phantom vertical scrollbar
+   though the content fit (photo modal, 2026-12-29). Every modal
+   link sits well below the card's top edge (title and copy come
+   first), so above stays inside the card. */
 .repo-modal a[data-destination] {
     position: relative;
 }
@@ -969,7 +973,7 @@ body.repo-modal-open {
 .repo-modal a[data-destination]::after {
     content: attr(data-destination);
     position: absolute;
-    top: calc(100% + 8px);
+    bottom: calc(100% + 8px);
     left: 0;
     z-index: 20;
     width: max-content;
@@ -987,7 +991,7 @@ body.repo-modal-open {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-4px);
+    transform: translateY(4px);
     transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
     pointer-events: none;
 }
