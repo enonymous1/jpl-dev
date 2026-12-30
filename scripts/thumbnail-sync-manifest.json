@@ -14,11 +14,11 @@
     "thumbnail_sha256": "0bc108c12c7bce766dfcfb08c22fbc2726a051a571823121a0a137cd6c77a5f7"
   },
   "exif-scrub": {
-    "desktop_sha256": "a08a16f1b4a7c96e71132323c190daa6ff01d7fb9538bd5927307d8da5e2027c",
-    "mobile_sha256": "16d3bff906696e701b06bd3b9d0c6d7b1e97ee44929bc123597e08b0adf3d137",
+    "desktop_sha256": "c9c8aebe525d2099208fee0059807c5ee31e863aeb9ed9b5f758ab33ec099854",
+    "mobile_sha256": "64b148d36a7e4d003b3b0d637cd2a73105bb3f182635f40038d7fc4004e4cf64",
     "source": "github",
-    "synced": "2026-12-20",
-    "thumbnail_sha256": "107f34714ac250c50b6bab888a86d4b4dc2c64ef747aa65ee40ae0283178545c"
+    "synced": "2026-12-30",
+    "thumbnail_sha256": "c8fbcf77a6273b9ce1c0c3e37edbef44bb762c372396bef3c99460c04cb3abbf"
   },
   "flask-dashboard-template": {
     "desktop_sha256": "8ead60e7b8221f4e1185ea8dd3e6bc99bff75eb40927718d3457f5efe1510aa9",
