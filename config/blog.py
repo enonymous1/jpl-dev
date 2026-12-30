@@ -358,7 +358,7 @@ def tag_url_path(tag: str) -> str:
     return f'/blog/tag/{tag}/'
 
 
-def related_posts(post: Post, posts: list[Post] | None = None, limit: int = 4) -> list[Post]:
+def related_posts(post: Post, posts: list[Post] | None = None, limit: int = 6) -> list[Post]:
     """Posts sharing at least one tag with ``post``, excluding itself.
 
     Ranked by shared-tag count (most shared first), then by the usual
@@ -366,10 +366,11 @@ def related_posts(post: Post, posts: list[Post] | None = None, limit: int = 4) -
     sharing one. A post with no tags — or no tag in common with any
     other post — has no related posts, and the section stays hidden.
 
-    Limit is 4, not 3: with 3, a post sharing a tag with four others
-    (e.g. Securing Discord after the shortcodes post landed) was cut
-    out of a sibling's Related list while that sibling still listed
-    it, breaking the reciprocity the orphan test asserts.
+    Limit is 6: it was raised from 3 to 4 when Securing Discord was
+    cut out of a sibling's Related list while that sibling still
+    listed it, and from 4 to 6 when the exif-scrub post (sharing
+    javascript and privacy with six others) broke the same
+    reciprocity the orphan test asserts.
     """
     source = posts if posts is not None else load_posts()
     own_tags = set(post.tags)
