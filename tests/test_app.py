@@ -58,14 +58,14 @@ def test_nav_does_not_link_internal_components_demo(client):
 @pytest.mark.parametrize(
     'route',
     [
-        '/projects/',
         '/projects/gsa-mas-checklist/',
         '/projects/schedule-maker/',
     ],
 )
 def test_removed_pages_return_404(client, route):
-    # The GSA checklist, Schedule Maker, and the /projects page were
-    # removed from this repo; project data now comes from GitHub.
+    # The old GSA checklist and Schedule Maker pages were removed from
+    # this repo and stay gone. /projects/ itself is the crawlable
+    # live-projects index now (tests/test_project_pages.py).
     assert client.get(route).status_code == 404
 
 

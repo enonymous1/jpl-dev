@@ -10,6 +10,10 @@ route renders one of these files directly.
 templates/
 ├── index.html           # Homepage (route: /) — vCard sidebar + tabbed card
 ├── blog_post.html       # One blog post (route: /blog/<slug>/), vCard shell
+├── projects_index.html  # Live-projects index (route: /projects/), standalone
+├── project_page.html    # One live project (route: /projects/<name>/), standalone
+├── _project_head.html   # Shared SEO head for the two project templates
+├── _project_topbar.html # Shared top bar for the two project templates
 ├── retro.html           # Retro skin (route: /retro/)
 ├── base.html            # Shell used ONLY by the 404 page (nav + theme)
 ├── 404.html             # Not-found page (also written to docs/404.html by scripts/freeze.py)
@@ -20,6 +24,12 @@ templates/
 ├── _vcard_modal.html    # Shared vCard modal shell (field toggles + live preview + download)
 ├── _myspace_modal.html  # Shared retro-mode modal shell (MySpace skin explainer + link)
 ```
+
+The project pages are standalone documents on purpose: they exist for
+readers and crawlers arriving from search, so they render fully with no
+JavaScript and skip the vCard shell. Their data comes from
+`config/project_pages.py` (the repo snapshot, filtered by the same
+eligibility rule the homepage grids use).
 
 `base.html` is not a master layout: the homepage and retro are standalone
 pages with no global top nav (the sidebar carries contact, the retro

@@ -39,6 +39,24 @@ def test_freeze_writes_404_robots_and_sitemap(monkeypatch, tmp_path):
     # The vCard is a download, not a page: frozen, but not in the sitemap.
     assert 'justin-lyons.vcf' not in sitemap
     assert (tmp_path / 'blog' / 'tag' / 'gig-work' / 'index.html').is_file()
+    # Every eligible live-site project freezes to its own page and
+    # sitemap entry with the repo push date as lastmod, and the index
+    # freezes beside them. Ineligible repos get neither.
+    from config.project_pages import project_pages
+
+    pages = project_pages()
+    assert pages
+    assert (tmp_path / 'projects' / 'index.html').is_file()
+    assert '<loc>https://justinlyons.dev/projects/</loc>' in sitemap
+    for page in pages:
+        assert (tmp_path / 'projects' / page.name / 'index.html').is_file(), page.name
+        entry = (
+            f'<loc>https://justinlyons.dev{page.url_path}</loc>'
+            f'<lastmod>{page.updated_iso}</lastmod>'
+        )
+        assert entry in sitemap, page.name
+    assert 'https://justinlyons.dev/projects/jpl-dev/' not in sitemap
+    assert 'https://justinlyons.dev/projects/enonymous1/' not in sitemap
 
 
 def test_freeze_fails_on_uncovered_dynamic_route(monkeypatch):
@@ -88,5 +106,13 @@ def test_freeze_fails_on_uncovered_dynamic_route(monkeypatch):
         freeze,
         'freezer',
         FakeFreezer([Rule('/blog/tag/<tag>/', 'blog_tag')]),
+    )
+    freeze._check_dynamic_routes()
+
+    # project_page is covered the same way.
+    monkeypatch.setattr(
+        freeze,
+        'freezer',
+        FakeFreezer([Rule('/projects/<name>/', 'project_page')]),
     )
     freeze._check_dynamic_routes()

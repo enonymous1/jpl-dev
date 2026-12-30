@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+{% include "_project_head.html" %}
+</head>
+<body class="project-page">
+<div class="project-wrap">
+{% include "_project_topbar.html" %}
+    <main>
+        <p class="project-kicker">justinlyons.dev</p>
+        <h1 class="project-title">Live Projects by Justin P. Lyons</h1>
+        <p class="project-index-intro">Every project below is live on the web today: {{ projects | length }} tools, dashboards, maps, and sites, each with its own page here and a link to the running site and its source on GitHub. Flagship work leads, then the most recently updated.</p>
+        <ul class="project-grid">
+            {% for project in projects %}
+            <li class="project-card">
+                {% if project.thumbnail %}<a href="{{ project.url_path }}" tabindex="-1" aria-hidden="true"><img src="{{ asset_url(project.thumbnail) }}" alt="" loading="lazy"></a>{% endif %}
+                <div class="project-card-body">
+                    <h2 class="project-card-title"><a href="{{ project.url_path }}">{{ project.display_name }}</a></h2>
+                    <p class="project-card-desc">{{ project.description }}</p>
+                    <p class="project-card-meta">{% if project.language %}{{ project.language }}{% endif %}{% if project.language and project.updated_label %} &middot; {% endif %}{% if project.updated_label %}Updated <time datetime="{{ project.updated_iso }}">{{ project.updated_label }}</time>{% endif %}</p>
+                    <p class="project-card-links">
+                        <a href="{{ project.url_path }}">{{ project.display_name }} details</a>
+                        <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Open {{ project.display_name }} live site</a>
+                    </p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </main>
+    <footer class="project-footer">
+        <p>Built by <a href="{{ url_for('index') }}">Justin P. Lyons</a>. Read the <a href="{{ url_for('blog_board') }}">blog</a> for the stories behind the work.</p>
+    </footer>
+</div>
+<script src="{{ asset_url('global-theme.js') }}"></script>
+{% include "_analytics.html" %}
+</body>
+</html>

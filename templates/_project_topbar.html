@@ -1,0 +1,12 @@
+{# Top bar for the crawlable project pages: brand home, plain links to
+   the profile sections and the project index, and the shared
+   Light/Dark/Auto picker. Internal links stay in the same tab. #}
+        <header class="project-topbar">
+            <a class="project-brand" href="{{ url_for('index') }}">JPL<span>/DEV</span> <span class="project-brand-name">Justin P. Lyons</span></a>
+            <nav class="project-topnav" aria-label="Site">
+                <a href="{{ url_for('index') }}">Profile</a>
+                <a href="{{ url_for('projects_index') }}">Projects</a>
+                <a href="{{ url_for('blog_board') }}">Blog</a>
+                {% with theme_picker_btn_class='project-theme-toggle' %}{% include "_theme_picker.html" %}{% endwith %}
+            </nav>
+        </header>

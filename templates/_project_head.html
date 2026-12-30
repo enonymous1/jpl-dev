@@ -1,0 +1,42 @@
+{# Shared head for the crawlable project pages. Callers set page_title,
+   page_description, canonical_url, og_image_url, og_image_alt, and
+   json_ld before including this. Titles and descriptions arrive
+   already cleaned of em dashes by config/project_pages.py. #}
+    <meta charset="utf-8">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f4">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ og_image_url }}">
+    <meta property="og:image:alt" content="{{ og_image_alt }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    <meta name="twitter:image" content="{{ og_image_url }}">
+    <script type="application/ld+json">{{ json_ld | tojson }}</script>
+    <link href="{{ asset_url('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset_url('vendor/poppins/poppins.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset_url('css/variables.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('css/project-pages.css') }}">
+    <script>
+        (function() {
+            try {
+                const saved = window.localStorage.getItem('jpl_dev_global_theme');
+                const mode = (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
+                const sys = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme-mode', mode);
+                document.documentElement.setAttribute('data-theme', mode === 'auto' ? sys : mode);
+            } catch (e) {}
+        })();
+    </script>

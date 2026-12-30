@@ -25,6 +25,8 @@ from flask import Flask, Response, abort, render_template
 from flask_frozen import Freezer
 
 from config.blog import load_posts, posts_for_tag, related_posts, tag_counts, tag_url_path
+from config.project_pages import project_page as lookup_project_page
+from config.project_pages import project_pages, related_projects
 from config.projects import (
     ABOUT_ME,
     FLAGSHIP_PROJECTS,
@@ -233,6 +235,45 @@ def _site_context():
     }
 
 
+def _project_page_context(project):
+    """SEO head values for one project page (see _project_head.html)."""
+    canonical = f'{SITE_URL}{project.url_path}'
+    og_image = (
+        f'{SITE_URL}/static/{project.thumbnail}'
+        if project.thumbnail
+        else f'{SITE_URL}/static/images/og-card.png'
+    )
+    json_ld = {
+        '@context': 'https://schema.org',
+        # Both types are honest: a running web app and its source repo.
+        # codeRepository belongs to SoftwareSourceCode, url to the app.
+        '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
+        'name': project.display_name,
+        'description': project.meta_description,
+        'url': project.live_url,
+        'codeRepository': project.github_url,
+        'mainEntityOfPage': canonical,
+        'applicationCategory': 'WebApplication',
+        'operatingSystem': 'Web browser',
+        'author': {'@type': 'Person', 'name': 'Justin P. Lyons', 'url': f'{SITE_URL}/'},
+        'image': og_image,
+    }
+    if project.language:
+        json_ld['programmingLanguage'] = project.language
+    if project.updated_iso:
+        json_ld['dateModified'] = project.updated_iso
+    if project.topics:
+        json_ld['keywords'] = ', '.join(project.topics)
+    return {
+        'page_title': f'{project.display_name} | Live Projects | Justin P. Lyons',
+        'page_description': project.meta_description,
+        'canonical_url': canonical,
+        'og_image_url': og_image,
+        'og_image_alt': f'{project.display_name} live site screenshot',
+        'json_ld': json_ld,
+    }
+
+
 def create_app():
     """Application factory.
 
@@ -329,6 +370,62 @@ def create_app():
             **_glossary_context(),
             **_site_context(),
             **_sidebar_modal_context(),
+        )
+
+    @application.route('/projects/')
+    def projects_index():
+        """Crawlable index of every live-site project.
+
+        Server-rendered from the repo snapshot, unlike the homepage
+        grids: a crawler (or a visitor with JavaScript off) gets every
+        project name, description, and link in the initial HTML.
+        """
+        pages = project_pages()
+        return render_template(
+            'projects_index.html',
+            projects=pages,
+            page_title='Live Projects | Justin P. Lyons',
+            page_description=(
+                f'{len(pages)} live tools, dashboards, maps, and sites by '
+                'Justin P. Lyons, each with a page here plus links to the '
+                'running site and its GitHub source.'
+            ),
+            canonical_url=f'{SITE_URL}/projects/',
+            og_image_url=f'{SITE_URL}/static/images/og-card.png',
+            og_image_alt='JPL-DEV, Justin P. Lyons',
+            json_ld={
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                'name': 'Live Projects by Justin P. Lyons',
+                'url': f'{SITE_URL}/projects/',
+                'numberOfItems': len(pages),
+                'itemListElement': [
+                    {
+                        '@type': 'ListItem',
+                        'position': position,
+                        'name': page.display_name,
+                        'url': f'{SITE_URL}{page.url_path}',
+                    }
+                    for position, page in enumerate(pages, start=1)
+                ],
+            },
+            **_site_context(),
+        )
+
+    @application.route('/projects/<name>/')
+    def project_page(name):
+        """One crawlable page per live-site repo. Repos without a live
+        site (and unknown names) 404: the page exists to point at a
+        running site, so eligibility is the route's whole contract."""
+        project = lookup_project_page(name)
+        if project is None:
+            abort(404)
+        return render_template(
+            'project_page.html',
+            project=project,
+            related=related_projects(project),
+            **_project_page_context(project),
+            **_site_context(),
         )
 
     @application.route('/feed.xml')

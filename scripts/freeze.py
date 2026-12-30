@@ -55,7 +55,7 @@ AI_TRAINING_BOTS = [
 # above already covers. Anything parameterized outside this set (and
 # outside 'static') must fail the build: a missing generator would
 # otherwise ship a site silently missing pages.
-GENERATOR_COVERED_ENDPOINTS = {'blog_post', 'blog_tag'}
+GENERATOR_COVERED_ENDPOINTS = {'blog_post', 'blog_tag', 'project_page'}
 
 
 @freezer.register_generator
@@ -65,6 +65,15 @@ def blog_post():
 
     for post in load_posts():
         yield {'slug': post.slug}
+
+
+@freezer.register_generator
+def project_page():
+    """Yield one frozen URL per live-site project for /projects/<name>/."""
+    from config.project_pages import project_pages
+
+    for page in project_pages():
+        yield {'name': page.name}
 
 
 @freezer.register_generator
@@ -121,6 +130,12 @@ def _static_routes():
 
     routes.extend(post.url_path for post in load_posts())
     routes.extend(tag_url_path(tag) for tag in all_tags())
+    # Project pages likewise: /projects/ itself is parameter-free and
+    # already in the loop above; each /projects/<name>/ comes from the
+    # same eligibility rule the freezer generator uses.
+    from config.project_pages import project_pages
+
+    routes.extend(page.url_path for page in project_pages())
     return sorted(set(routes))
 
 
@@ -154,6 +169,15 @@ def _write_static_extras(destination):
     from config.blog import load_posts
 
     post_dates = {post.url_path: post.date.isoformat() for post in load_posts()}
+    # Project lastmod is the repo's last push date from the snapshot,
+    # and the index takes the newest of them: both move only when the
+    # underlying work moves.
+    from config.project_pages import project_pages
+
+    pages = project_pages()
+    post_dates.update({page.url_path: page.updated_iso for page in pages if page.updated_iso})
+    if pages:
+        post_dates['/projects/'] = max(page.updated_iso for page in pages if page.updated_iso)
     urls = ''.join(
         f'  <url><loc>{SITE_URL}{route}</loc>'
         + (f'<lastmod>{post_dates[route]}</lastmod>' if route in post_dates else '')

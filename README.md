@@ -207,6 +207,21 @@ does not deploy.
 
 ![Websites tab — live sites, flagships first, each card leading with its preview](screenshots/websites.png)
 
+- **Crawlable project pages** - Every repo with a live site also gets a
+  server-rendered page on this domain at `/projects/<repo-name>/`
+  (57 pages from the current snapshot), plus an index at `/projects/`
+  listing them all. The homepage grids render in the browser inside
+  tab panels, which search engines see late and weakly; these pages
+  carry the description, screenshot, topics, and prominent links to
+  the live site and its GitHub source in the initial HTML, with a
+  canonical URL, social card tags, SoftwareApplication structured
+  data, related-project links, and a sitemap entry dated by the
+  repo's last push. The apps themselves stay hosted where they are
+  (mostly GitHub Pages); only the pages about them live here. Cards
+  in the Projects and Websites tabs carry a Details link to the
+  matching page. Eligibility mirrors the grids exactly: no forks, no
+  archived repos, and neither this site nor the profile repo.
+
 - **Curriculum Vitae tab** — Headline, summary, experience, education,
   certifications, top skills, and languages, with a Print / Save as PDF
   button. The definition subtitle is clickable: it cycles through a
@@ -338,11 +353,12 @@ in full: triggers, jobs, permissions, and every action they use.
 │   ├── fetch_repos.py     # GitHub repo metadata cache (static/data/repos.json)
 │   ├── sync_thumbs.py     # Card thumbnails from repos' own screenshots
 │   └── new_post.py        # Blog post scaffolder
-├── config/                # Profile, glossary, role, and resume data
+├── config/                # Profile, glossary, role, resume, project-page data
 ├── content/posts/         # Published blog posts (Markdown + front matter)
 │                          # (unfinished posts go in content/drafts/,
 │                          # created when needed; the loader never reads it)
-├── templates/             # Jinja2 templates (vCard homepage, retro skin, 404)
+├── templates/             # Jinja2 templates (vCard homepage, project pages,
+│                          # retro skin, 404)
 ├── screenshots/                # README screenshots (not shipped to Pages)
 ├── static/
 │   ├── css/               # Hand-written styles + committed utilities.css

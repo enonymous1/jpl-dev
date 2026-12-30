@@ -116,6 +116,16 @@ function renderRepoCard(repo, activeQuery = '', activeLanguage = 'All', why = ''
     const btnSite = siteUrl
         ? `<a href="${escHtml(siteUrl)}" class="repo-btn" target="_blank" rel="noopener noreferrer" aria-label="Open live site for ${name}"><i class="bi bi-globe"></i>Live site</a>`
         : '';
+    // The crawlable project page on this domain, for exactly the repos
+    // that get one: a live site, not a fork or archived, and neither
+    // this site nor the profile repo (mirrors config/project_pages.py).
+    // Same tab: it is an internal link, and the card click handler
+    // already lets real links navigate instead of opening the modal.
+    const hasProjectPage = siteUrl && !repo.fork && !repo.archived
+        && repo.name !== 'jpl-dev' && repo.name !== githubUser;
+    const btnDetails = hasProjectPage
+        ? `<a href="/projects/${encodeURIComponent(repo.name)}/" class="repo-btn" aria-label="Open ${name} project details"><i class="bi bi-file-text"></i>Details</a>`
+        : '';
     // The two facts a screener checks first, on every card: is it
     // live, is it maintained.
     const updated = formatUpdated(repo.pushed_at);
@@ -130,7 +140,7 @@ function renderRepoCard(repo, activeQuery = '', activeLanguage = 'All', why = ''
         ? `<img class="${thumbClass}" src="/static/${escHtml(thumbnails[repo.name])}" alt="" loading="lazy">`
         : '';
 
-    return `<div class="repo-card" data-repo-name="${name}" tabindex="0" role="button" aria-label="Preview ${name} repository" style="border-top-color:var(--primary-color)">${thumb}<div class="repo-card-body"><div class="repo-card-title"><span class="font-semibold text-sm">${name}${statsHtml}</span>${statusBadge}</div>${whyHtml}<p class="repo-card-desc">${desc}</p>${metaHtml}<div class="repo-card-footer"><div class="repo-card-tags flex flex-wrap gap-1">${techTags}</div><div class="repo-card-actions flex gap-1">${btnGithub}${btnSite}</div></div></div></div>`;
+    return `<div class="repo-card" data-repo-name="${name}" tabindex="0" role="button" aria-label="Preview ${name} repository" style="border-top-color:var(--primary-color)">${thumb}<div class="repo-card-body"><div class="repo-card-title"><span class="font-semibold text-sm">${name}${statsHtml}</span>${statusBadge}</div>${whyHtml}<p class="repo-card-desc">${desc}</p>${metaHtml}<div class="repo-card-footer"><div class="repo-card-tags flex flex-wrap gap-1">${techTags}</div><div class="repo-card-actions flex gap-1">${btnDetails}${btnGithub}${btnSite}</div></div></div></div>`;
 }
 
 // The "Start here" strip: flagship cards in config order, each with

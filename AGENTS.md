@@ -39,6 +39,11 @@ Always:
   The blog renderer rewrites external post links automatically.
 - Let `asset_url()` content-hash cache-bust shipped JS and CSS;
   never hand-bump a version string.
+- Keep project-page eligibility in lockstep with the grids:
+  `config/project_pages.py` mirrors `filterActiveRepos` plus
+  `hasWebsite` from `static/js/repo-loader.js`, and the card Details
+  link in `static/js/projects.js` uses the same rule. Guard tests
+  recompute the set from the snapshot.
 - Keep skill-modal evidence honest: "See it in use" counts derive
   from repo topics and languages with exact matching, and a worked
   example link must resolve to a real post (guard-tested).

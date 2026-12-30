@@ -548,6 +548,39 @@ test('renderRepoCard caps pills at four and shows the updated month', () => {
     assert.match(flagship, /repo-card-why">Why it matters\.</);
 });
 
+test('renderRepoCard links Details only for repos with a project page', () => {
+    const base = {
+        name: 'qr-workbench',
+        description: 'QR tools',
+        language: 'TypeScript',
+        topics: [],
+        html_url: 'https://github.com/enonymous1/qr-workbench',
+        homepage: 'https://enonymous1.github.io/qr-workbench/',
+        has_pages: true,
+        fork: false,
+        archived: false,
+        stargazers_count: 0,
+        forks_count: 0,
+    };
+    const html = renderRepoCard(base);
+    assert.match(html, /href="\/projects\/qr-workbench\/" class="repo-btn" aria-label="Open qr-workbench project details"/);
+    // Same tab: internal links never carry target=_blank.
+    assert.doesNotMatch(html, /href="\/projects\/qr-workbench\/"[^>]*target=/);
+    // No live site, a fork, archived, this site, and the profile repo
+    // get no Details link, matching config/project_pages.py.
+    for (const variant of [
+        { ...base, homepage: '', has_pages: false },
+        { ...base, fork: true },
+        { ...base, archived: true },
+        { ...base, name: 'jpl-dev' },
+        { ...base, name: 'enonymous1' },
+    ]) {
+        assert.doesNotMatch(renderRepoCard(variant), />Details</, variant.name);
+    }
+    // A Pages-only repo (no homepage field) still gets its page.
+    assert.match(renderRepoCard({ ...base, homepage: '' }), /\/projects\/qr-workbench\//);
+});
+
 const { VCARD_TABS } = require('../../static/js/tabs.js');
 
 test('vCard tabs include the Videos tab', () => {

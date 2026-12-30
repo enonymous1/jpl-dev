@@ -2059,6 +2059,13 @@ body.repo-modal-open {
     max-width: 62ch;
 }
 
+/* The Websites intro links the crawlable live-projects index; make it
+   read as a link, not as part of the sentence. */
+.tab-intro a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
 .flagship-heading {
     font-size: 16px;
     font-weight: 700;

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+{% include "_project_head.html" %}
+</head>
+<body class="project-page">
+<div class="project-wrap">
+{% include "_project_topbar.html" %}
+    <main>
+        <p class="project-breadcrumb"><a href="{{ url_for('projects_index') }}">&larr; All live projects</a></p>
+        <p class="project-kicker">{{ project.name }}</p>
+        <h1 class="project-title">{{ project.display_name }}</h1>
+        <p class="project-lede">{{ project.description }}</p>
+        {% if project.flagship_why %}<p class="project-why">{{ project.flagship_why }}</p>{% endif %}
+        <p class="project-actions">
+            <a class="project-btn project-btn-primary" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe" aria-hidden="true"></i>Open {{ project.display_name }} live site</a>
+            <a class="project-btn project-btn-secondary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i>View {{ project.display_name }} on GitHub</a>
+        </p>
+        {% if project.thumbnail %}
+        <figure class="project-shot">
+            <img src="{{ asset_url(project.thumbnail) }}" alt="Screenshot of the {{ project.display_name }} live site" loading="lazy">
+            <figcaption>{{ project.display_name }} as it runs today. Open the live site to use it.</figcaption>
+        </figure>
+        {% endif %}
+        <dl class="project-facts">
+            {% if project.language %}<div><dt>Primary language</dt><dd>{{ project.language }}</dd></div>{% endif %}
+            {% if project.updated_label %}<div><dt>Last updated</dt><dd><time datetime="{{ project.updated_iso }}">{{ project.updated_label }}</time></dd></div>{% endif %}
+            {% if project.license_name %}<div><dt>License</dt><dd>{{ project.license_name }}</dd></div>{% endif %}
+            {% if project.stars %}<div><dt>GitHub stars</dt><dd>{{ project.stars }}</dd></div>{% endif %}
+            <div><dt>Author</dt><dd>Justin P. Lyons</dd></div>
+        </dl>
+        {% if project.topics %}
+        <h2 class="project-index-heading">Topics</h2>
+        <ul class="project-topics">
+            {% for topic in project.topics %}<li>{{ topic }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if related %}
+        <section class="project-related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related projects</h2>
+            <ul>
+                {% for other in related %}
+                <li>
+                    <a href="{{ other.url_path }}">{{ other.display_name }}</a>
+                    <p>{{ other.meta_description }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </main>
+    <footer class="project-footer">
+        <p>Built by <a href="{{ url_for('index') }}">Justin P. Lyons</a>. Browse <a href="{{ url_for('projects_index') }}">all live projects</a> or read the <a href="{{ url_for('blog_board') }}">blog</a>.</p>
+    </footer>
+</div>
+<script src="{{ asset_url('global-theme.js') }}"></script>
+{% include "_analytics.html" %}
+</body>
+</html>
