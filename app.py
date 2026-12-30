@@ -25,8 +25,15 @@ from flask import Flask, Response, abort, render_template
 from flask_frozen import Freezer
 
 from config.blog import load_posts, posts_for_tag, related_posts, tag_counts, tag_url_path
+from config.project_pages import (
+    PROJECT_REDIRECTS,
+    convention_thumbnail,
+    project_pages,
+    related_projects,
+    thumbnail_for,
+    validate_redirects,
+)
 from config.project_pages import project_page as lookup_project_page
-from config.project_pages import project_pages, related_projects
 from config.projects import (
     ABOUT_ME,
     FLAGSHIP_PROJECTS,
@@ -51,7 +58,7 @@ from config.resume import (
     RESUME_TOP_SKILLS,
 )
 from config.services import SERVICES, WHENWHERE_CARD
-from config.site import CONTACT_EMAIL, GITHUB_USER, LINKEDIN_SLUG, SITE_URL
+from config.site import CONTACT_EMAIL, GITHUB_USER, INDEXNOW_KEY, LINKEDIN_SLUG, SITE_URL
 from config.videos import VIDEO_SECTIONS
 
 
@@ -115,8 +122,43 @@ def _hashed_thumbnail(path):
     return asset_url(path)[len('/static/') :] if path else ''
 
 
+def _snapshot_repo_names():
+    repos_path = Path(__file__).parent / 'static' / 'data' / 'repos.json'
+    if not repos_path.exists():
+        return []
+    return [repo['name'] for repo in json.loads(repos_path.read_text(encoding='utf-8'))]
+
+
 def _project_thumbnails():
-    return {repo: _hashed_thumbnail(path) for repo, path in PROJECT_THUMBNAILS.items()}
+    """Card thumbnail map: manual mapping plus convention fallbacks.
+
+    A repo with no PROJECT_THUMBNAILS entry but an auto-synced
+    composite at images/project-thumbs/<name>.png (written by
+    scripts/sync_thumbs.py in the refresh workflow) shows that
+    composite on its card with no manual step. The mapping stays
+    the override for hand-made captures.
+    """
+    thumbs = {repo: _hashed_thumbnail(path) for repo, path in PROJECT_THUMBNAILS.items()}
+    for name in _snapshot_repo_names():
+        if name not in thumbs:
+            convention = convention_thumbnail(name)
+            if convention:
+                thumbs[name] = _hashed_thumbnail(convention)
+    return thumbs
+
+
+def _wide_thumbnails():
+    """Wide-card names: the curated set plus convention composites.
+
+    Auto-synced composites are the standard wide recipe by
+    construction, so a convention thumbnail renders in the wide
+    box without a WIDE_THUMBNAILS entry.
+    """
+    wide = set(WIDE_THUMBNAILS)
+    for name in _snapshot_repo_names():
+        if name not in PROJECT_THUMBNAILS and convention_thumbnail(name):
+            wide.add(name)
+    return sorted(wide)
 
 
 def _services_data():
@@ -153,7 +195,7 @@ def _services_data():
                 {
                     'label': label,
                     'description': (repo or {}).get('description') or '',
-                    'thumb': _hashed_thumbnail(PROJECT_THUMBNAILS.get(label, '')),
+                    'thumb': _hashed_thumbnail(thumbnail_for(label)),
                     'links': links,
                 }
             )
@@ -282,6 +324,12 @@ def create_app():
     factory so each caller gets a fresh application instead of sharing
     import-time global state.
     """
+    # Curated in this repo, so a bad rename-redirect map fails loud
+    # at startup (and in CI) instead of shipping a broken hop.
+    redirect_errors = validate_redirects(PROJECT_REDIRECTS, [p.name for p in project_pages()])
+    if redirect_errors:
+        raise RuntimeError('Invalid PROJECT_REDIRECTS: ' + '; '.join(redirect_errors))
+
     application = Flask(__name__)
     application.jinja_env.globals['asset_url'] = asset_url
 
@@ -318,7 +366,7 @@ def create_app():
             resume_education_note=RESUME_EDUCATION_NOTE,
             project_thumbnails=_project_thumbnails(),
             flagship_projects=FLAGSHIP_PROJECTS,
-            wide_thumbnails=sorted(WIDE_THUMBNAILS),
+            wide_thumbnails=_wide_thumbnails(),
             video_sections=VIDEO_SECTIONS,
             services=SERVICES,
             services_data=_services_data(),
@@ -416,10 +464,22 @@ def create_app():
     def project_page(name):
         """One crawlable page per live-site repo. Repos without a live
         site (and unknown names) 404: the page exists to point at a
-        running site, so eligibility is the route's whole contract."""
+        running site, so eligibility is the route's whole contract.
+        A renamed repo's old name (PROJECT_REDIRECTS) renders a
+        redirect page instead, so the indexed URL hops to the new
+        page rather than dying."""
         project = lookup_project_page(name)
         if project is None:
-            abort(404)
+            target_name = PROJECT_REDIRECTS.get(name)
+            target = lookup_project_page(target_name) if target_name else None
+            if target is None:
+                abort(404)
+            return render_template(
+                'project_redirect.html',
+                old_name=name,
+                target=target,
+                canonical_url=f'{SITE_URL}{target.url_path}',
+            )
         return render_template(
             'project_page.html',
             project=project,
@@ -471,6 +531,16 @@ def create_app():
             mimetype='text/vcard',
             headers={'Content-Disposition': 'attachment; filename="justin-lyons.vcf"'},
         )
+
+    @application.route(f'/{INDEXNOW_KEY}.txt')
+    def indexnow_key():
+        """IndexNow ownership key file (config/site.py INDEXNOW_KEY).
+
+        Frozen to the site root so search engines can verify the
+        post-deploy ping in scripts/indexnow.py. Excluded from the
+        sitemap by freeze.py's .txt rule, like security.txt.
+        """
+        return Response(INDEXNOW_KEY + '\n', mimetype='text/plain')
 
     @application.route('/site.webmanifest')
     def webmanifest():

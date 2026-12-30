@@ -2440,30 +2440,31 @@ def test_sync_thumbs_composite_and_classify():
     assert sync.classify(None, 'd', 'm', 't') == 'unknown'
 
 
-def test_every_website_repo_has_a_thumbnail():
+def test_missing_thumbnail_is_reported_not_blocking():
     import json
 
-    from config.projects import PROJECT_THUMBNAILS
+    from config.project_pages import pages_from_repos
+    from project_attention import collect_findings
 
-    # Mirrors hasWebsite() + filterActiveRepos() in
-    # static/js/repo-loader.js: a repo reaches the Websites grid when
-    # its homepage field is set or it has a Pages site, and forks,
-    # archived repos, and the two hidden-by-design names never do.
-    # This is the guard that would have caught vcard-workbench
-    # shipping without a thumbnail.
+    # Replaced 2026-12-30 at Justin's pick (anti-drift A+B+C): the
+    # old test_every_website_repo_has_a_thumbnail blocked every
+    # deploy until a hand-made thumbnail landed, and froze the site
+    # at least five times in December when a new live repo entered
+    # the snapshot. A missing thumbnail is external-data quality,
+    # so it now goes to the attention issue instead. This guard
+    # proves the report names exactly the eligible repos without a
+    # thumbnail (mapping or convention file), so nothing is lost
+    # silently, while a bot snapshot with a new site stays green.
     repos = json.load(open('static/data/repos.json'))
-    sites = {
-        r['name']
-        for r in repos
-        if (r.get('homepage') or r.get('has_pages'))
-        and not r.get('fork')
-        and not r.get('archived')
-        and r['name'] not in ('jpl-dev', 'enonymous1')
-    }
-    assert sites
-    missing = sorted(sites - set(PROJECT_THUMBNAILS))
-    assert not missing, f'website repos without a thumbnail: {missing}'
-    assert 'vcard-workbench' in PROJECT_THUMBNAILS
+    pages = pages_from_repos(repos)
+    assert pages
+    missing = sorted(page.name for page in pages if not page.thumbnail)
+    reported = sorted(
+        finding['repo']
+        for finding in collect_findings(repos)
+        if finding['kind'] == 'missing-thumbnail'
+    )
+    assert reported == missing
 
 
 def test_project_card_buttons_are_labeled(client):

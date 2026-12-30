@@ -87,14 +87,37 @@ GitHub API when the snapshot is absent or empty.
 Repos carrying the standard `screenshots/desktop-dark.png` +
 `screenshots/mobile-dark.png` pair get their card thumbnail composited
 from those screenshots (1221x540 desktop + mobile), so the card tracks
-the repo's own current shots. Repos without the pair keep their manual
-capture and are listed in the report. Thumbnail URLs carry a content
-hash, so a synced replacement reaches returning browsers.
+the repo's own current shots. The daily refresh workflow runs this
+automatically and commits changed composites with the snapshot; a repo
+with the pair but no manual thumbnail mapping syncs to the convention
+path `static/images/project-thumbs/<name>.png`, which the site picks
+up with no manual step. Repos without the pair keep their manual
+capture. Thumbnail URLs carry a content hash, so a synced replacement
+reaches returning browsers.
 
 ```bash
 python scripts/sync_thumbs.py --report   # coverage + staleness, no writes
 python scripts/sync_thumbs.py            # sync changed thumbnails
 ```
+
+### Anti-drift automation
+
+Blocking guards cover only what this repo controls: curated entries
+(flagships, thumbnail mappings, display-name overrides) must point at
+real repos, the Python and JavaScript eligibility rules must agree,
+the rename-redirect map (`PROJECT_REDIRECTS` in
+`config/project_pages.py`; add an old-name to new-name entry there
+when a repo with a project page is renamed) must be valid, and fresh
+snapshot data must pass schema validation before it replaces the
+cache. External-data quality problems never block a deploy: a missing
+thumbnail, an empty or duplicate description, a dead live URL, or a
+stale snapshot land in one auto-maintained GitHub issue instead
+(`scripts/project_attention.py`, `scripts/site_health.py`, and
+`scripts/attention_issue.py`), maintained by the daily refresh and
+weekly health workflows. After each successful deploy, the site
+pings IndexNow with the live sitemap (`scripts/indexnow.py`); a
+failed ping is a warning only. [WORKFLOWS.md](WORKFLOWS.md) is the
+full map.
 
 ### Write a blog post
 
@@ -194,7 +217,7 @@ does not deploy.
   repo metadata, and labeled GitHub / Live site buttons. Mermaid fences in READMEs render as diagrams, the way
   GitHub shows them: the library is vendored (`static/vendor/`) and
   lazy-loaded only when a modal README actually contains one, in the
-  site's current theme, with the diagram source as the fallback. Sixty-four repos carry thumbnail images, real screenshots
+  site's current theme, with the diagram source as the fallback. Most repos carry thumbnail images, real screenshots
   from their READMEs or Pages landing pages, never placeholders. The
   Websites tab's cards use dual-shot composites: a desktop capture
   beside a mobile one, so the thumbnail shows both layouts at once.
@@ -208,9 +231,10 @@ does not deploy.
 ![Websites tab — live sites, flagships first, each card leading with its preview](screenshots/websites.png)
 
 - **Crawlable project pages** - Every repo with a live site also gets a
-  server-rendered page on this domain at `/projects/<repo-name>/`
-  (57 pages from the current snapshot), plus an index at `/projects/`
-  listing them all. The homepage grids render in the browser inside
+  server-rendered page on this domain at `/projects/<repo-name>/`,
+  plus an index at `/projects/` listing them all. The page set is
+  derived from the repo snapshot at freeze time, so it grows and
+  shrinks with the inventory instead of a hand-kept list. The homepage grids render in the browser inside
   tab panels, which search engines see late and weakly; these pages
   carry the description, screenshot, topics, and prominent links to
   the live site and its GitHub source in the initial HTML, with a
@@ -341,7 +365,7 @@ snapshot tracked in the repo stays current even without a push.
 
 GitHub Pages must be configured to deploy from **GitHub Actions** (not
 from a branch folder), because `docs/` is build output and is not
-tracked in git. [WORKFLOWS.md](WORKFLOWS.md) documents both workflows
+tracked in git. [WORKFLOWS.md](WORKFLOWS.md) documents every workflow
 in full: triggers, jobs, permissions, and every action they use.
 
 ## Project Structure
@@ -352,6 +376,10 @@ in full: triggers, jobs, permissions, and every action they use.
 │   ├── freeze.py          # Static site compiler + 404/robots/sitemap generation
 │   ├── fetch_repos.py     # GitHub repo metadata cache (static/data/repos.json)
 │   ├── sync_thumbs.py     # Card thumbnails from repos' own screenshots
+│   ├── project_attention.py # External-data quality report for project pages
+│   ├── attention_issue.py # Syncs one section of the attention issue
+│   ├── site_health.py     # Weekly live-link + snapshot-staleness checks
+│   ├── indexnow.py        # Post-deploy IndexNow sitemap ping
 │   └── new_post.py        # Blog post scaffolder
 ├── config/                # Profile, glossary, role, resume, project-page data
 ├── content/posts/         # Published blog posts (Markdown + front matter)
@@ -372,7 +400,7 @@ in full: triggers, jobs, permissions, and every action they use.
 ├── tests/js/              # node --test cases for the JS modules' pure helpers
 ├── pyproject.toml         # ruff + pytest configuration (no installable package)
 ├── requirements.txt       # Runtime dependencies (pinned)
-├── requirements-dev.txt   # Dev dependencies (pytest, ruff)
+├── requirements-dev.txt   # Dev dependencies (pytest, ruff, Pillow)
 ├── .python-version        # 3.12 (CI also tests 3.11)
 ├── CNAME                  # Custom domain, injected into docs/ at deploy time
 ├── WORKFLOWS.md           # What the GitHub Actions workflows do, and why

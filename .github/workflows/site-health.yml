@@ -1,0 +1,48 @@
+name: Site health checks
+
+# Weekly checks that must never block a deploy: every eligible
+# project's live URL still resolves, and the repo snapshot is
+# actually being refreshed (static/data/repos-meta.json). Findings
+# go into the link-health and snapshot sections of the shared
+# attention issue (scripts/site_health.py plus
+# scripts/attention_issue.py); the project-data section belongs to
+# the daily refresh workflow.
+#
+# Mondays 14:00 UTC, after that day's 12:00 deploy refresh and
+# 13:00 snapshot refresh, so it judges the freshest committed
+# state. GitHub pauses scheduled runs after 60 days with no repo
+# activity, and a paused workflow cannot report its own pause;
+# the staleness section appears on the next run after activity
+# resumes. Manual dispatch runs it any time.
+on:
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    # Stdlib only: no dependencies to install. The script exits 0
+    # on findings (they are issue to-dos, not run failures) and
+    # non-zero only if the checks themselves crash.
+    - name: Check live links and snapshot staleness
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: python scripts/site_health.py --sync-issue

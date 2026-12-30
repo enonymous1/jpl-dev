@@ -150,3 +150,27 @@ jobs:
     - name: Deploy to GitHub Pages
       id: deployment
       uses: actions/deploy-pages@v5
+
+  # Tell IndexNow participants (Bing, Yandex, others; Google does
+  # not use it) to recrawl, submitting the LIVE sitemap so the ping
+  # only ever names deployed URLs. Runs only after a successful
+  # deploy (a skipped deploy on pull requests skips this too), and
+  # failure is a warning, never a red deploy: the script exits 0
+  # on error and continue-on-error is the belt to that braces.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    - name: Ping IndexNow with the live sitemap
+      continue-on-error: true
+      run: python scripts/indexnow.py

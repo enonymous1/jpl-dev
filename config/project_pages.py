@@ -14,7 +14,17 @@ render, so a snapshot refresh moves the pages with it.
 Eligibility mirrors the browser logic exactly: ``filterActiveRepos``
 (no forks, no archived, neither this site nor the profile repo) plus
 ``hasWebsite`` (the homepage field, else the default GitHub Pages URL
-when Pages is enabled) from ``static/js/repo-loader.js``.
+when Pages is enabled) from ``static/js/repo-loader.js``. A parity
+guard test fails if either side changes alone.
+
+Anti-drift design principle (2026-12-30, Justin's pick): blocking
+guards only for things controlled in this repo (curated entries,
+JS/Python parity, the committed snapshot schema). External-data
+quality problems (a missing thumbnail, an empty description, a dead
+live URL) never block a deploy; the automation reports them in one
+auto-maintained GitHub issue instead. The old missing-thumbnail
+guard froze deploys at least five times in December 2026, which is
+what this split exists to prevent.
 """
 
 import json
@@ -31,8 +41,24 @@ from config.site import GITHUB_USER
 
 _ROOT = Path(__file__).resolve().parent.parent
 _SNAPSHOT = _ROOT / 'static' / 'data' / 'repos.json'
+_STATIC = _ROOT / 'static'
 _HIDDEN_NAMES = frozenset({'jpl-dev', GITHUB_USER})
+# Public alias: the parity guard and the attention report read the
+# same hidden set the eligibility rule uses, never a copy of it.
+HIDDEN_NAMES = _HIDDEN_NAMES
 _LOCAL_TZ = ZoneInfo('America/New_York')
+
+# Renamed repos: old repo name -> new repo name. When a repo with a
+# project page is renamed on GitHub, the snapshot picks up the new
+# name and the old /projects/<old-name>/ URL would 404, losing
+# whatever search engines indexed. Add one entry here in the same
+# commit that follows the rename and freeze emits the old URL as a
+# redirect page (canonical plus meta refresh to the new page,
+# noindex, excluded from the sitemap and the index). The target must
+# be a currently eligible repo, the source must not be one, and
+# chains or cycles are rejected by validate_redirects(), so a second
+# rename means updating the entry to point at the newest name.
+PROJECT_REDIRECTS = {}
 
 # Topics too generic to say two projects are related: nearly every
 # live site carries github-pages, and half the inventory is python.
@@ -145,6 +171,47 @@ def is_eligible(repo):
     )
 
 
+def convention_thumbnail(name):
+    """The auto-synced thumbnail path for a repo, or '' when absent.
+
+    scripts/sync_thumbs.py writes composites for repos carrying the
+    standard screenshot pair to static/images/project-thumbs/<name>.png
+    even when the repo has no manual PROJECT_THUMBNAILS entry, so a
+    new live repo with the pair gets a thumbnail with zero manual
+    steps. The mapping remains the override for manual captures.
+    """
+    relative = f'images/project-thumbs/{name}.png'
+    return relative if (_STATIC / relative).is_file() else ''
+
+
+def thumbnail_for(name):
+    """A repo's thumbnail: manual mapping first, convention second."""
+    return PROJECT_THUMBNAILS.get(name) or convention_thumbnail(name)
+
+
+def validate_redirects(redirects, eligible_names):
+    """Errors in a rename-redirect map, as a list of strings.
+
+    Curated in this repo, so a bad map is a blocking guard failure,
+    not an attention-issue item: every target must be a currently
+    eligible repo, no source may still be eligible (its real page
+    wins), and chains or cycles are rejected so each old URL hops
+    exactly once.
+    """
+    errors = []
+    eligible = set(eligible_names)
+    for source, target in sorted(redirects.items()):
+        if source in eligible:
+            errors.append(f'redirect source {source!r} is still an eligible repo')
+        if target not in eligible:
+            errors.append(f'redirect target {target!r} (from {source!r}) is not eligible')
+        if target in redirects:
+            errors.append(f'redirect chain: {source!r} -> {target!r} -> {redirects[target]!r}')
+        if source == target:
+            errors.append(f'redirect cycle: {source!r} points at itself')
+    return errors
+
+
 @dataclass
 class ProjectPage:
     """Everything one /projects/<name>/ page renders, precomputed."""
@@ -203,7 +270,7 @@ def _page_for(repo):
         github_url=repo.get('html_url') or f'https://github.com/{GITHUB_USER}/{repo["name"]}',
         language=(repo.get('language') or '').strip(),
         topics=list(repo.get('topics') or []),
-        thumbnail=PROJECT_THUMBNAILS.get(repo['name'], ''),
+        thumbnail=thumbnail_for(repo['name']),
         flagship_why=clean_copy(flagship['why']) if flagship else '',
         stars=repo.get('stargazers_count') or 0,
         license_name='' if license_name == 'Other' else license_name,
@@ -213,15 +280,15 @@ def _page_for(repo):
     )
 
 
-@lru_cache(maxsize=1)
-def project_pages():
-    """Every eligible project page, flagships first, then newest push.
+def pages_from_repos(repos):
+    """Eligible project pages for an in-memory repo list.
 
-    The order matches the grids' curated default, so the index leads
-    with the same work the homepage leads with. Name breaks ties, so
-    the order is deterministic for a given snapshot.
+    Flagships first, then newest push, matching the grids' curated
+    default so the index leads with the same work the homepage leads
+    with. Name breaks ties, so the order is deterministic for a given
+    snapshot. Pure (no file reads beyond thumbnail existence), so the
+    attention report and tests can feed fixture snapshots.
     """
-    repos = json.loads(_SNAPSHOT.read_text(encoding='utf-8')) if _SNAPSHOT.exists() else []
     pages = [_page_for(repo) for repo in repos if is_eligible(repo)]
     flagship_order = {f['name']: i for i, f in enumerate(FLAGSHIP_PROJECTS)}
     pages.sort(
@@ -232,6 +299,13 @@ def project_pages():
         )
     )
     return pages
+
+
+@lru_cache(maxsize=1)
+def project_pages():
+    """Every eligible project page from the committed snapshot."""
+    repos = json.loads(_SNAPSHOT.read_text(encoding='utf-8')) if _SNAPSHOT.exists() else []
+    return pages_from_repos(repos)
 
 
 def _descending(iso_stamp):

@@ -69,11 +69,18 @@ def blog_post():
 
 @freezer.register_generator
 def project_page():
-    """Yield one frozen URL per live-site project for /projects/<name>/."""
-    from config.project_pages import project_pages
+    """Yield one frozen URL per live-site project for /projects/<name>/.
+
+    Rename redirects (PROJECT_REDIRECTS) yield their old names too,
+    so the frozen site carries the redirect page; they stay out of
+    the sitemap because _static_routes only adds eligible pages.
+    """
+    from config.project_pages import PROJECT_REDIRECTS, project_pages
 
     for page in project_pages():
         yield {'name': page.name}
+    for old_name in sorted(PROJECT_REDIRECTS):
+        yield {'name': old_name}
 
 
 @freezer.register_generator

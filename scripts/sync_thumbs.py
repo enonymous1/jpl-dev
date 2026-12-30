@@ -21,7 +21,19 @@ is a hash comparison instead of eyeballing every card:
 ``--local-root`` reads the pair from local checkouts instead of
 GitHub, which includes screenshot refreshes not pushed yet; the
 report says which source was used either way. Pillow is required
-(local tooling only; CI never runs this script).
+(pinned in requirements-dev.txt).
+
+Since 2026-12-30 the refresh workflow runs this daily and commits
+changed composites with the snapshot. A repo with the pair but no
+manual PROJECT_THUMBNAILS entry syncs to the convention path
+static/images/project-thumbs/<name>.png, which the site picks up
+without a mapping entry, so a new live repo with the pair gets a
+thumbnail with zero manual steps. The mapping remains the override
+for hand-made captures, and a mapped non-wide thumbnail is never
+overwritten by a wide composite. SKIP entries are respected in
+both modes. What stays manual: repos without the screenshot pair
+(their captures are hand-made), and SKIP repos until the upstream
+shot is retaken.
 """
 
 import argparse
@@ -108,6 +120,21 @@ def classify(entry, desktop_hash, mobile_hash, thumb_hash):
     return 'current'
 
 
+def thumbnail_target(name):
+    """(relative thumbnail path, skip reason) for a repo with the pair.
+
+    SKIP wins first. A mapped non-wide thumbnail is a hand-made
+    capture and is never overwritten. Everything else syncs: mapped
+    wide repos to their mapping path, unmapped repos to the
+    convention path the site reads without a mapping entry.
+    """
+    if name in SKIP:
+        return '', SKIP[name]
+    if name in PROJECT_THUMBNAILS and name not in WIDE_THUMBNAILS:
+        return '', 'thumbnail is not wide'
+    return PROJECT_THUMBNAILS.get(name, f'images/project-thumbs/{name}.png'), ''
+
+
 def live_repos():
     repos = json.loads(REPOS_PATH.read_text())
     return [
@@ -187,21 +214,14 @@ def main(argv=None):
             missing.append(name)
             print(f'{prefix} no standard screenshot pair, skipped', flush=True)
             continue
-        if name not in PROJECT_THUMBNAILS:
+        thumb_relative, skip_reason = thumbnail_target(name)
+        if skip_reason:
             skipped.append(name)
-            print(f'{prefix} pair found but no thumbnail mapping, skipped', flush=True)
-            continue
-        if name not in WIDE_THUMBNAILS:
-            skipped.append(name)
-            print(f'{prefix} pair found but thumbnail is not wide, skipped', flush=True)
-            continue
-        if name in SKIP:
-            skipped.append(name)
-            print(f'{prefix} pair found but skipped: {SKIP[name]}', flush=True)
+            print(f'{prefix} pair found but skipped: {skip_reason}', flush=True)
             continue
         covered.append(name)
         desktop_hash, mobile_hash = sha256(pair[0]), sha256(pair[1])
-        thumb_path = ROOT / 'static' / PROJECT_THUMBNAILS[name]
+        thumb_path = ROOT / 'static' / thumb_relative
         thumb_hash = sha256(thumb_path.read_bytes()) if thumb_path.exists() else ''
         state = classify(manifest.get(name), desktop_hash, mobile_hash, thumb_hash)
         if args.report:
@@ -211,16 +231,23 @@ def main(argv=None):
         if sha256(new_bytes) == thumb_hash:
             print(f'{prefix} unchanged ({state})', flush=True)
         else:
+            thumb_path.parent.mkdir(parents=True, exist_ok=True)
             thumb_path.write_bytes(new_bytes)
             changed.append(name)
             print(f'{prefix} thumbnail updated ({state} -> synced)', flush=True)
-        manifest[name] = {
+        entry = {
             'desktop_sha256': desktop_hash,
             'mobile_sha256': mobile_hash,
             'thumbnail_sha256': sha256(new_bytes),
             'synced': date.today().isoformat(),
             'source': 'local' if args.local_root else 'github',
         }
+        # Only rewrite the entry when the hashes or source moved:
+        # the refresh workflow commits this file, and a synced-date
+        # bump alone would churn a commit every day.
+        old = manifest.get(name) or {}
+        if any(old.get(key) != entry[key] for key in entry if key != 'synced'):
+            manifest[name] = entry
 
     if not args.report and covered:
         MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')

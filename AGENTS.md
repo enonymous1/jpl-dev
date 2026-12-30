@@ -42,8 +42,16 @@ Always:
 - Keep project-page eligibility in lockstep with the grids:
   `config/project_pages.py` mirrors `filterActiveRepos` plus
   `hasWebsite` from `static/js/repo-loader.js`, and the card Details
-  link in `static/js/projects.js` uses the same rule. Guard tests
-  recompute the set from the snapshot.
+  link in `static/js/projects.js` uses the same rule. A parity guard
+  test pins both sides.
+- Anti-drift split (2026-12-30): blocking guards only for in-repo
+  control (curated entries, parity, snapshot schema, redirect map).
+  External-data quality (missing thumbnail, empty description, dead
+  live URL, stale snapshot) never blocks a deploy; it goes to the
+  auto-maintained attention issue via `scripts/project_attention.py`,
+  `scripts/site_health.py`, and `scripts/attention_issue.py`.
+  Renamed repo with a project page: add a `PROJECT_REDIRECTS` entry
+  in `config/project_pages.py` in the follow-up commit.
 - Keep skill-modal evidence honest: "See it in use" counts derive
   from repo topics and languages with exact matching, and a worked
   example link must resolve to a real post (guard-tested).
@@ -56,8 +64,10 @@ Ask first:
 
 Never:
 - Commit `content/drafts/`, secrets, or `.env` files, or weaken a
-  guard test (orphan posts, thumbnail coverage, hash-busting,
-  glossary coverage) to get green.
+  guard test (orphan posts, curated-entry coverage, parity,
+  hash-busting, glossary coverage) to get green. Thumbnail coverage
+  is deliberately not a blocking guard anymore; missing thumbnails
+  are attention-issue findings, guard-tested as reported.
 - Hotlink an external asset from the clean site, or add a
   third-party request without naming it in the delivery.
 - Present fictional or composite example data as a real client

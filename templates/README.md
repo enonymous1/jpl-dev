@@ -12,6 +12,7 @@ templates/
 ├── blog_post.html       # One blog post (route: /blog/<slug>/), vCard shell
 ├── projects_index.html  # Live-projects index (route: /projects/), standalone
 ├── project_page.html    # One live project (route: /projects/<name>/), standalone
+├── project_redirect.html # Renamed project hop (same route, PROJECT_REDIRECTS)
 ├── _project_head.html   # Shared SEO head for the two project templates
 ├── _project_topbar.html # Shared top bar for the two project templates
 ├── retro.html           # Retro skin (route: /retro/)

@@ -7,6 +7,14 @@ name: Refresh repo snapshot
 # site and local previews read the committed copy, so a stale one
 # shows a fraction of the repos.
 #
+# Also, since 2026-12-30: syncs card thumbnails from repos carrying
+# the standard screenshot pair (scripts/sync_thumbs.py, convention
+# path for unmapped repos), commits the fetch-provenance sidecar
+# (static/data/repos-meta.json), and maintains the project-data
+# section of the attention issue (scripts/project_attention.py plus
+# scripts/attention_issue.py). External-data problems found there
+# never block this commit or any deploy; they wait in the issue.
+#
 # Schedule-only on purpose: this job pushes a commit to main, and a
 # push trigger would make that commit re-trigger the job. Runs at
 # 13:00 UTC, an hour after the daily deploy's 12:00 UTC run, so the
@@ -18,12 +26,13 @@ on:
     - cron: '0 13 * * *'
   workflow_dispatch:
 
-# Write scope is needed to push the refreshed snapshot back to main.
-# The default GITHUB_TOKEN can push unless main is branch-protected
-# against it; if the push step starts failing, that is the first
-# place to look.
+# contents:write pushes the refreshed snapshot back to main;
+# issues:write maintains the attention issue. The default
+# GITHUB_TOKEN can push unless main is branch-protected against it;
+# if the push step starts failing, that is the first place to look.
 permissions:
   contents: write
+  issues: write
 
 # Serialize: a second run must not commit on top of a first that is
 # still pushing.
@@ -46,31 +55,73 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: '3.12'
+        cache: pip
+        cache-dependency-path: requirements-dev.txt
 
-    # scripts/fetch_repos.py is stdlib-only, so no dependencies to
-    # install. GITHUB_TOKEN raises the rate limit from 60 to 5000/hr;
-    # on an API failure the script keeps the cached file and exits 0,
-    # so a bad fetch can never commit a truncated snapshot.
+    # Dev requirements carry Pillow for the thumbnail sync. The
+    # fetch and report scripts themselves are stdlib-only.
+    - name: Install dependencies
+      run: pip install -r requirements-dev.txt
+
+    # GITHUB_TOKEN raises the API rate limit from 60 to 5000/hr;
+    # on an API failure or schema-validation failure the script
+    # keeps the cached file, records the fallback in
+    # repos-meta.json, and exits 0, so a bad fetch can never commit
+    # a truncated snapshot.
     - name: Fetch repo metadata
       run: python scripts/fetch_repos.py
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    # Commit only the snapshot, and only when it actually changed.
-    # The push triggers the deploy workflow, so a changed snapshot
-    # also redeploys the site. A push that lands after checkout is
-    # handled by rebasing first; a genuine conflict (only possible if
-    # someone hand-edited repos.json in the same window) aborts and
-    # fails the run, and the next scheduled run retries.
+    # Composite thumbnails from each live repo's standard
+    # screenshot pair. A sync failure (network, a corrupt upstream
+    # PNG) must not block the snapshot commit, so it is allowed to
+    # fail here and re-raised as a red run after the commit and
+    # issue steps below.
+    - name: Sync thumbnails
+      id: sync-thumbs
+      continue-on-error: true
+      run: python scripts/sync_thumbs.py
+
+    # Commit the snapshot, its provenance sidecar, and any synced
+    # thumbnails, only when something actually changed. The
+    # sidecar fetched_at moves on every successful fetch, so an
+    # idle day still commits: that heartbeat is what the health
+    # workflow's staleness check reads. The push triggers the
+    # deploy workflow. A push that landed after checkout is handled
+    # by rebasing first; a genuine conflict aborts and fails the
+    # run, and the next scheduled run retries.
     - name: Commit and push if changed
       run: |
-        if git diff --quiet -- static/data/repos.json; then
-          echo "No repo changes; nothing to commit."
+        git add static/data/repos.json static/data/repos-meta.json \
+          static/images/project-thumbs scripts/thumbnail-sync-manifest.json
+        if git diff --cached --quiet; then
+          echo "No snapshot or thumbnail changes; nothing to commit."
           exit 0
         fi
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git add static/data/repos.json
-        git commit -m "chore: refresh repos.json snapshot"
+        git commit -m "chore: refresh repo snapshot and thumbnails"
         git pull --rebase origin main || { git rebase --abort; exit 1; }
         git push origin main
+
+    # Report external-data quality problems into the shared
+    # attention issue. Runs after the commit so a failure here can
+    # never prevent the snapshot landing; its own failure still
+    # turns the run red. An empty report closes the issue when the
+    # health sections are clean too.
+    - name: Update attention issue (project data)
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        python scripts/project_attention.py --body-file /tmp/project-attention.md
+        python scripts/attention_issue.py --section project-data \
+          --body-file /tmp/project-attention.md
+
+    # Surface a thumbnail sync failure now that nothing it could
+    # block is left: the run goes red, the snapshot already landed.
+    - name: Fail if thumbnail sync failed
+      if: steps.sync-thumbs.outcome == 'failure'
+      run: |
+        echo "Thumbnail sync failed; see the Sync thumbnails step log."
+        exit 1

@@ -24,7 +24,7 @@ select = ["E", "F", "I", "B", "UP"]
 # this it files freeze/fetch_repos/new_post under third-party and the
 # import order in tests/test_freeze.py fails I001. app/ and config/
 # are top-level, so ruff finds those on its own.
-known-first-party = ["freeze", "fetch_repos", "new_post"]
+known-first-party = ["freeze", "fetch_repos", "new_post", "project_attention", "attention_issue", "site_health", "indexnow", "sync_thumbs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
