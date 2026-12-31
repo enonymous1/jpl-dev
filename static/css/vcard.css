@@ -1614,12 +1614,14 @@ body.repo-modal-open {
 }
 
 /* Mermaid diagram placeholder (blog-mermaid.js swaps in the SVG).
-   Same shape as .repo-modal-mermaid; centered because post diagrams
-   are usually narrower than the prose column. */
+   Same shape as .repo-modal-mermaid. Centering needs auto inline
+   margins on the SVG itself: Mermaid caps it at its natural width
+   with an inline max-width, and text-align on the holder does not
+   center a block-level SVG (measured 2026-12-31: a 276px diagram
+   sat at the left edge of the 930px prose column). */
 .blog-mermaid {
     margin: 0 0 14px;
     overflow-x: auto;
-    text-align: center;
 }
 
 .blog-mermaid pre {
@@ -1628,6 +1630,8 @@ body.repo-modal-open {
 }
 
 .blog-mermaid svg {
+    display: block;
+    margin-inline: auto;
     max-width: 100%;
     height: auto;
 }
@@ -1823,6 +1827,8 @@ body.repo-modal-open {
     margin: 0;
 }
 .repo-modal-mermaid svg {
+    display: block;
+    margin-inline: auto;
     max-width: 100%;
     height: auto;
 }

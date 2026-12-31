@@ -137,12 +137,13 @@ overbuilders merge.
 It helps to separate what a monthly statement bundles together.
 
 ```mermaid
+%%{init: {'flowchart': {'wrappingWidth': 440, 'padding': 20}}}%%
 flowchart TD
-    A["Layer 1: The wire in the street<br/>Cable coax, fiber, or phone copper<br/>Usually one private owner per street"]
-    B["Layer 2: The poles and rights-of-way<br/>Electric utilities, cities, cooperatives<br/>Rent, make-ready work, permits"]
-    C["Layer 3: Content and retail service<br/>Channels, streaming, support, billing<br/>Where brands compete, if they can get in"]
-    A --> B
+    C["Content and retail service<br/>Channels, streaming, support, billing: where brands compete"]
+    A["The wire in the street<br/>Cable coax, fiber, or phone copper, usually one private owner"]
+    B["The poles and rights-of-way<br/>Electric utilities, cities, cooperatives: rent and permits"]
     C --> A
+    A --> B
 ```
 
 The last-mile wire is overwhelmingly private. Cable networks are
@@ -160,7 +161,7 @@ itself, as with Comcast and NBCUniversal. Retransmission consent
 lets local broadcasters charge cable operators to carry their
 signal, which is why channel blackouts and programming-fee fights
 land on TV bills. For internet-only households, the fight that
-matters is layers 1 and 2.
+matters is the wire and the poles.
 
 ## Why one wire wins
 

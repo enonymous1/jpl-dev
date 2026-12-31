@@ -2548,6 +2548,13 @@ def test_mermaid_diagrams_render_from_vendored_library(client):
     assert b"replace(/\\\\n/g, '<br/>')" in modal_js
     css = client.get('/static/css/vcard.css').data.decode()
     assert '.repo-modal-mermaid' in css
+    # Diagram SVGs center via auto inline margins, not holder
+    # text-align: Mermaid caps the SVG at its natural width inline,
+    # so a block SVG otherwise hugs the left edge of the column.
+    for selector in ('.blog-mermaid svg', '.repo-modal-mermaid svg'):
+        block = css.split(selector + ' {', 1)[1].split('}', 1)[0]
+        assert 'display: block' in block
+        assert 'margin-inline: auto' in block
     # The homepage itself does not load the library up front.
     assert b'mermaid.min.js' not in client.get('/').data
 
