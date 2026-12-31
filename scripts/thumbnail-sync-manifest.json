@@ -6,6 +6,13 @@
     "synced": "2026-12-20",
     "thumbnail_sha256": "aea3ea6bd93a0f7085ea4edd76bd0d637c29a33f1004ad9134b25269d8857808"
   },
+  "cover-disc-catalog": {
+    "desktop_sha256": "017c437fd629c09694869bba2e7d0d86562b34dbbae73dfc0a9f3bf8571c36a1",
+    "mobile_sha256": "aecab778c492c6735673b1054989518261f1ab15d6ce84ef7555d56992ffa628",
+    "source": "github",
+    "synced": "2026-12-31",
+    "thumbnail_sha256": "df7e4ae5e2724bcf514f6d384d27c2638459323aa5713b3b1a447e36b6a681ba"
+  },
   "dry-ice-break-even-calculator": {
     "desktop_sha256": "455dc9762d8c376d0abde42b1fc6dd4988f1c89e4093eaaaaa0c045580ff3f4e",
     "mobile_sha256": "954b3ee2d02894a0faecaf7d11c6b6475b239584d435793cc3000f5d66ced03f",
@@ -14,11 +21,11 @@
     "thumbnail_sha256": "0bc108c12c7bce766dfcfb08c22fbc2726a051a571823121a0a137cd6c77a5f7"
   },
   "exif-scrub": {
-    "desktop_sha256": "c9c8aebe525d2099208fee0059807c5ee31e863aeb9ed9b5f758ab33ec099854",
-    "mobile_sha256": "64b148d36a7e4d003b3b0d637cd2a73105bb3f182635f40038d7fc4004e4cf64",
+    "desktop_sha256": "6fee618c1b9a9c28c1a82e356252b7ff606c630cb070858b1cfd89efd270b1d2",
+    "mobile_sha256": "b1f2ccf37e4b444e60d688840a34ad8379d716dd1ac336e4c1820451d3c678a7",
     "source": "github",
-    "synced": "2026-12-30",
-    "thumbnail_sha256": "c8fbcf77a6273b9ce1c0c3e37edbef44bb762c372396bef3c99460c04cb3abbf"
+    "synced": "2026-12-31",
+    "thumbnail_sha256": "ba4fd92aed91a4440b97daaf2f0da4c9cd2a0c1e919576ab260ab072ae613a9d"
   },
   "flask-dashboard-template": {
     "desktop_sha256": "8ead60e7b8221f4e1185ea8dd3e6bc99bff75eb40927718d3457f5efe1510aa9",
@@ -35,11 +42,11 @@
     "thumbnail_sha256": "5399e44df031d58579fdea89f04d7d8cdd7d09e6a09758a52f86bbf29fe58644"
   },
   "planisphere": {
-    "desktop_sha256": "52e022466101c858002e6797a1536294e0cf6ae609ad777917231f1b140d5891",
-    "mobile_sha256": "e3029f452b2d3b527f6f9f1f258e3d062c6a4627c48f98b97c3455b87282c7cc",
+    "desktop_sha256": "1a68144af6ab935262de3e7ca94f71bd95b94e18cc8ca91731e0f4c97a0881d9",
+    "mobile_sha256": "4928f3377220166d6e7bceb425e1671220570d875ab24bee7ee74470901fd20a",
     "source": "github",
-    "synced": "2026-12-20",
-    "thumbnail_sha256": "495a2afd0ae1a1e58ef09873809d29b09bc8a3636f159d9c23c9a4c0a568aa88"
+    "synced": "2026-12-31",
+    "thumbnail_sha256": "27a231cb09f6f1b1278eee404989da692452d54f7ad03b35befc42b9856c24fe"
   },
   "product-lookup-poc": {
     "desktop_sha256": "daee89d261ed0c62e395f09545686eea61d7d37578dbdcb901803a013ac90e84",
