@@ -1738,6 +1738,12 @@ def test_sidebar_is_collapsible_with_contact_force_open(client):
     tabs_js = client.get('/static/js/tabs.js').data.decode()
     assert 'shouldForceExpandOnTab' in tabs_js
     assert 'expandSidebar()' in tabs_js
+    # Mobile nav taps scroll past the stacked contact card to the
+    # content; only the click handlers opt in, so hash loads and
+    # back/forward keep the browser's own scroll handling.
+    assert tabs_js.count('scrollToContent: true') == 2
+    assert '(max-width: 800px)' in tabs_js
+    assert 'prefers-reduced-motion: reduce' in tabs_js
     css = client.get('/static/css/vcard.css').data.decode()
     assert '.vcard-layout.sidebar-collapsed {' in css
     assert '.vcard-layout.sidebar-collapsed .vcard-sidebar {' in css

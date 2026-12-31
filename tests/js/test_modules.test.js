@@ -581,10 +581,20 @@ test('renderRepoCard links Details only for repos with a project page', () => {
     assert.match(renderRepoCard({ ...base, homepage: '' }), /\/projects\/qr-workbench\//);
 });
 
-const { VCARD_TABS } = require('../../static/js/tabs.js');
+const { VCARD_TABS, mobileContentScrollTop } = require('../../static/js/tabs.js');
 
 test('vCard tabs include the Videos tab', () => {
     assert.deepEqual(VCARD_TABS, ['about', 'websites', 'projects', 'cv', 'blog', 'videos', 'services', 'contact']);
+});
+
+test('mobile tab tap scrolls main content to just below the fixed header', () => {
+    // At the top of the page the contact card pushes main to 900px;
+    // the 56px header stays visible above it.
+    assert.equal(mobileContentScrollTop(900, 0, 56), 844);
+    // Already scrolled deep in another section: same landing spot.
+    assert.equal(mobileContentScrollTop(-1200, 2100, 56), 844);
+    // Never negative.
+    assert.equal(mobileContentScrollTop(20, 0, 56), 0);
 });
 
 const { videoMatches, videoVisibleAfterCap, VIDEOS_INITIAL_COUNT } = require('../../static/js/videos.js');
