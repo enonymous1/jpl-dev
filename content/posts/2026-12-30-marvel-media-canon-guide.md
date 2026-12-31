@@ -34,15 +34,28 @@ Everything Marvel has put on a screen, in a podcast feed, or in a game falls int
 
 ```mermaid
 flowchart LR
-    A["Tier 1<br/>Sacred Timeline<br/>future films are bound"] --> B["Tier 2<br/>Multiversal canon<br/>visiting universes"]
-    B --> C["Tier 3<br/>Gray area<br/>nobody will say"]
-    C --> D["Tier 4<br/>Separate adaptations<br/>answer to themselves"]
+    A["Tier 1<br/>Sacred Timeline<br/>future films are bound<br/>MCU films, Defenders saga"] --> B["Tier 2<br/>Multiversal canon<br/>visiting universes<br/>Fox X-Men, Raimi Spider-Man"]
+    B --> C["Tier 3<br/>Gray area<br/>nobody will say<br/>Agents of S.H.I.E.L.D., Agent Carter series"]
+    C --> D["Tier 4<br/>Separate adaptations<br/>answer to themselves<br/>Spider-Verse, X-Men '97"]
 ```
 
 1. **Tier 1, the Sacred Timeline.** The MCU proper: Marvel Studios films, live-action Disney+ series, Special Presentations, the One-Shots, and, since 2024, the Netflix Defenders saga. If it is on Marvel's official Disney+ timeline, it is here.
 2. **Tier 2, multiversal canon.** Other universes that MCU stories have explicitly visited or imported characters from: the Fox X-Men universe, the Raimi and Webb Spider-Man universes, the *Fantastic Four: First Steps* universe, animated branches like *What If...?* and *Marvel Zombies*. Real, acknowledged, and not the main timeline.
 3. **Tier 3, the gray area.** Legacy Marvel Television (the ABC, Hulu, and Freeform shows) and tie-in material that references the MCU without being on the official timeline. Made to fit, never confirmed, never quite disowned.
 4. **Tier 4, separate adaptations.** Sony's standalone universes, classic and modern animation, scripted podcasts, and games. Marvel characters, Marvel licensing, no obligation in either direction.
+
+The quick test for any title, in order:
+
+```mermaid
+flowchart TD
+    A["Where does this title go?"] --> B{"On Marvel's official<br/>Disney+ timeline?"}
+    B -->|Yes| T1["Tier 1<br/>Sacred Timeline"]
+    B -->|No| C{"Visited or imported<br/>by an MCU story?"}
+    C -->|Yes| T2["Tier 2<br/>Multiversal canon"]
+    C -->|No| D{"Made to fit the MCU<br/>but never confirmed?"}
+    D -->|Yes| T3["Tier 3<br/>Gray area"]
+    D -->|No| T4["Tier 4<br/>Separate adaptation"]
+```
 
 One warning before the details: Earth numbers are not all equal. Some are stated on screen. Some come from official handbooks and reference books. Some are wiki labels that hardened into common usage. Where the distinction matters, I say which kind it is, because a number Marvel printed in a handbook is a different kind of fact from a number a character says in a film.
 
@@ -117,6 +130,57 @@ As of December 30, 2026: *Avengers: Secret Wars* (December 17, 2027) closes the 
 Past *Secret Wars*, Marvel has dated three films for 2028: an untitled *X-Men* film (May 5), *Ghost Rider* (July 28), and *Black Panther 3* (December 15). Feige has said *X-Men* kicks off a Mutant Saga, but Marvel has not formally branded the period Phase Seven, so I will not either. On television, Marvel announced the spy thriller *Zodiac* for Disney+ in 2028 and three two-part *Marvel Zombies* event series across 2027 to 2029, which keeps Tier 2's animated branch alive past the saga that created it. *Your Friendly Neighborhood Spider-Man* is renewed through season 3 with work reported on a fourth, and *X-Men '97* continues in Tier 4. In the other direction, Marvel Television paused development on *Nova*, *Strange Academy*, and *Terror, Inc.* in February 2025; none had been greenlit, and paused is not cancelled, but nothing about them belongs in a canon guide until one of them exists.
 
 When *Secret Wars* lands, this guide gets an update, because it is the first film that could plausibly redraw the tiers themselves.
+
+## Release index by tier
+
+The actual releases, grouped so this stays scannable. Tier 1 is grouped here and listed title by title in the [MCU watch order](/blog/mcu-watch-order/); Tiers 2 and 3 are complete as grouped, and Tier 4 animation is landmarks, not every cartoon Marvel ever licensed.
+
+### Tier 1: the Sacred Timeline, grouped
+
+| Category | Scope | Notes |
+|---|---|---|
+| Marvel Studios films | 39 films through *Avengers: Doomsday* (2026) | Phases One through Six, so far |
+| Disney+ live-action series | *WandaVision* (2021) onward | Marvel Studios series on the official timeline |
+| Special Presentations | *Werewolf by Night*, *The Guardians of the Galaxy Holiday Special*, *The Punisher: One Last Kill* | All on the official timeline |
+| One-Shots | 5 shorts, 2011 to 2014 | *Team Thor* and *Peter's To-Do List* are not in this count |
+| Defenders saga | 6 Netflix series, folded in 2024 | *Daredevil* through *The Punisher*, now Sacred Timeline |
+| Animated Sacred Timeline | *Eyes of Wakanda*, *I Am Groot* | Animated, but placed on the official timeline |
+
+### Tier 2: visiting universes
+
+| Universe | Releases | Earth and status |
+|---|---|---|
+| Fox X-Men | *X-Men* (2000), *X2* (2003), *The Last Stand* (2006), *Origins: Wolverine* (2009), *First Class* (2011), *The Wolverine* (2013), *Days of Future Past* (2014), *Deadpool* (2016), *Apocalypse* (2016), *Logan* (2017), *Deadpool 2* (2018), *Dark Phoenix* (2019), *The New Mutants* (2020) | Earth-10005, handbook label later named on screen |
+| Raimi Spider-Man | *Spider-Man* (2002), *Spider-Man 2* (2004), *Spider-Man 3* (2007) | Earth-96283, handbook label |
+| Webb Spider-Man | *The Amazing Spider-Man* (2012), *The Amazing Spider-Man 2* (2014) | Earth-120703, handbook label |
+| First Steps universe | *The Fantastic Four: First Steps* (2025) | Earth-828, official label, not dialogue |
+| Animated branches | *What If...?* (3 seasons, 2021 to 2024), *Marvel Zombies* (2025) | Branches off the Sacred Timeline; Zombies reality catalogued as Earth-89521 in reference listings |
+
+### Tier 3: the gray area
+
+| Title | Run | Status |
+|---|---|---|
+| *Agents of S.H.I.E.L.D.* | 7 seasons, 2013 to 2020 | Made to fit, never confirmed |
+| *Agent Carter* series | 2 seasons, 2015 to 2016 | Slots in cleanly, left off the timeline |
+| *Runaways* | 3 seasons, 2017 to 2019 | Crosses with *Cloak & Dagger*, unclaimed |
+| *Cloak & Dagger* | 2 seasons, 2018 to 2019 | Gray, leaning separate |
+| *Inhumans* | 2017 | Marketed as MCU, quietly unmentioned since |
+| *Helstrom* | 2020 | Connects to nothing |
+| *The Gifted* | 2 seasons, 2017 to 2019 | X-Men adjacent, never MCU |
+| *Legion* | 3 seasons, 2017 to 2019 | X-Men adjacent, excellent on its own terms |
+| Web and tie-in material | *Slingshot*, *WHIH Newsfront*, *The Daily Bugle*, tie-in comics | Secondary; where a film contradicts them, the film wins |
+
+### Tier 4: separate adaptations
+
+| Group | Releases | Notes |
+|---|---|---|
+| Sony Spider-Man Universe | *Venom* (2018), *Let There Be Carnage* (2021), *Morbius* (2022), *Madame Web* (2024), *Venom: The Last Dance* (2024), *Kraven the Hunter* (2024) | Closed line, possible future reboot |
+| *Spider-Noir* | 8 episodes, 2026 | Cancelled after one season |
+| *Spider-Verse* | *Into the Spider-Verse* (2018), *Across the Spider-Verse* (2023), *Beyond the Spider-Verse* upcoming | Separate animated multiverse |
+| Pre-MCU films | *Howard the Duck* (1986), *Blade* trilogy (1998 to 2004), *Daredevil* (2003) and *Elektra* (2005), *Fantastic Four* (2005, 2007, 2015), *The Punisher* (2004) and *War Zone* (2008), *Ghost Rider* (2007, 2011) | Standalone licensed adaptations; a cameo canonizes the visit, not the film |
+| Animation landmarks | *The Marvel Super Heroes* (1966), *X-Men* (1992), *Spider-Man* (1994), *X-Men: Evolution* (2000), *The Spectacular Spider-Man* (2008), *The Avengers: Earth's Mightiest Heroes* (2010), *X-Men '97* (2024), *Your Friendly Neighborhood Spider-Man* (2025) | Selected landmarks, not exhaustive; each its own continuity |
+| Podcasts | *Wolverine: The Long Night*, *Wastelanders*, *Squirrel Girl* | Separate audio continuities |
+| Insomniac games | *Spider-Man* (2018), *Miles Morales* (2020), *Spider-Man 2* (2023), *Wolverine* (2026) | Shared game continuity, Earth-1048 |
 
 ## Sources
 
