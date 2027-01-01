@@ -1,7 +1,7 @@
 # Development / CI-only dependencies (not needed to run the site)
 # Pinned to the versions verified locally, so CI never drifts from them.
 pytest==9.2.0
-ruff==0.17.6
+ruff==0.17.8
 # Thumbnail compositing for scripts/sync_thumbs.py, run daily by the
 # refresh workflow and locally. Never imported by the site itself.
-Pillow==12.3.0
+Pillow==13.0.0
