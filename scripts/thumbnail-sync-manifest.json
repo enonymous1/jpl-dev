@@ -69,6 +69,13 @@
     "synced": "2026-12-20",
     "thumbnail_sha256": "750a95ce3cf396e6f42ac2a87caf1fc4c726486b40b573142156f51456c41103"
   },
+  "virginia-broadband-map": {
+    "desktop_sha256": "ce78f2affcb4f3d21244fdd616c8e455a371f120a6de23f95efa581b00b0baea",
+    "mobile_sha256": "603256143cd988d118350a3e9fabe5f0654136d05fa13890fb35bcb94e6717d9",
+    "source": "github",
+    "synced": "2027-01-01",
+    "thumbnail_sha256": "740deaa432588f77997d90eed14d77efb4282b8e2809996d72c662e4f9b7e05a"
+  },
   "virginia-make-it-map": {
     "desktop_sha256": "89be4b3c6fcbba86cc9c787c4d6fce7e41fa2c5d8e0fb22f1fc933e6a639b266",
     "mobile_sha256": "da6d460d795868d7dee431161688cafd718b28ab83921b6d88302004542dbe8d",
