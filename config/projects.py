@@ -243,6 +243,7 @@ PROJECT_THUMBNAILS = {
     # desktop + mobile from the repo's screenshots/) doubles as the
     # blog draft hero image.
     'qr-workbench': 'images/project-thumbs/qr-workbench.png',
+    'local-first-ebook-reader': 'images/project-thumbs/local-first-ebook-reader.png',
 }
 
 # Wide thumbnails: repos whose card image is a desktop + mobile
@@ -276,6 +277,7 @@ PROJECT_THUMBNAILS = {
 # "every repo with a live site has a thumbnail" line above is stale.
 WIDE_THUMBNAILS = frozenset(
     {
+        'local-first-ebook-reader',
         'achievement-trackers',
         'android-automations',
         'apps-script-samples',
